@@ -26,8 +26,7 @@ from cgf_script.registration import bonusCapsPredicate, registerModule
 from cgf_components.accuracy_stacks_manager import AccuracyStacksMechanicSystem
 from cgf_components.arena_camera_manager import ArenaCameraSystem
 from cgf_components.armor_inspector_component import ArmorInspectorComponent, ArmorInspectorSystem
-from cgf_components.attack_artillery_fort_components import ArtilleryFortColorComponent, AttackArtilleryFortColorSystem
-from cgf_components.color_components import ColorComponent, ColorSystem
+from cgf_components.attack_artillery_fort_components import ArtilleryFortColorComponent, AttackArtilleryFortColorSystem, ColorComponent, ColorSystem
 from cgf_components.color_blind_component import ChangeModelOnColorBlindComponent, ChangeModelOnColorBlindComponentSystem
 from cgf_components.gun_audition_component import GunAuditionsSystem
 from cgf_components.hangar_camera_manager import HangarCameraSystem
@@ -45,7 +44,6 @@ from cgf_components.power_mode_components import PowerModeActiveProgressLayers, 
 from cgf_components.rechargeable_nitro_components import RechargeableNitroMechanicSystem, RechargeableNitroRTPCComponent
 from cgf_components.rocket_acceleration_component import RocketAccelerationStateListener, RocketAccelerationSystem, RocketAccelerationTerrainEffect
 from cgf_components.rtpc_component_manager import RTPCComponentSystem
-from cgf_components.sequence_components import PrefabSpawnerSystem
 from cgf_components.serial_number_component import SerialNumberComponent, SerialNumberComponentSystem, SerialNumberSwitcher
 from cgf_components.shot_color_transmission_component import ShotColorTransmissionComponent
 from cgf_components.stats_display_components import StatisticDisplayComponent, TrackedStatisticComponentSystem
@@ -114,7 +112,6 @@ class ClientCommonModule(object):
      CGF.RegisterSystem(MapZoneSystem, domain=CGF.Domain.Client, updateAfter=(CGF.TransformUpdateSystem,), updatePeriod=1.0, predicate=clientWorldsPredicate(ClientWorld.BATTLE | ClientWorld.EDITOR)),
      CGF.RegisterSystem(RechargeableNitroMechanicSystem, domain=CGF.Domain.Client, updatePeriod=0.2, predicate=clientWorldsPredicate(ClientWorld.BATTLE | ClientWorld.EDITOR)),
      CGF.RegisterSystem(PowerModeMechanicSystem, domain=CGF.Domain.Client, updatePeriod=0.2, predicate=clientWorldsPredicate(ClientWorld.BATTLE | ClientWorld.EDITOR)),
-     CGF.RegisterSystem(PrefabSpawnerSystem, domain=CGF.Domain.Client, updateAfter=(CGF.TransformUpdateSystem,)),
      CGF.RegisterSystem(VehicleStickersSystem, domain=CGF.Domain.ClientEditor, updateAfter=(GpuDecals.GpuDecalsReceiverComponentSystem,)),
      CGF.RegisterSystem(TemperatureGunMechanicSystem, domain=CGF.Domain.Client, updatePeriod=0.2, predicate=clientWorldsPredicate(ClientWorld.BATTLE | ClientWorld.EDITOR)),
      CGF.RegisterSystem(AuditionsSystem, domain=CGF.Domain.Client),

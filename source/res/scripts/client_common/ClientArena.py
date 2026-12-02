@@ -137,6 +137,8 @@ class ClientArena(object):
         self.onRadarInfoReceived = Event.SafeEvent(em)
         self.onTeamInfoRegistered = Event.SafeEvent(em)
         self.onTeamInfoUnregistered = Event.SafeEvent(em)
+        self.onDynamicComponentCreatedOnVehicle = Event.Event(em)
+        self.onDynamicComponentDestroyedOnVehicle = Event.Event(em)
         self.arenaUniqueID = arenaUniqueID
         self._vsePlans = makeMultiPlanProvider(ASPECT.CLIENT, CallableProviderType.ARENA, arenaBonusType)
         self.arenaType = ArenaType.g_cache.get(arenaTypeID, None)

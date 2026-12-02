@@ -96,6 +96,7 @@
     <_75mm_APX_1897>	115	</_75mm_APX_1897>
     <Canon_de_105_mm_modele_F1_M>	116	</Canon_de_105_mm_modele_F1_M>
     <_105_mm_D_1090>	118	</_105_mm_D_1090>
+    <_90mm_DEFA_F1>	119	</_90mm_DEFA_F1>
     <_90mm_D_914>	120	</_90mm_D_914>
     <_90mm_canon_DCA_45_BPXIV>	121	</_90mm_canon_DCA_45_BPXIV>
     <Canon_bitube_de_105_mm_D_1507>	122	</Canon_bitube_de_105_mm_D_1507>
@@ -4308,6 +4309,64 @@
         </_90mm_OE_90>
       </shots>
     </_90mm_D_921>
+    <_90mm_DEFA_F1>
+      <userString>	#france_vehicles:_90mm_DEFA_F1	</userString>
+      <tags></tags>
+      <level>	9	</level>
+      <price>	200000	</price>
+      <notInShop>	true	</notInShop>
+      <impulse>	0.38	</impulse>
+      <recoil>
+        <lodDist>	MEDIUM	</lodDist>
+        <amplitude>	0.3	</amplitude>
+        <recoilEffect>	main	</recoilEffect>
+      </recoil>
+      <effects>	shot_main_mb	</effects>
+      <reloadEffect>	reload85_107	</reloadEffect>
+      <pitchLimits>
+        <minPitch>	0.0 -18.0 1.0 -18.0	</minPitch>
+        <maxPitch>	0.0 10.0 1.0 10.0	</maxPitch>
+      </pitchLimits>
+      <turretYawLimits>	-180 180	</turretYawLimits>
+      <rotationSpeed>	35.0	</rotationSpeed>
+      <reloadTime>	4	</reloadTime>
+      <maxAmmo>	70	</maxAmmo>
+      <aimingTime>	2	</aimingTime>
+      <weight>	1390	</weight>
+      <maxHealth>	200	</maxHealth>
+      <maxRegenHealth>	100	</maxRegenHealth>
+      <repairCost>	9	</repairCost>
+      <invisibilityFactorAtShot>	0.238	</invisibilityFactorAtShot>
+      <shotDispersionRadius>	0.44	</shotDispersionRadius>
+      <shotDispersionFactors>
+        <turretRotation>	0.05	</turretRotation>
+        <afterShot>	5	</afterShot>
+        <whileGunDamaged>	2.0	</whileGunDamaged>
+      </shotDispersionFactors>
+      <shots>
+        <_90mm_OFL_90_F1>
+          <defaultPortion>	0.6	</defaultPortion>
+          <speed>	1050	</speed>
+          <gravity>	9.81	</gravity>
+          <maxDistance>	720	</maxDistance>
+          <piercingPower>	218 195	</piercingPower>
+        </_90mm_OFL_90_F1>
+        <_90mm_OCC_90_F1>
+          <defaultPortion>	0.0	</defaultPortion>
+          <speed>	850	</speed>
+          <gravity>	9.81	</gravity>
+          <maxDistance>	720	</maxDistance>
+          <piercingPower>	250 250	</piercingPower>
+        </_90mm_OCC_90_F1>
+        <_90mm_OE_90_F1>
+          <defaultPortion>	0.4	</defaultPortion>
+          <speed>	720	</speed>
+          <gravity>	9.81	</gravity>
+          <maxDistance>	720	</maxDistance>
+          <piercingPower>	75 75	</piercingPower>
+        </_90mm_OE_90_F1>
+      </shots>
+    </_90mm_DEFA_F1>
     <_90mm_D_914>
       <userString>	#france_vehicles:_90mm_D_914	</userString>
       <tags></tags>
@@ -8286,7 +8345,7 @@
           <speed>	1250	</speed>
           <gravity>	9.81	</gravity>
           <maxDistance>	720	</maxDistance>
-          <piercingPower>	262 239	</piercingPower>
+          <piercingPower>	267 241	</piercingPower>
         </_127_mm_Obus_Perforant_Mle_58>
         <_127_mm_Obus_Sous_Calibre_Mle_58>
           <defaultPortion>	0.0	</defaultPortion>

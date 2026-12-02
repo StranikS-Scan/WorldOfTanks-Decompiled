@@ -1,0 +1,23 @@
+<shells.xml>
+  <_152mm_AP_T_grinch>
+    <id>	50001	</id>
+    <userString>	#grinch.china_vehicles.extend:_152mm_AP_T_grinch	</userString>
+    <description>	#grinch.china_vehicles.extend:_152mm_AP_T_grinch_descr	</description>
+    <icon>	ap	</icon>
+    <price>	1	</price>
+    <kind>	ARMOR_PIERCING_CR	</kind>
+    <caliber>	152	</caliber>
+    <isTracer>	true	</isTracer>
+    <effects>	grinch_large	</effects>
+    <damage>
+      <armor>	680	</armor>
+      <devices>	80	</devices>
+    </damage>
+    <normalizationAngle>	5	</normalizationAngle>
+    <ricochetAngle>	70	</ricochetAngle>
+    <deviceDamagePossibility>
+      <protectFromDirectHits>	internal tankmen	</protectFromDirectHits>
+      <protectFromIndirectHits>	internal tankmen	</protectFromIndirectHits>
+    </deviceDamagePossibility>
+  </_152mm_AP_T_grinch>
+</shells.xml>

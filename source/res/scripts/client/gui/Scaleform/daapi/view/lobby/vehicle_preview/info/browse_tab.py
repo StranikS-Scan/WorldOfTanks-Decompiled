@@ -73,6 +73,9 @@ class VehiclePreviewBrowseTab(VehiclePreviewBrowseTabMeta):
                 if item.isEarnCrystals:
                     bonuses.append({'iconSrc': backport.image(R.images.gui.maps.shop.kpi.bons_benefits()),
                      'labelStr': text_styles.concatStylesToMultiLine(text_styles.highTitle(backport.text(R.strings.vehicle_preview.infoPanel.premium.bonsTitle())), text_styles.main(backport.text(R.strings.vehicle_preview.infoPanel.premium.bonsText())))})
+                if item.isFreeXpReserve:
+                    bonuses.append({'iconSrc': backport.image(R.images.gui.maps.shop.kpi.freeXP_reserve()),
+                     'labelStr': text_styles.concatStylesToMultiLine(text_styles.highTitle(backport.text(R.strings.vehicle_preview.infoPanel.premium.reserveTitle())), text_styles.main(backport.text(R.strings.vehicle_preview.infoPanel.premium.reserveText())))})
                 if not item.isCrewLocked:
                     text = R.strings.vehicle_preview.infoPanel.premium.crewTransferText()
                     if item.ignoreRoleIncompatibility:

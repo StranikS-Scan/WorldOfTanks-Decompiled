@@ -23,16 +23,22 @@ class AvailableTokensNotification(NotificationBase):
 
     def _getEvents(self):
         events = super(AvailableTokensNotification, self)._getEvents()
-        return events + ((self.viewModel.onClick, self.__onClick), (self.viewModel.onClose, self.__onClose))
+        return events + ((self.viewModel.onClick, self.__onClick), (self.viewModel.onClose, self.__onClose), (self.__seniorityAwardsController.onEntryPointUpdated, self._update))
 
     def _update(self):
-        data = self._getPayload()
         with self.viewModel.transaction() as tx:
             tx.setIsPopUp(self._isPopUp)
-            tx.setCount(data.get('count', 0))
-            tx.setTimeLeft(data.get('timeLeft', 0))
+            tx.setCount(self.__seniorityAwardsController.getSACoin())
+            tx.setTimeLeft(self.__getTimeLeft())
+            tx.setIsDisabled(not self.__seniorityAwardsController.isEntryPointActive)
+
+    def __getTimeLeft(self):
+        timeLeft = self.__seniorityAwardsController.timeLeft
+        return 0 if not self.__seniorityAwardsController.isNotificationClockOn or timeLeft <= 0 else timeLeft
 
     def __onClick(self):
+        if not self.__seniorityAwardsController.isEntryPointActive:
+            return
         displaySpace = SeniorityAwardsLogSpaces.HANGAR if self._isPopUp else SeniorityAwardsLogSpaces.NOTIFICATION_CENTER
         self.__uiCoinsNotificationLogger.handleClickAction(displaySpace)
         showShop(getPlayerSeniorityAwardsUrl())

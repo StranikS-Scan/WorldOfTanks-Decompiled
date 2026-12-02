@@ -487,11 +487,12 @@ class EpicGameConfig(namedtuple('EpicGameConfig', ('isEnabled',
  'tooltips',
  'reservesModifiers',
  'squadRestrictions',
- 'url'))):
+ 'url',
+ 'compareVisibleVehicles'))):
     __slots__ = ()
 
     def __new__(cls, **kwargs):
-        defaults = dict(isEnabled=False, enableWelcomeScreen=True, validVehicleLevels=[], battlePassDataEnabled=True, levelsToUpgrateAllReserves=[], unlockableInBattleVehLevels=[], inBattleModifiers={}, seasons={}, cycleTimes=(), peripheryIDs={}, primeTimes={}, rentVehicles=[], tooltips={}, reservesModifiers=[], squadRestrictions={}, url='')
+        defaults = dict(isEnabled=False, enableWelcomeScreen=True, validVehicleLevels=[], battlePassDataEnabled=True, levelsToUpgrateAllReserves=[], unlockableInBattleVehLevels=[], inBattleModifiers={}, seasons={}, cycleTimes=(), peripheryIDs={}, primeTimes={}, rentVehicles=[], tooltips={}, reservesModifiers=[], squadRestrictions={}, url='', compareVisibleVehicles=[])
         defaults.update(kwargs)
         return super(EpicGameConfig, cls).__new__(cls, **defaults)
 
@@ -692,6 +693,7 @@ class SeniorityAwardsConfig(typing.NamedTuple('SeniorityAwardsConfig', (('enable
  ('active', bool),
  ('endTime', int),
  ('reminders', list),
+ ('notificationStart', int),
  ('clockOnNotification', int),
  ('showRewardNotification', bool),
  ('eventPrefix', str),
@@ -706,7 +708,7 @@ class SeniorityAwardsConfig(typing.NamedTuple('SeniorityAwardsConfig', (('enable
     __slots__ = ()
 
     def __new__(cls, **kwargs):
-        defaults = dict(enabled=False, active=False, endTime=0, reminders=[], clockOnNotification=0, showRewardNotification=False, eventPrefix='', receivedRewardsToken='', rewardEligibilityToken='', claimRewardToken='', claimVehicleRewardTokenPattern='', vehicleSelectionTokenPattern='', rewardQuestsPrefix='', categories={}, vehicleSelectionQuestPattern='')
+        defaults = dict(enabled=False, active=False, endTime=0, reminders=[], notificationStart=0, clockOnNotification=0, showRewardNotification=False, eventPrefix='', receivedRewardsToken='', rewardEligibilityToken='', claimRewardToken='', claimVehicleRewardTokenPattern='', vehicleSelectionTokenPattern='', rewardQuestsPrefix='', categories={}, vehicleSelectionQuestPattern='')
         defaults.update(kwargs)
         return super(SeniorityAwardsConfig, cls).__new__(cls, **defaults)
 
@@ -736,13 +738,13 @@ class EasyTankEquipConfig(typing.NamedTuple('EasyTankEquipConfig', (('enabled', 
         return self._replace(**dataToUpdate)
 
 
-class _LootBoxesTooltipConfig(namedtuple('_LootBoxesTooltipConfig', ('boxes',))):
+class LootBoxesTooltipConfig(namedtuple('LootBoxesTooltipConfig', ('boxes',))):
     __slots__ = ()
 
     def __new__(cls, **kwargs):
         defaults = dict(boxes={})
         defaults.update(kwargs)
-        return super(_LootBoxesTooltipConfig, cls).__new__(cls, **defaults)
+        return super(LootBoxesTooltipConfig, cls).__new__(cls, **defaults)
 
     def asDict(self):
         return self._asdict()
@@ -751,7 +753,7 @@ class _LootBoxesTooltipConfig(namedtuple('_LootBoxesTooltipConfig', ('boxes',)))
         return self._replace(**{'boxes': data})
 
 
-_crystalRewardInfo = namedtuple('_crystalRewardInfo', 'level, arenaType, winTop3, loseTop3, winTop10, loseTop10, topLength, firstTopLength')
+_crystalRewardInfo = namedtuple('_crystalRewardInfo', 'level, arenaType, winTop3, loseTop3, winTop10, loseTop10, topLength, firstTopLength, vehTypeCompDescr')
 
 class _crystalRewardConfigSection(namedtuple('_crystalRewardConfigSection', ('level', 'vehicle'))):
     __slots__ = ()
@@ -786,15 +788,28 @@ class _crystalRewardsConfig(namedtuple('_crystalRewardsConfig', ('limits', 'rewa
 
         return False
 
-    def getRewardInfoData(self):
+    def getLevelsRewardInfoData(self):
         results = []
         for level, rewardData in viewitems(self.rewards.level):
             for arenaBonusType, scoreData in viewitems(rewardData):
-                topWinRewards = listvalues(scoreData[True])
-                winTop3 = max(topWinRewards)
-                results.append(_crystalRewardInfo(level, arenaBonusType, winTop3=winTop3, loseTop3=max(viewvalues(scoreData[False])), winTop10=min(viewvalues(scoreData[True])), loseTop10=min(viewvalues(scoreData[False])), topLength=len(scoreData[True]), firstTopLength=topWinRewards.count(winTop3)))
+                results.append(self.__makeRewardInfo(level, arenaBonusType, scoreData))
 
         return results
+
+    def getVehiclesRewardInfoData(self):
+        results = []
+        for vehTypeCompDescr, rewardData in viewitems(self.rewards.vehicle):
+            level = vehicles.getVehicleType(vehTypeCompDescr).level
+            for arenaBonusType, scoreData in viewitems(rewardData):
+                results.append(self.__makeRewardInfo(level, arenaBonusType, scoreData, vehTypeCompDescr=vehTypeCompDescr))
+
+        return results
+
+    @staticmethod
+    def __makeRewardInfo(level, arenaBonusType, scoreData, vehTypeCompDescr=0):
+        topWinRewards = listvalues(scoreData[True])
+        winTop3 = max(topWinRewards)
+        return _crystalRewardInfo(level, arenaBonusType, winTop3=winTop3, loseTop3=max(viewvalues(scoreData[False])), winTop10=min(viewvalues(scoreData[True])), loseTop10=min(viewvalues(scoreData[False])), topLength=len(scoreData[True]), firstTopLength=topWinRewards.count(winTop3), vehTypeCompDescr=vehTypeCompDescr)
 
     def __isCrystalEarnPossible(self, arenaType, rewardData):
         return sum(chain(viewvalues(rewardData[arenaType][False]), viewvalues(rewardData[arenaType][True]))) > 0 if arenaType in rewardData else False
@@ -1508,7 +1523,7 @@ class ServerSettings(object):
         self.__bwShop = _BwShop()
         self.__rankedBattlesSettings = RankedBattlesConfig.defaults()
         self.__epicMetaGameSettings = _EpicMetaGameConfig()
-        self.__lootBoxesTooltipConfig = _LootBoxesTooltipConfig()
+        self.__lootBoxesTooltipConfig = LootBoxesTooltipConfig()
         self.__epicGameSettings = EpicGameConfig()
         self.__unitAssemblerConfig = _UnitAssemblerConfig.defaults()
         self.__telecomConfig = _TelecomConfig.defaults()
@@ -1585,7 +1600,7 @@ class ServerSettings(object):
         if 'ranked_config' in self.__serverSettings:
             self.__rankedBattlesSettings = makeTupleByDict(RankedBattlesConfig, self.__serverSettings['ranked_config'])
         if Configs.LOOTBOXES_TOOLTIP_CONFIG.value in self.__serverSettings:
-            self.__lootBoxesTooltipConfig = makeTupleByDict(_LootBoxesTooltipConfig, {'boxes': self.__serverSettings[Configs.LOOTBOXES_TOOLTIP_CONFIG.value]})
+            self.__lootBoxesTooltipConfig = makeTupleByDict(LootBoxesTooltipConfig, {'boxes': self.__serverSettings[Configs.LOOTBOXES_TOOLTIP_CONFIG.value]})
         if 'epic_config' in self.__serverSettings:
             LOG_DEBUG('epic_config', self.__serverSettings['epic_config'])
             self.__epicMetaGameSettings = makeTupleByDict(_EpicMetaGameConfig, self.__serverSettings['epic_config']['epicMetaGame'])
@@ -1782,8 +1797,8 @@ class ServerSettings(object):
             self.__updateEventBattles(serverSettingsDiff)
         if BonusCapsConst.CONFIG_NAME in serverSettingsDiff:
             BONUS_CAPS.OVERRIDE_BONUS_CAPS = serverSettingsDiff[BonusCapsConst.CONFIG_NAME]
-        if PremiumConfigs.PIGGYBANK in serverSettingsDiff:
-            self.__serverSettings[PremiumConfigs.PIGGYBANK] = serverSettingsDiff[PremiumConfigs.PIGGYBANK]
+        if PremiumConfigs.PIGGY_BANK in serverSettingsDiff:
+            self.__serverSettings[PremiumConfigs.PIGGY_BANK] = serverSettingsDiff[PremiumConfigs.PIGGY_BANK]
         if PremiumConfigs.DAILY_BONUS in serverSettingsDiff:
             self.__serverSettings[PremiumConfigs.DAILY_BONUS] = serverSettingsDiff[PremiumConfigs.DAILY_BONUS]
         if PremiumConfigs.PREM_QUESTS in serverSettingsDiff:
@@ -2155,7 +2170,7 @@ class ServerSettings(object):
         return self.__getGlobalSetting('lootBoxes_config', {})
 
     def getPiggyBankConfig(self):
-        return self.__getGlobalSetting(PremiumConfigs.PIGGYBANK, {})
+        return self.__getGlobalSetting(PremiumConfigs.PIGGY_BANK, {})
 
     def getAdditionalBonusConfig(self):
         return self.__getGlobalSetting(PremiumConfigs.DAILY_BONUS, {})

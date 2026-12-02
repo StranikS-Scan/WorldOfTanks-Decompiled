@@ -12419,7 +12419,7 @@
     </projection_decal>
   </itemGroup>
   <itemGroup>
-    <name>	Girls und Panzser 2026 Pin-Up	</name>
+    <name>	Girls und Panzer 2026 Pin-Up	</name>
     <userString>	#vehicle_customization:projection_decals/pin_up	</userString>
     <season>	ALL	</season>
     <historical>	1	</historical>
@@ -12446,9 +12446,15 @@
       <tags>	formfactor_square direction_left_to_right	</tags>
       <mirror>	false	</mirror>
     </projection_decal>
+    <projection_decal>
+      <id>	1422	</id>
+      <tags>	direction_left_to_right formfactor_square	</tags>
+      <texture>	gui/maps/vehicles/decals/projection_decals/pin_up/projection_decal_73.dds	</texture>
+      <userString>	#vehicle_customization:projection_decals/pin_up/projection_decal_73	</userString>
+    </projection_decal>
   </itemGroup>
   <itemGroup>
-    <name>	Girls und Panzser 2026	</name>
+    <name>	Girls und Panzer 2026	</name>
     <userString>	#vehicle_customization:projection_decals/special	</userString>
     <season>	ALL	</season>
     <historical>	1	</historical>
@@ -12474,6 +12480,12 @@
       <userString>	#vehicle_customization:projection_decals/special/projection_decal_1043	</userString>
       <tags>	formfactor_square direction_left_to_right	</tags>
       <mirror>	false	</mirror>
+    </projection_decal>
+    <projection_decal>
+      <id>	1421	</id>
+      <tags>	direction_left_to_right formfactor_square	</tags>
+      <texture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1121.dds	</texture>
+      <userString>	#vehicle_customization:projection_decals/special/projection_decal_1121	</userString>
     </projection_decal>
   </itemGroup>
   <itemGroup>
@@ -12546,6 +12558,9 @@
     <vehicleFilter>
       <exclude>
         <vehicles>	china:Ch01_Type59_Gold germany:G114_Rheinmetall_Skorpian germany:G119_Panzer58_BF poland:Pl15_60TP_Lewandowskiego_CFE_A usa:A13_T34_hvy_BF usa:A104_M4A3E8A usa:A126_PzVI_Tiger_II_capt usa:A174_T57_58_Rush_Ep1 ussr:R61_Object252_BF	</vehicles>
+      </exclude>
+      <exclude>
+        <tags>	excluded_from_customization	</tags>
       </exclude>
     </vehicleFilter>
     <projection_decal>
@@ -12748,6 +12763,72 @@
       <id>	1385	</id>
       <texture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1080.dds	</texture>
       <userString>	#vehicle_customization:projection_decals/special/projection_decal_1080	</userString>
+      <tags>	formfactor_square	</tags>
+      <mirror>	false	</mirror>
+    </projection_decal>
+    <projection_decal>
+      <id>	1424	</id>
+      <texture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1124.dds	</texture>
+      <userString>	#vehicle_customization:special_style/bp2026_november_1	</userString>
+      <tags>	styleOnly formfactor_rect1x2 hiddenInUI	</tags>
+      <mirror>	false	</mirror>
+      <glossTexture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1124_GMM.dds	</glossTexture>
+    </projection_decal>
+    <projection_decal>
+      <id>	1425	</id>
+      <texture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1125.dds	</texture>
+      <userString>	#vehicle_customization:special_style/bp2026_november_2	</userString>
+      <tags>	styleOnly formfactor_rect1x2 hiddenInUI	</tags>
+      <mirror>	false	</mirror>
+      <glossTexture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1125_GMM.dds	</glossTexture>
+    </projection_decal>
+    <projection_decal>
+      <id>	1426	</id>
+      <texture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1126.dds	</texture>
+      <userString>	#vehicle_customization:special_style/bp2026_november_3	</userString>
+      <tags>	styleOnly formfactor_rect1x2 hiddenInUI	</tags>
+      <mirror>	false	</mirror>
+      <glossTexture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1126_GMM.dds	</glossTexture>
+    </projection_decal>
+    <projection_decal>
+      <id>	1428	</id>
+      <texture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1128.dds	</texture>
+      <userString>	#vehicle_customization:projection_decals/special/projection_decal_1128	</userString>
+      <tags>	formfactor_square	</tags>
+      <mirror>	false	</mirror>
+    </projection_decal>
+    <projection_decal>
+      <id>	1429	</id>
+      <texture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1129.dds	</texture>
+      <userString>	#vehicle_customization:projection_decals/special/projection_decal_1129	</userString>
+      <tags>	formfactor_square	</tags>
+      <mirror>	false	</mirror>
+    </projection_decal>
+    <projection_decal>
+      <id>	1430	</id>
+      <texture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1130.dds	</texture>
+      <userString>	#vehicle_customization:projection_decals/special/projection_decal_1130	</userString>
+      <tags>	formfactor_square	</tags>
+      <mirror>	false	</mirror>
+    </projection_decal>
+    <projection_decal>
+      <id>	1431	</id>
+      <texture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1131.dds	</texture>
+      <userString>	#vehicle_customization:projection_decals/special/projection_decal_1131	</userString>
+      <tags>	formfactor_square	</tags>
+      <mirror>	false	</mirror>
+    </projection_decal>
+    <projection_decal>
+      <id>	1432	</id>
+      <texture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1132.dds	</texture>
+      <userString>	#vehicle_customization:projection_decals/special/projection_decal_1132	</userString>
+      <tags>	formfactor_square	</tags>
+      <mirror>	false	</mirror>
+    </projection_decal>
+    <projection_decal>
+      <id>	1433	</id>
+      <texture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1133.dds	</texture>
+      <userString>	#vehicle_customization:projection_decals/special/projection_decal_1133	</userString>
       <tags>	formfactor_square	</tags>
       <mirror>	false	</mirror>
     </projection_decal>
@@ -13087,6 +13168,22 @@
       <mirror>	false	</mirror>
       <glossTexture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1099_GMM.dds	</glossTexture>
     </projection_decal>
+    <projection_decal>
+      <id>	1512	</id>
+      <texture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1212.dds	</texture>
+      <userString>	#vehicle_customization:projection_decals/special/projection_decal_1212	</userString>
+      <tags>	formfactor_square styleOnly	</tags>
+      <mirror>	false	</mirror>
+      <glossTexture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1212_GMM.dds	</glossTexture>
+    </projection_decal>
+    <projection_decal>
+      <id>	1513	</id>
+      <texture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1213.dds	</texture>
+      <userString>	#vehicle_customization:projection_decals/special/projection_decal_1213	</userString>
+      <tags>	formfactor_square styleOnly	</tags>
+      <mirror>	false	</mirror>
+      <glossTexture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1212_GMM.dds	</glossTexture>
+    </projection_decal>
     <name>	OLS	</name>
   </itemGroup>
   <itemGroup>
@@ -13228,6 +13325,49 @@
     </projection_decal>
   </itemGroup>
   <itemGroup>
+    <name>	Advent Calendar 2026	</name>
+    <userString>	#vehicle_customization:projection_decals/special	</userString>
+    <season>	ALL	</season>
+    <historical>	1	</historical>
+    <priceGroup>	projection_decals 160g notInShop	</priceGroup>
+    <vehicleFilter>
+      <exclude>
+        <vehicles>	china:Ch01_Type59_Gold germany:G114_Rheinmetall_Skorpian germany:G119_Panzer58_BF usa:A13_T34_hvy_BF usa:A104_M4A3E8A usa:A126_PzVI_Tiger_II_capt ussr:R61_Object252_BF	</vehicles>
+      </exclude>
+      <exclude>
+        <tags>	excluded_from_customization	</tags>
+      </exclude>
+    </vehicleFilter>
+    <projection_decal>
+      <id>	1415	</id>
+      <texture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1115.dds	</texture>
+      <userString>	#vehicle_customization:projection_decals/special/projection_decal_1115	</userString>
+      <tags>	formfactor_square disableVerticalMirror	</tags>
+      <mirror>	false	</mirror>
+    </projection_decal>
+    <projection_decal>
+      <id>	1416	</id>
+      <texture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1116.dds	</texture>
+      <userString>	#vehicle_customization:projection_decals/special/projection_decal_1116	</userString>
+      <tags>	formfactor_square	</tags>
+      <mirror>	false	</mirror>
+    </projection_decal>
+    <projection_decal>
+      <id>	1417	</id>
+      <texture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1117.dds	</texture>
+      <userString>	#vehicle_customization:projection_decals/special/projection_decal_1117	</userString>
+      <tags>	formfactor_square	</tags>
+      <mirror>	false	</mirror>
+    </projection_decal>
+    <projection_decal>
+      <id>	1418	</id>
+      <texture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1118.dds	</texture>
+      <userString>	#vehicle_customization:projection_decals/special/projection_decal_1118	</userString>
+      <tags>	formfactor_square onlyVerticalMirror	</tags>
+      <mirror>	false	</mirror>
+    </projection_decal>
+  </itemGroup>
+  <itemGroup>
     <name>	WCI 2026	</name>
     <userString>	#vehicle_customization:projection_decals/special	</userString>
     <season>	ALL	</season>
@@ -13286,5 +13426,174 @@
       <tags>	formfactor_square disableVerticalMirror	</tags>
       <mirror>	false	</mirror>
     </projection_decal>
+  </itemGroup>
+  <itemGroup>
+    <name>	Well Deserved Award 2026	</name>
+    <userString>	#vehicle_customization:projection_decals/special	</userString>
+    <season>	ALL	</season>
+    <historical>	1	</historical>
+    <priceGroup>	projection_decals 160g notInShop	</priceGroup>
+    <vehicleFilter>
+      <exclude>
+        <vehicles>	china:Ch01_Type59_Gold germany:G114_Rheinmetall_Skorpian germany:G119_Panzer58_BF usa:A13_T34_hvy_BF usa:A104_M4A3E8A usa:A126_PzVI_Tiger_II_capt ussr:R61_Object252_BF	</vehicles>
+      </exclude>
+      <exclude>
+        <tags>	excluded_from_customization	</tags>
+      </exclude>
+    </vehicleFilter>
+    <projection_decal>
+      <id>	1434	</id>
+      <texture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1134.dds	</texture>
+      <userString>	#vehicle_customization:projection_decals/special/projection_decal_1134	</userString>
+      <tags>	formfactor_square	</tags>
+      <mirror>	false	</mirror>
+    </projection_decal>
+  </itemGroup>
+  <itemGroup>
+    <name>	Winter Raid 27	</name>
+    <userString>	#vehicle_customization:projection_decals/holiday	</userString>
+    <season>	ALL	</season>
+    <historical>	2	</historical>
+    <priceGroup>	projection_decals 160g notInShop	</priceGroup>
+    <vehicleFilter>
+      <exclude>
+        <vehicles>	china:Ch01_Type59_Gold germany:G114_Rheinmetall_Skorpian germany:G119_Panzer58_BF usa:A13_T34_hvy_BF usa:A104_M4A3E8A usa:A126_PzVI_Tiger_II_capt ussr:R61_Object252_BF	</vehicles>
+      </exclude>
+      <exclude>
+        <tags>	excluded_from_customization	</tags>
+      </exclude>
+    </vehicleFilter>
+    <projection_decal>
+      <id>	1435	</id>
+      <texture>	gui/maps/vehicles/decals/projection_decals/holiday/projection_decal_664.dds	</texture>
+      <userString>	#vehicle_customization:projection_decals/holiday/projection_decal_664	</userString>
+      <tags>	direction_left_to_right formfactor_square	</tags>
+      <mirror>	true	</mirror>
+    </projection_decal>
+  </itemGroup>
+  <itemGroup>
+    <userString>	#vehicle_customization:projection_decals/special	</userString>
+    <season>	ALL	</season>
+    <historical>	1	</historical>
+    <priceGroup>	projection_decals 160g notInShop	</priceGroup>
+    <vehicleFilter>
+      <exclude>
+        <vehicles>	china:Ch01_Type59_Gold germany:G114_Rheinmetall_Skorpian germany:G119_Panzer58_BF usa:A13_T34_hvy_BF usa:A104_M4A3E8A usa:A126_PzVI_Tiger_II_capt ussr:R61_Object252_BF	</vehicles>
+      </exclude>
+      <exclude>
+        <tags>	excluded_from_customization	</tags>
+      </exclude>
+    </vehicleFilter>
+    <projection_decal>
+      <id>	1437	</id>
+      <texture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1137.dds	</texture>
+      <userString>	#vehicle_customization:special_style/ny_boxes_2026_1	</userString>
+      <tags>	formfactor_rect1x2 styleOnly hiddenInUI	</tags>
+      <mirror>	false	</mirror>
+    </projection_decal>
+    <projection_decal>
+      <id>	1438	</id>
+      <texture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1138.dds	</texture>
+      <userString>	#vehicle_customization:special_style/ny_boxes_2026_1	</userString>
+      <tags>	formfactor_square styleOnly hiddenInUI	</tags>
+      <mirror>	false	</mirror>
+    </projection_decal>
+    <projection_decal>
+      <id>	1439	</id>
+      <texture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1139.dds	</texture>
+      <userString>	#vehicle_customization:special_style/ny_boxes_2026_2	</userString>
+      <tags>	formfactor_rect1x2 styleOnly hiddenInUI	</tags>
+      <mirror>	false	</mirror>
+      <glossTexture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1139_GMM.dds	</glossTexture>
+    </projection_decal>
+    <projection_decal>
+      <id>	1440	</id>
+      <texture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1140.dds	</texture>
+      <userString>	#vehicle_customization:special_style/ny_boxes_2026_3	</userString>
+      <tags>	formfactor_rect1x2 styleOnly hiddenInUI	</tags>
+      <mirror>	false	</mirror>
+      <glossTexture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1140_GMM.dds	</glossTexture>
+    </projection_decal>
+    <projection_decal>
+      <id>	1441	</id>
+      <texture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1141.dds	</texture>
+      <userString>	#vehicle_customization:special_style/ny_boxes_2026_4	</userString>
+      <tags>	formfactor_rect1x2 styleOnly hiddenInUI	</tags>
+      <mirror>	false	</mirror>
+      <glossTexture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1141_GMM.dds	</glossTexture>
+    </projection_decal>
+    <projection_decal>
+      <id>	1442	</id>
+      <texture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1142.dds	</texture>
+      <userString>	#vehicle_customization:special_style/ny_boxes_2026_6	</userString>
+      <tags>	formfactor_square styleOnly hiddenInUI	</tags>
+      <mirror>	false	</mirror>
+      <glossTexture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1142_GMM.dds	</glossTexture>
+    </projection_decal>
+    <name>	NY boxes 2026	</name>
+  </itemGroup>
+  <itemGroup>
+    <userString>	#vehicle_customization:projection_decals/special	</userString>
+    <season>	ALL	</season>
+    <historical>	1	</historical>
+    <priceGroup>	projection_decals 220g notInShop	</priceGroup>
+    <vehicleFilter>
+      <exclude>
+        <vehicles>	china:Ch01_Type59_Gold germany:G114_Rheinmetall_Skorpian germany:G119_Panzer58_BF usa:A13_T34_hvy_BF usa:A104_M4A3E8A usa:A126_PzVI_Tiger_II_capt ussr:R61_Object252_BF	</vehicles>
+      </exclude>
+      <exclude>
+        <tags>	excluded_from_customization	</tags>
+      </exclude>
+    </vehicleFilter>
+    <projection_decal>
+      <id>	1443	</id>
+      <texture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1143.dds	</texture>
+      <userString>	#vehicle_customization:projection_decals/special/projection_decal_1143	</userString>
+      <tags>	formfactor_square	</tags>
+      <mirror>	false	</mirror>
+    </projection_decal>
+    <projection_decal>
+      <id>	1444	</id>
+      <texture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1144.dds	</texture>
+      <userString>	#vehicle_customization:projection_decals/special/projection_decal_1144	</userString>
+      <tags>	formfactor_square	</tags>
+      <mirror>	false	</mirror>
+    </projection_decal>
+    <projection_decal>
+      <id>	1445	</id>
+      <texture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1145.dds	</texture>
+      <userString>	#vehicle_customization:projection_decals/special/projection_decal_1145	</userString>
+      <tags>	formfactor_square	</tags>
+      <mirror>	false	</mirror>
+    </projection_decal>
+    <projection_decal>
+      <id>	1446	</id>
+      <texture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1146.dds	</texture>
+      <userString>	#vehicle_customization:projection_decals/special/projection_decal_1146	</userString>
+      <tags>	formfactor_square	</tags>
+      <mirror>	false	</mirror>
+    </projection_decal>
+    <projection_decal>
+      <id>	1447	</id>
+      <texture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1147.dds	</texture>
+      <userString>	#vehicle_customization:projection_decals/special/projection_decal_1147	</userString>
+      <tags>	formfactor_square	</tags>
+      <mirror>	false	</mirror>
+    </projection_decal>
+    <projection_decal>
+      <id>	1448	</id>
+      <texture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1148.dds	</texture>
+      <userString>	#vehicle_customization:projection_decals/special/projection_decal_1148	</userString>
+      <tags>	formfactor_square	</tags>
+      <mirror>	false	</mirror>
+    </projection_decal>
+    <projection_decal>
+      <id>	1449	</id>
+      <texture>	gui/maps/vehicles/decals/projection_decals/special/projection_decal_1149.dds	</texture>
+      <userString>	#vehicle_customization:projection_decals/special/projection_decal_1149	</userString>
+      <tags>	formfactor_square	</tags>
+      <mirror>	false	</mirror>
+    </projection_decal>
+    <name>	NY boxes 2026	</name>
   </itemGroup>
 </projection_decals.xml>

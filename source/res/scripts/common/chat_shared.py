@@ -1341,7 +1341,8 @@ SYS_MESSAGE_TYPE = Enumeration('systemMessageType', ['serverReboot',
  'wotPlusUpgrade',
  'piggyBankCreditsFull',
  'challengeMissionFail',
- 'personalMission4Quest'])
+ 'personalMission4Quest',
+ 'piggyBankFreeXpFull'])
 SYS_MESSAGE_IMPORTANCE = Enumeration('systemMessageImportance', ['normal', 'high'])
 SM_REQUEST_PERSONAL_MESSAGES_FLAG = 1
 SM_REQUEST_SYSTEM_MESSAGES_FLAG = 2

@@ -24,7 +24,7 @@ from gui.Scaleform.daapi.view.lobby.clans.clan_helpers import getClanQuestURL
 from gui.Scaleform.daapi.view.lobby.lobby_constants import getSettingsWindowAlias
 from gui.Scaleform.daapi.view.lobby.referral_program.referral_program_helpers import getReferralProgramURL
 from gui.Scaleform.daapi.view.lobby.shared.states import BrowserLobbyTopState
-from gui.Scaleform.daapi.view.lobby.store.browser.shop_helpers import getBuyBattlePassUrl, getBuyCollectibleVehiclesUrl, getClientControlledCloseCtx, getShopURL, getTelecomRentVehicleUrl
+from gui.Scaleform.daapi.view.lobby.store.browser.shop_helpers import getBuyBattlePassUrl, getBuyCollectibleVehiclesUrl, getClientControlledCloseCtx, getShopURL, getTelecomRentVehicleUrl, getPlayerSeniorityAwardsUrl
 from gui.Scaleform.framework import ScopeTemplates
 from gui.Scaleform.framework.entities.View import ViewKey
 from gui.Scaleform.framework.entities.sf_window import SFWindow
@@ -70,7 +70,7 @@ from items import ITEM_TYPES, parseIntCompactDescr
 from items import vehicles as vehicles_core
 from nations import NAMES
 from skeletons.gui.app_loader import IAppLoader
-from skeletons.gui.game_control import IBattlePassController, IBoostersController, IBrowserController, IClanNotificationController, ICollectionsSystemController, IHeroTankController, ILimitedUIController, IMarathonEventsController, IReferralProgramController
+from skeletons.gui.game_control import IBattlePassController, IBoostersController, IBrowserController, IClanNotificationController, ICollectionsSystemController, IHeroTankController, ILimitedUIController, IMarathonEventsController, IReferralProgramController, ISeniorityAwardsController
 from skeletons.gui.goodies import IGoodiesCache
 from skeletons.gui.impl import IGuiLoader, INotificationWindowController
 from skeletons.gui.lobby_context import ILobbyContext
@@ -920,11 +920,11 @@ def showClanQuestWindow(url=None):
     return
 
 
-def showTankPremiumAboutPage():
+def showTankPremiumAboutPage(alias=VIEW_ALIAS.BROWSER_LOBBY_TOP_SUB):
     url = GUI_SETTINGS.premiumInfo.get('baseURL')
     if url is None:
         _logger.error('premiumInfo.baseURL is missed')
-    showBrowserOverlayView(url, alias=VIEW_ALIAS.BROWSER_LOBBY_TOP_SUB)
+    showBrowserOverlayView(url, alias=alias)
     return
 
 
@@ -974,12 +974,12 @@ def showProgressiveRewardAwardWindow(bonuses, specialRewardType, currentStep, no
 
 
 @dependency.replace_none_kwargs(notificationMgr=INotificationWindowController)
-def showSeniorityRewardVehiclesWindow(vehicles=None, fromEntryPoint=True, notificationMgr=None):
+def showSeniorityRewardVehiclesWindow(vehicles=None, category=None, isInitialFlow=False, notificationMgr=None):
     from gui.impl.lobby.seniority_awards.seniority_awards_vehicles_view import SeniorityRewardVehiclesWindow
     viewID = R.views.mono.seniority_awards.vehicle_rewards()
     uiLoader = dependency.instance(IGuiLoader)
     if uiLoader.windowsManager.getViewByLayoutID(viewID) is None:
-        window = SeniorityRewardVehiclesWindow(viewID, vehicles, fromEntryPoint)
+        window = SeniorityRewardVehiclesWindow(viewID, vehicles, category, isInitialFlow)
         notificationMgr.append(WindowNotificationCommand(window))
     else:
         _logger.error('SeniorityRewardVehiclesWindow already exists')
@@ -987,16 +987,56 @@ def showSeniorityRewardVehiclesWindow(vehicles=None, fromEntryPoint=True, notifi
 
 
 @dependency.replace_none_kwargs(notificationMgr=INotificationWindowController)
-def showSeniorityRewardAwardWindow(data, notificationMgr=None):
+def showSeniorityRewardAwardWindow(data, category=None, notificationMgr=None):
     from gui.impl.lobby.seniority_awards.seniority_reward_award_view import SeniorityRewardAwardWindow
     viewID = R.views.mono.seniority_awards.rewards()
     uiLoader = dependency.instance(IGuiLoader)
     if uiLoader.windowsManager.getViewByLayoutID(viewID) is None:
-        window = SeniorityRewardAwardWindow(data, viewID)
+        window = SeniorityRewardAwardWindow(data, category, viewID)
         notificationMgr.append(WindowNotificationCommand(window))
     else:
         _logger.error('SeniorityRewardAwardWindow already exists')
     return
+
+
+def _queueSeniorityExtraRewards():
+    from gui.shared.system_factory import collectSeniorityAwardsExtraRewards
+    isQueued = False
+    for showExtraRewards in collectSeniorityAwardsExtraRewards():
+        if showExtraRewards():
+            isQueued = True
+
+    return isQueued
+
+
+@dependency.replace_none_kwargs(seniorityCtrl=ISeniorityAwardsController)
+def showSeniorityVehicleSelectionFlow(seniorityCtrl=None):
+    if not seniorityCtrl.isVehicleSelectionAvailable:
+        return
+    showSeniorityRewardVehiclesWindow()
+    _queueSeniorityExtraRewards()
+
+
+@dependency.replace_none_kwargs(seniorityCtrl=ISeniorityAwardsController)
+def _queueAvailableSeniorityRewards(seniorityCtrl=None):
+    isQueued = False
+    if seniorityCtrl.isVehicleSelectionAvailable:
+        showSeniorityRewardVehiclesWindow()
+        isQueued = True
+    if _queueSeniorityExtraRewards():
+        isQueued = True
+    return isQueued
+
+
+@dependency.replace_none_kwargs(seniorityCtrl=ISeniorityAwardsController)
+def showSeniorityAwards(seniorityCtrl=None):
+    if not seniorityCtrl.isRewardReceived:
+        seniorityCtrl.claimReward()
+        return
+    if _queueAvailableSeniorityRewards():
+        return
+    if seniorityCtrl.getSACoin() > 0:
+        showShop(getPlayerSeniorityAwardsUrl())
 
 
 @dependency.replace_none_kwargs(battlePass=IBattlePassController)
@@ -1008,7 +1048,7 @@ def showBattlePass(childStateID=R.invalid(), chapterID=0, selectedChapter=0, bat
         return
     childStateID, chapterID = getActualBattlePassIDs(childStateID, chapterID)
     if directNavigation:
-        STATES[childStateID].goTo(chapterID=chapterID, **kwargs)
+        STATES[childStateID].goTo(childStateID=childStateID, chapterID=chapterID, **kwargs)
         return
     guiLoader = dependency.instance(IGuiLoader)
     bp = R.aliases.battle_pass

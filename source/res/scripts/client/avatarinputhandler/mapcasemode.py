@@ -90,6 +90,8 @@ class _VehiclesSelector(object):
         self.__clearEdgedVehicles()
         vehicles = [ v for v in BigWorld.player().vehicles if self._validateVehicle(v) ]
         selected = self.__intersectChecker(vehicles)
+        if not selected:
+            return
         for v in selected:
             v.drawEdge(True)
             self.__edgedVehicles.append(v)
@@ -368,6 +370,10 @@ class _ArenaBoundsAreaStrikeSelector(_AreaStrikeSelector):
     def _updateOutFromBoundsPosition(self, position):
         if self.__outFromBoundsAimArea:
             self.__outFromBoundsAimArea.relocate(position, self.direction)
+
+    def _enableAccurateCollision(self, value):
+        if self.__outFromBoundsAimArea:
+            self.__outFromBoundsAimArea.enableAccurateCollision(value)
 
 
 class _DirectionalAreaStrikeSelector(_AreaStrikeSelector):

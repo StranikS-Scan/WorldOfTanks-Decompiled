@@ -4,7 +4,7 @@ from frameworks.wulf import ViewSettings
 from gui.impl.gen import R
 from gui.impl.gen.view_models.views.lobby.pet_system.tooltips.pet_storage_tooltip_model import PetStorageTooltipModel
 from gui.impl.pub import ViewImpl
-from gui.pet_system.bonus_helper import BonusItem
+from gui.pet_system.bonus_helper import BonusItem, BonusNameToPromoStr
 from gui.pet_system.pet_item_helper import PetItem
 from helpers import dependency
 from skeletons.gui.pet_system import IPetSystemController
@@ -34,7 +34,7 @@ class PetStorageTooltip(ViewImpl):
             model.setIsUnsuitableMode(not self.__petController.checkBonusCapsForPetBonus())
             activeBonusID = BonusItem.getActiveBonus()
             if activeBonusID:
-                model.setBonusName(BonusItem.getBonusName(activeBonusID))
+                model.setBonusName(BonusNameToPromoStr.get(BonusItem.getBonusName(activeBonusID), ''))
                 model.setBonusValue(BonusItem.getBonusValue(activeBonusID))
                 totalCount = BonusItem.getBonusesPerDay()
                 model.setCurrentBattleCount(totalCount - BonusItem.getAppliedBonusCount())

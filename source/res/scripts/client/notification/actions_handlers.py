@@ -34,7 +34,7 @@ from gui.prestige.prestige_helpers import showPrestigeOnboardingWindow, showPres
 from gui.ranked_battles import ranked_helpers
 from gui.server_events.events_dispatcher import showMissionsMapboxProgression, showPersonalMission, showBanWindow, showPenaltyWindow, showWarningWindow, showBattleMatters, showChallenges
 from gui.shared import EVENT_BUS_SCOPE, actions, event_dispatcher as shared_events, events, g_eventBus
-from gui.shared.event_dispatcher import hideWebBrowserOverlay, showBattlePass, showBlueprintsSalePage, showCollectionAwardsWindow, showCollectionWindow, showCollectionsMainPage, showDelayedReward, showEpicBattlesAfterBattleWindow, showProgressiveRewardWindow, showRankedYearAwardWindow, showShop, showSteamConfirmEmailOverlay, showWinbackSelectRewardView, showBarracks, showSeniorityRewardVehiclesWindow, showAdvancedAchievementsView, showTrophiesView, showAdvancedAchievementsCatalogView, showExchangeGoldWindow, showExchangeFreeXPWindow, showCrewPostProgressionView, showPersonalMissionMainWindow, showPetStorageView, showSubscriptionsPage
+from gui.shared.event_dispatcher import hideWebBrowserOverlay, showBattlePass, showBlueprintsSalePage, showCollectionAwardsWindow, showCollectionWindow, showCollectionsMainPage, showDelayedReward, showEpicBattlesAfterBattleWindow, showProgressiveRewardWindow, showRankedYearAwardWindow, showShop, showSteamConfirmEmailOverlay, showWinbackSelectRewardView, showBarracks, showSeniorityVehicleSelectionFlow, showAdvancedAchievementsView, showTrophiesView, showAdvancedAchievementsCatalogView, showExchangeGoldWindow, showExchangeFreeXPWindow, showCrewPostProgressionView, showPersonalMissionMainWindow, showPetStorageView, showSubscriptionsPage
 from gui.shared.gui_items import GUI_ITEM_TYPE
 from gui.shared.gui_items.processors.common import ClaimRewardForPostProgression
 from gui.shared.notifications import NotificationPriorityLevel
@@ -1179,9 +1179,10 @@ class _OpenSeniorityAwardsVehicleSelection(NavigationDisabledActionHandler):
         pass
 
     def doAction(self, model, entityID, action):
+        if not self.__seniorityAwardCtrl.isEntryPointActive:
+            return
         self.__uiVehicleSelectionNotificationLogger.handleClickAction()
-        if self.__seniorityAwardCtrl.isVehicleSelectionAvailable:
-            showSeniorityRewardVehiclesWindow()
+        showSeniorityVehicleSelectionFlow()
 
 
 class _OpenWinbackSelectableRewardView(NavigationDisabledActionHandler):
@@ -1514,9 +1515,8 @@ class _ChallengesReminderNotification(NavigationDisabledActionHandler):
         pass
 
     def doAction(self, model, entityID, action):
-        expiringChallenge = first(self.__challenges.getSoonEndingChallenges())
-        if expiringChallenge is not None and expiringChallenge.isExpiringSoon:
-            showChallenges(expiringChallenge.challengeID)
+        challenge = first(self.__challenges.getSoonEndingChallengesForCompletions()) or first(self.__challenges.getSoonEndingChallenges())
+        showChallenges(challenge.challengeID if challenge is not None else None)
         return
 
 

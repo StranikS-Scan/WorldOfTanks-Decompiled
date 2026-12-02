@@ -62,6 +62,9 @@ class BattleMattersMissionComponent(InjectComponentAdaptor, BattleMattersViewMet
     def markVisited(self):
         pass
 
+    def isVehicleSelectionShown(self):
+        return isinstance(self._injectView, BattleMattersVehicleSelectionView)
+
     def _addInjectContentListeners(self):
         if getattr(self._injectView.viewModel, 'onShowView', None):
             self._injectView.viewModel.onShowView += self._onViewReady

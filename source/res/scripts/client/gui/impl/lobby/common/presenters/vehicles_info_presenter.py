@@ -53,6 +53,7 @@ class VehiclesInfoPresenter(ViewComponent[VehiclesInfoModel]):
          'nationChangeAvailable': vehicle.isNationChangeAvailable,
          'favorite': vehicle.isFavorite,
          'crystalEarning': vehicle.isEarnCrystals,
+         'freeXpReserve': vehicle.isFreeXpReserve,
          'comparable': isValidVehicleForComparing(vehicle),
          'canInstallAttachments': vehicle in self.__vehiclesWithAttachments and not vehicle.isOutfitLocked and not vehicle.isProgressionDecalsOnly,
          'rent': {'isRented': vehicle.isRented,

@@ -120,6 +120,7 @@ class PLATOON(object):
     MEMBERS_FOOTER_VEHICLESGROUPISFULL_HEAVYTANK = '#platoon:members/footer/vehiclesGroupIsFull/heavyTank'
     MEMBERS_FOOTER_VEHICLESGROUPISFULL_AT_SPG = '#platoon:members/footer/vehiclesGroupIsFull/AT_SPG'
     MEMBERS_FOOTER_VEHICLESGROUPISFULL_SPG = '#platoon:members/footer/vehiclesGroupIsFull/SPG'
+    MEMBERS_FOOTER_VEHICLESGROUPISFULL_AUTOCANNON = '#platoon:members/footer/vehiclesGroupIsFull/autocannon'
     MEMBERS_FOOTER_COMP7TOPPLAYER = '#platoon:members/footer/comp7TopPlayer'
     MEMBERS_FOOTER_COMP7LIMITATIONS = '#platoon:members/footer/comp7Limitations'
     MEMBERS_FOOTER_COMP7INVITE = '#platoon:members/footer/comp7Invite'

@@ -316,7 +316,8 @@ class TankCarouselFilterPopover(VehiclesFilterPopover):
      FILTER_KEYS.FAVORITE,
      FILTER_KEYS.PREMIUM,
      FILTER_KEYS.ELITE,
-     FILTER_KEYS.CRYSTALS]
+     FILTER_KEYS.CRYSTALS,
+     FILTER_KEYS.FREE_XP_RESERVE]
     __settingsCore = dependency.descriptor(ISettingsCore)
 
     def __init__(self, ctx):
@@ -406,6 +407,9 @@ class HangarTankCarouselFilterPopover(TankCarouselFilterPopover):
         hasCrystalRewards = FILTER_KEYS.CRYSTALS in specialsList
         if hasCrystalRewards and not dynamicEconomics.checkCurrentCrystalRewards(default=hasCrystalRewards):
             specialsList.remove(FILTER_KEYS.CRYSTALS)
+        hasFreeXpReserve = FILTER_KEYS.FREE_XP_RESERVE in specialsList
+        if hasFreeXpReserve and not dynamicEconomics.checkCurrentBonusCaps(_CAPS.PIGGY_BANK_FREE_XP, default=False):
+            specialsList.remove(FILTER_KEYS.FREE_XP_RESERVE)
         return specialsList
 
     def changeFilter(self, sectionId, itemId):

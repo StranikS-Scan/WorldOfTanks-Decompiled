@@ -1,11 +1,14 @@
 # Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/client/gui/impl/lobby/crystals_promo/crystals_promo_view.py
+from __future__ import absolute_import
+import logging
 from account_helpers.AccountSettings import AccountSettings, CRYSTALS_INFO_SHOWN
 from constants import ARENA_BONUS_TYPE, IS_CHINA
 from frameworks.wulf import ViewFlags, ViewSettings
 from gui.Scaleform.daapi.view.lobby.store.browser.shop_helpers import getBonsDevicesUrl, getBonsVehiclesUrl, getBonsInstructionsUrl
 from gui.impl.backport.backport_system_locale import getIntegralFormat
 from gui.impl.gen import R
+from gui.impl.gen.view_models.views.lobby.crystals_promo.battle_type_model import BattleTypeModel, battleTypes as BattleTypesEnum
 from gui.impl.gen.view_models.views.lobby.crystals_promo.condition_model import ConditionModel
 from gui.impl.gen.view_models.views.lobby.crystals_promo.crystals_promo_view_model import CrystalsPromoViewModel
 from gui.impl.pub import ViewImpl
@@ -15,13 +18,14 @@ from helpers import dependency, server_settings
 from shared_utils import findFirst
 from skeletons.gui.app_loader import IAppLoader
 from skeletons.gui.lobby_context import ILobbyContext
+_logger = logging.getLogger(__name__)
 _DEFAULT_VEHICLE_PRICE = 1500
 _DEFAULT_EQUIPMENT_PRICE = 3000
 _DEFAULT_INSTRUCTION_PRICE = 6
 _DEFAULT_LEVEL = 10
+_DEFAULT_VEHICLE_DESCR = 65617
 
 class CrystalsPromoView(ViewImpl):
-    __slots__ = ('__destroyViewObject', '__shopUrlsMap')
     __lobbyContext = dependency.descriptor(ILobbyContext)
     __appLoader = dependency.descriptor(IAppLoader)
 
@@ -63,10 +67,14 @@ class CrystalsPromoView(ViewImpl):
         super(CrystalsPromoView, self)._finalize()
 
     def __updateCondition(self, model):
-        config = self.__lobbyContext.getServerSettings().getCrystalRewardConfig().getRewardInfoData()
-        randomItem = findFirst(lambda i: i.arenaType == ARENA_BONUS_TYPE.REGULAR and i.level == _DEFAULT_LEVEL, config)
-        if randomItem is not None:
-            self.__fillBattleItemModel(model.battleType, randomItem, 'random')
+        config = self.__lobbyContext.getServerSettings().getCrystalRewardConfig()
+        randomLevelInfo = findFirst(lambda i: i.arenaType == ARENA_BONUS_TYPE.REGULAR and i.level == _DEFAULT_LEVEL, config.getLevelsRewardInfoData())
+        premiumVehicleInfo = findFirst(lambda i: i.arenaType == ARENA_BONUS_TYPE.REGULAR and i.vehTypeCompDescr == _DEFAULT_VEHICLE_DESCR, config.getVehiclesRewardInfoData())
+        if premiumVehicleInfo is None:
+            _logger.warning('CrystalsPromoView: no crystal rewards configured for vehicle %d, falling back to level rewards', _DEFAULT_VEHICLE_DESCR)
+            premiumVehicleInfo = randomLevelInfo
+        if randomLevelInfo is not None:
+            self.__fillBattleTypesByVehicle(model.getBattleTypesByVehicle(), randomLevelInfo, premiumVehicleInfo)
         return
 
     @server_settings.serverSettingsChangeListener('crystal_rewards_config')
@@ -82,11 +90,21 @@ class CrystalsPromoView(ViewImpl):
             self.destroyWindow()
         return
 
+    def __fillBattleTypesByVehicle(self, battleTypes, levelInfo, vehicleInfo):
+        battleTypes.clear()
+        for rewardsInfo in (levelInfo, vehicleInfo):
+            model = BattleTypeModel()
+            self.__fillBattleItemModel(model, rewardsInfo)
+            battleTypes.addViewModel(model)
+
+        battleTypes.invalidate()
+
     @classmethod
-    def __fillBattleItemModel(cls, model, item, bonusTypeLabel):
+    def __fillBattleItemModel(cls, model, item):
+        bonusType = BattleTypesEnum.VEHICLES if item.vehTypeCompDescr else BattleTypesEnum.LEVELS
         conditions = [cls.__createConditionModel(item.firstTopLength, item.winTop3, item.loseTop3), cls.__createConditionModel(item.topLength, item.winTop10, item.loseTop10)]
-        model.setTitle(R.strings.menu.crystals.info.tab.get.dyn(bonusTypeLabel)())
-        model.setIcon(R.images.gui.maps.icons.crystalsInfo.get.dyn(bonusTypeLabel)())
+        model.setTitle(R.strings.menu.crystals.info.tab.get.dyn(bonusType.value)())
+        model.setBonusBattleType(bonusType)
         model.conditions.clearItems()
         for condition in conditions:
             model.conditions.addViewModel(condition)

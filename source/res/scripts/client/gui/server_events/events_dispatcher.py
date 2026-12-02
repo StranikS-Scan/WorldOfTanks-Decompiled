@@ -10,7 +10,7 @@ from gui.Scaleform.framework.managers.loaders import SFViewLoadParams
 from gui.Scaleform.genConsts.PERSONAL_MISSIONS_ALIASES import PERSONAL_MISSIONS_ALIASES
 from gui.Scaleform.genConsts.QUESTS_ALIASES import QUESTS_ALIASES
 from gui.impl.gen.view_models.views.lobby.user_missions.hub.tabs.tab_id import TabId
-from gui.impl.lobby.reward_window import GiveAwayRewardWindow, PiggyBankRewardWindow, TwitchRewardWindow
+from gui.impl.lobby.reward_window import GiveAwayRewardWindow, TwitchRewardWindow
 from gui.impl.pub.notification_commands import EventNotificationCommand, NotificationEvent, WindowNotificationCommand
 from gui.prb_control.dispatcher import g_prbLoader
 from gui.server_events import anniversary_helper, awards, events_helpers, recruit_helper
@@ -417,14 +417,6 @@ def showMissionAward(quest, ctx):
                     shared_events.showMissionAwardWindow(missionAward)
 
 
-def showPiggyBankRewardWindow(creditsValue, isPremActive):
-    ctx = {'eventName': _PIGGY_BANK_EVENT_NAME,
-     'credits': creditsValue,
-     'isPremActive': isPremActive}
-    rewardWindow = PiggyBankRewardWindow(ctx)
-    rewardWindow.load()
-
-
 def showMetaBonusOverlayView(url, alias=VIEW_ALIAS.BROWSER_LOBBY_TOP_SUB, forcedSkipEscape=False, browserParams=None):
     notificationMgr = dependency.instance(INotificationWindowController)
     event = NotificationEvent(method=showBrowserOverlayView, url=url, alias=alias, forcedSkipEscape=forcedSkipEscape, browserParams=browserParams)
@@ -432,9 +424,9 @@ def showMetaBonusOverlayView(url, alias=VIEW_ALIAS.BROWSER_LOBBY_TOP_SUB, forced
 
 
 @dependency.replace_none_kwargs(notificationMgr=INotificationWindowController)
-def showCurrencyReserveAwardWindow(creditsValue, goldValue, notificationMgr=None):
+def showCurrencyReserveAwardWindow(rewards, notificationMgr=None):
     from gui.impl.lobby.currency_reserves.reserves_award_view import ReservesAwardWindow
-    notificationMgr.append(WindowNotificationCommand(ReservesAwardWindow(creditsValue, goldValue)))
+    notificationMgr.append(WindowNotificationCommand(ReservesAwardWindow(rewards)))
 
 
 def showSubscriptionScreen():

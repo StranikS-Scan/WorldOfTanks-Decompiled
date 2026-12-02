@@ -5,9 +5,6 @@
     <historical>	1	</historical>
     <priceGroup>	styles 750g notInShop	</priceGroup>
     <vehicleFilter>
-      <include>
-        <nations>	china	</nations>
-      </include>
       <exclude>
         <vehicles>	china:Ch01_Type59_Gold	</vehicles>
       </exclude>
@@ -55,9 +52,6 @@
     <historical>	1	</historical>
     <priceGroup>	styles 750g notInShop	</priceGroup>
     <vehicleFilter>
-      <include>
-        <nations>	ussr	</nations>
-      </include>
       <exclude>
         <vehicles>	ussr:R61_Object252_BF	</vehicles>
       </exclude>
@@ -105,9 +99,6 @@
     <historical>	1	</historical>
     <priceGroup>	styles 750g notInShop	</priceGroup>
     <vehicleFilter>
-      <include>
-        <nations>	czech france germany poland	</nations>
-      </include>
       <exclude>
         <vehicles>	germany:G114_Rheinmetall_Skorpian germany:G119_Panzer58_BF	</vehicles>
       </exclude>
@@ -155,9 +146,6 @@
     <historical>	1	</historical>
     <priceGroup>	styles 750g notInShop	</priceGroup>
     <vehicleFilter>
-      <include>
-        <nations>	japan sweden uk usa	</nations>
-      </include>
       <exclude>
         <vehicles>	usa:A13_T34_hvy_BF	</vehicles>
       </exclude>
@@ -33027,6 +33015,9 @@
       <exclude>
         <vehicles>	china:Ch01_Type59_Gold germany:G114_Rheinmetall_Skorpian germany:G119_Panzer58_BF poland:Pl15_60TP_Lewandowskiego_CFE_A usa:A13_T34_hvy_BF usa:A174_T57_58_Rush_Ep1 ussr:R61_Object252_BF	</vehicles>
       </exclude>
+      <exclude>
+        <tags>	excluded_from_customization	</tags>
+      </exclude>
     </vehicleFilter>
     <style>
       <id>	1243	</id>
@@ -35157,6 +35148,104 @@
         </outfit>
       </outfits>
     </style>
+    <style>
+      <id>	1461	</id>
+      <texture>	gui/maps/vehicles/styles/ols_2027_1.png	</texture>
+      <userString>	#vehicle_customization:special_style/ols_2027_1	</userString>
+      <description>	#vehicle_customization:special_style/ols_2027_1_desc	</description>
+      <tags>	questsProgression c11n2D	</tags>
+      <alternateItems>
+        <camouflage>
+          <id>	1229 1230	</id>
+        </camouflage>
+        <decal>
+          <id>	1394	</id>
+        </decal>
+      </alternateItems>
+      <outfits>
+        <outfit>
+          <season>	ALL	</season>
+          <camouflages>
+            <item>
+              <id>	1229	</id>
+              <appliedTo>	4368	</appliedTo>
+              <patternSize>	1	</patternSize>
+              <palette>	0	</palette>
+            </item>
+          </camouflages>
+          <paints>
+            <item>
+              <id>	743	</id>
+              <appliedTo>	30583	</appliedTo>
+            </item>
+          </paints>
+        </outfit>
+      </outfits>
+    </style>
+    <style>
+      <id>	1462	</id>
+      <texture>	gui/maps/vehicles/styles/ols_2027_1.png	</texture>
+      <userString>	#vehicle_customization:special_style/ols_2027_1	</userString>
+      <description>	#vehicle_customization:special_style/ols_2027_1_desc	</description>
+      <tags>	progression_required hiddenInUI c11n2D	</tags>
+      <outfits>
+        <outfit>
+          <season>	ALL	</season>
+          <camouflages>
+            <item>
+              <id>	1229	</id>
+              <appliedTo>	4368	</appliedTo>
+              <patternSize>	1	</patternSize>
+              <palette>	0	</palette>
+            </item>
+          </camouflages>
+          <paints>
+            <item>
+              <id>	743	</id>
+              <appliedTo>	30583	</appliedTo>
+            </item>
+          </paints>
+          <projection_decals>
+            <item>
+              <id>	1512	</id>
+              <tags>	safe front formfactor_square	</tags>
+            </item>
+          </projection_decals>
+        </outfit>
+      </outfits>
+    </style>
+    <style>
+      <id>	1463	</id>
+      <texture>	gui/maps/vehicles/styles/ols_2027_1.png	</texture>
+      <userString>	#vehicle_customization:special_style/ols_2027_1	</userString>
+      <description>	#vehicle_customization:special_style/ols_2027_1_desc	</description>
+      <tags>	progression_required hiddenInUI c11n2D	</tags>
+      <outfits>
+        <outfit>
+          <season>	ALL	</season>
+          <camouflages>
+            <item>
+              <id>	1230	</id>
+              <appliedTo>	4368	</appliedTo>
+              <patternSize>	1	</patternSize>
+              <palette>	0	</palette>
+            </item>
+          </camouflages>
+          <paints>
+            <item>
+              <id>	743	</id>
+              <appliedTo>	30583	</appliedTo>
+            </item>
+          </paints>
+          <projection_decals>
+            <item>
+              <id>	1513	</id>
+              <tags>	safe front formfactor_square	</tags>
+            </item>
+          </projection_decals>
+        </outfit>
+      </outfits>
+    </style>
   </itemGroup>
   <itemGroup>
     <userString>	#vehicle_customization:styles/special_styles	</userString>
@@ -35439,6 +35528,20 @@
         </outfit>
       </outfits>
     </style>
+  </itemGroup>
+  <itemGroup>
+    <userString>	#vehicle_customization:styles/special_styles	</userString>
+    <season>	ALL	</season>
+    <historical>	2	</historical>
+    <priceGroup>	styles 1500g notInShop	</priceGroup>
+    <vehicleFilter>
+      <exclude>
+        <vehicles>	china:Ch01_Type59_Gold germany:G114_Rheinmetall_Skorpian germany:G119_Panzer58_BF usa:A13_T34_hvy_BF ussr:R61_Object252_BF	</vehicles>
+      </exclude>
+      <exclude>
+        <tags>	excluded_from_customization	</tags>
+      </exclude>
+    </vehicleFilter>
     <style>
       <id>	1333	</id>
       <texture>	gui/maps/vehicles/styles/onslaught_2026_phoenix.png	</texture>
@@ -35846,6 +35949,191 @@
       </exclude>
     </vehicleFilter>
     <style>
+      <id>	1391	</id>
+      <texture>	gui/maps/vehicles/styles/advent_calendar_2026_1.png	</texture>
+      <userString>	#vehicle_customization:special_style/advent_calendar_2026_1	</userString>
+      <description>	#vehicle_customization:special_style/advent_calendar_2026_1_desc	</description>
+      <longDescriptionSpecial>	#vehicle_customization:special_style/advent_calendar_2026_1_desc/long	</longDescriptionSpecial>
+      <tags>	progression_required c11n2D	</tags>
+      <outfits>
+        <outfit>
+          <season>	all	</season>
+          <camouflages>
+            <item>
+              <id>	1171	</id>
+              <patternSize>	1	</patternSize>
+              <appliedTo>	4368	</appliedTo>
+              <palette>	0	</palette>
+            </item>
+          </camouflages>
+          <paints>
+            <item>
+              <id>	691	</id>
+              <appliedTo>	30583	</appliedTo>
+            </item>
+          </paints>
+        </outfit>
+      </outfits>
+      <itemFilters>
+        <projection_decal>
+          <include>
+            <itemGroupName>	Progression Decals	</itemGroupName>
+          </include>
+        </projection_decal>
+      </itemFilters>
+    </style>
+    <style>
+      <id>	1392	</id>
+      <texture>	gui/maps/vehicles/styles/advent_calendar_2026_2.png	</texture>
+      <userString>	#vehicle_customization:special_style/advent_calendar_2026_2	</userString>
+      <description>	#vehicle_customization:special_style/advent_calendar_2026_2_desc	</description>
+      <longDescriptionSpecial>	#vehicle_customization:special_style/advent_calendar_2026_2_desc/long	</longDescriptionSpecial>
+      <tags>	progression_required c11n2D	</tags>
+      <outfits>
+        <outfit>
+          <season>	all	</season>
+          <camouflages>
+            <item>
+              <id>	1172	</id>
+              <patternSize>	1	</patternSize>
+              <appliedTo>	4368	</appliedTo>
+              <palette>	0	</palette>
+            </item>
+          </camouflages>
+          <modifications>
+            <item>	8	</item>
+          </modifications>
+          <paints>
+            <item>
+              <id>	692	</id>
+              <appliedTo>	30583	</appliedTo>
+            </item>
+          </paints>
+        </outfit>
+      </outfits>
+      <itemFilters>
+        <projection_decal>
+          <include>
+            <itemGroupName>	Progression Decals	</itemGroupName>
+          </include>
+        </projection_decal>
+      </itemFilters>
+    </style>
+  </itemGroup>
+  <itemGroup>
+    <userString>	#vehicle_customization:styles/special_styles	</userString>
+    <season>	ALL	</season>
+    <historical>	1	</historical>
+    <priceGroup>	styles 1750g notInShop	</priceGroup>
+    <vehicleFilter>
+      <exclude>
+        <vehicles>	china:Ch01_Type59_Gold germany:G114_Rheinmetall_Skorpian germany:G119_Panzer58_BF usa:A13_T34_hvy_BF ussr:R61_Object252_BF	</vehicles>
+      </exclude>
+      <exclude>
+        <tags>	excluded_from_customization	</tags>
+      </exclude>
+    </vehicleFilter>
+    <style>
+      <id>	1397	</id>
+      <texture>	gui/maps/vehicles/styles/girls_und_panzer_leopon.png	</texture>
+      <userString>	#vehicle_customization:special_style/girls_und_panzer_leopon	</userString>
+      <description>	#vehicle_customization:special_style/girls_und_panzer_leopon_desc	</description>
+      <longDescriptionSpecial>	#vehicle_customization:special_style/girls_und_panzer_leopon_desc/long	</longDescriptionSpecial>
+      <tags>	c11n2D	</tags>
+      <outfits>
+        <outfit>
+          <season>	all	</season>
+          <paints>
+            <item>
+              <id>	696	</id>
+              <appliedTo>	30583	</appliedTo>
+            </item>
+          </paints>
+          <camouflages>
+            <item>
+              <id>	1273	</id>
+              <patternSize>	1	</patternSize>
+              <appliedTo>	272	</appliedTo>
+              <palette>	0	</palette>
+            </item>
+            <item>
+              <id>	1274	</id>
+              <patternSize>	1	</patternSize>
+              <appliedTo>	4096	</appliedTo>
+              <palette>	0	</palette>
+            </item>
+          </camouflages>
+        </outfit>
+      </outfits>
+    </style>
+  </itemGroup>
+  <itemGroup>
+    <userString>	#vehicle_customization:styles/special_styles	</userString>
+    <season>	ALL	</season>
+    <historical>	1	</historical>
+    <priceGroup>	styles 1750g notInShop	</priceGroup>
+    <vehicleFilter>
+      <exclude>
+        <vehicles>	china:Ch01_Type59_Gold germany:G114_Rheinmetall_Skorpian germany:G119_Panzer58_BF usa:A13_T34_hvy_BF ussr:R61_Object252_BF	</vehicles>
+      </exclude>
+      <exclude>
+        <tags>	excluded_from_customization	</tags>
+      </exclude>
+    </vehicleFilter>
+    <style>
+      <id>	1398	</id>
+      <texture>	gui/maps/vehicles/styles/girls_und_panzer_team_leoponsan.png	</texture>
+      <userString>	#vehicle_customization:special_style/girls_und_panzer_team_leoponsan	</userString>
+      <description>	#vehicle_customization:special_style/girls_und_panzer_team_leoponsan_desc	</description>
+      <longDescriptionSpecial>	#vehicle_customization:special_style/girls_und_panzer_team_leoponsan_desc/long	</longDescriptionSpecial>
+      <tags>	c11n2D	</tags>
+      <outfits>
+        <outfit>
+          <season>	all	</season>
+          <camouflages>
+            <item>
+              <id>	1	</id>
+              <patternSize>	1	</patternSize>
+              <appliedTo>	4368	</appliedTo>
+              <palette>	0	</palette>
+            </item>
+          </camouflages>
+          <paints>
+            <item>
+              <id>	695	</id>
+              <appliedTo>	30583	</appliedTo>
+            </item>
+          </paints>
+          <decals>
+            <item>
+              <id>	1365	</id>
+              <appliedTo>	13104	</appliedTo>
+            </item>
+          </decals>
+          <projection_decals>
+            <item>
+              <id>	431	</id>
+              <tags>	front formfactor_square safe	</tags>
+            </item>
+          </projection_decals>
+        </outfit>
+      </outfits>
+    </style>
+  </itemGroup>
+  <itemGroup>
+    <userString>	#vehicle_customization:styles/special_styles	</userString>
+    <season>	ALL	</season>
+    <historical>	1	</historical>
+    <priceGroup>	styles 1500g notInShop	</priceGroup>
+    <vehicleFilter>
+      <exclude>
+        <vehicles>	china:Ch01_Type59_Gold germany:G114_Rheinmetall_Skorpian germany:G119_Panzer58_BF usa:A13_T34_hvy_BF ussr:R61_Object252_BF	</vehicles>
+      </exclude>
+      <exclude>
+        <tags>	excluded_from_customization	</tags>
+      </exclude>
+    </vehicleFilter>
+    <style>
       <id>	1405	</id>
       <texture>	gui/maps/vehicles/styles/wci2026_progressive.png	</texture>
       <userString>	#vehicle_customization:special_style/wci2026_progressive	</userString>
@@ -36203,6 +36491,668 @@
               <appliedTo>	13104	</appliedTo>
             </item>
           </decals>
+        </outfit>
+      </outfits>
+      <itemFilters>
+        <projection_decal>
+          <include>
+            <itemGroupName>	Progression Decals	</itemGroupName>
+          </include>
+        </projection_decal>
+      </itemFilters>
+    </style>
+  </itemGroup>
+  <itemGroup>
+    <userString>	#vehicle_customization:styles/special_styles	</userString>
+    <season>	ALL	</season>
+    <historical>	1	</historical>
+    <priceGroup>	styles 1500g notInShop	</priceGroup>
+    <vehicleFilter>
+      <exclude>
+        <vehicles>	china:Ch01_Type59_Gold germany:G114_Rheinmetall_Skorpian germany:G119_Panzer58_BF usa:A13_T34_hvy_BF ussr:R61_Object252_BF	</vehicles>
+      </exclude>
+      <exclude>
+        <tags>	excluded_from_customization	</tags>
+      </exclude>
+    </vehicleFilter>
+    <style>
+      <id>	1414	</id>
+      <texture>	gui/maps/vehicles/styles/bp2026_november_1.png	</texture>
+      <description>	#vehicle_customization:special_style/bp2026_november_1_desc	</description>
+      <longDescriptionSpecial>	#vehicle_customization:special_style/bp2026_november_1_desc/long	</longDescriptionSpecial>
+      <userString>	#vehicle_customization:special_style/bp2026_november_1	</userString>
+      <tags>	c11n2D	</tags>
+      <outfits>
+        <outfit>
+          <season>	ALL	</season>
+          <camouflages>
+            <item>
+              <id>	1182	</id>
+              <appliedTo>	16	</appliedTo>
+              <patternSize>	1	</patternSize>
+              <palette>	0	</palette>
+            </item>
+            <item>
+              <id>	1183	</id>
+              <appliedTo>	4352	</appliedTo>
+              <patternSize>	1	</patternSize>
+              <palette>	0	</palette>
+            </item>
+          </camouflages>
+          <modifications>
+            <item>	7	</item>
+          </modifications>
+          <paints>
+            <item>
+              <id>	704	</id>
+              <appliedTo>	30583	</appliedTo>
+            </item>
+          </paints>
+          <projection_decals>
+            <item>
+              <id>	1424	</id>
+              <tags>	formfactor_rect1x2 cover	</tags>
+            </item>
+          </projection_decals>
+          <insignias>
+            <item>
+              <id>	139	</id>
+              <appliedTo>	4096	</appliedTo>
+            </item>
+          </insignias>
+        </outfit>
+      </outfits>
+    </style>
+    <style>
+      <id>	1415	</id>
+      <texture>	gui/maps/vehicles/styles/bp2026_november_2.png	</texture>
+      <description>	#vehicle_customization:special_style/bp2026_november_2_desc	</description>
+      <longDescriptionSpecial>	#vehicle_customization:special_style/bp2026_november_2_desc/long	</longDescriptionSpecial>
+      <userString>	#vehicle_customization:special_style/bp2026_november_2	</userString>
+      <tags>	c11n2D	</tags>
+      <outfits>
+        <outfit>
+          <season>	ALL	</season>
+          <camouflages>
+            <item>
+              <id>	1184	</id>
+              <appliedTo>	272	</appliedTo>
+              <patternSize>	1	</patternSize>
+              <palette>	0	</palette>
+            </item>
+            <item>
+              <id>	1185	</id>
+              <appliedTo>	4096	</appliedTo>
+              <patternSize>	1	</patternSize>
+              <palette>	0	</palette>
+            </item>
+          </camouflages>
+          <modifications>
+            <item>	7	</item>
+          </modifications>
+          <paints>
+            <item>
+              <id>	705	</id>
+              <appliedTo>	30583	</appliedTo>
+            </item>
+          </paints>
+          <projection_decals>
+            <item>
+              <id>	1425	</id>
+              <tags>	formfactor_rect1x2 cover	</tags>
+            </item>
+          </projection_decals>
+          <insignias>
+            <item>
+              <id>	141	</id>
+              <appliedTo>	4096	</appliedTo>
+            </item>
+          </insignias>
+        </outfit>
+      </outfits>
+    </style>
+    <style>
+      <id>	1416	</id>
+      <texture>	gui/maps/vehicles/styles/bp2026_november_3.png	</texture>
+      <description>	#vehicle_customization:special_style/bp2026_november_3_desc	</description>
+      <longDescriptionSpecial>	#vehicle_customization:special_style/bp2026_november_3_desc/long	</longDescriptionSpecial>
+      <userString>	#vehicle_customization:special_style/bp2026_november_3	</userString>
+      <tags>	c11n2D	</tags>
+      <outfits>
+        <outfit>
+          <season>	ALL	</season>
+          <camouflages>
+            <item>
+              <id>	1186	</id>
+              <appliedTo>	4368	</appliedTo>
+              <patternSize>	1	</patternSize>
+              <palette>	0	</palette>
+            </item>
+          </camouflages>
+          <paints>
+            <item>
+              <id>	706	</id>
+              <appliedTo>	30583	</appliedTo>
+            </item>
+          </paints>
+          <projection_decals>
+            <item>
+              <id>	1426	</id>
+              <tags>	formfactor_rect1x2 cover	</tags>
+            </item>
+          </projection_decals>
+          <insignias>
+            <item>
+              <id>	141	</id>
+              <appliedTo>	4096	</appliedTo>
+            </item>
+          </insignias>
+        </outfit>
+      </outfits>
+    </style>
+  </itemGroup>
+  <itemGroup>
+    <userString>	#vehicle_customization:styles/special_styles	</userString>
+    <season>	ALL	</season>
+    <historical>	1	</historical>
+    <priceGroup>	styles 1500g notInShop	</priceGroup>
+    <vehicleFilter>
+      <exclude>
+        <vehicles>	china:Ch01_Type59_Gold germany:G114_Rheinmetall_Skorpian germany:G119_Panzer58_BF usa:A13_T34_hvy_BF ussr:R61_Object252_BF	</vehicles>
+      </exclude>
+      <exclude>
+        <tags>	excluded_from_customization	</tags>
+      </exclude>
+    </vehicleFilter>
+    <style>
+      <id>	1417	</id>
+      <texture>	gui/maps/vehicles/styles/well_deserved_award_2026.png	</texture>
+      <userString>	#vehicle_customization:special_style/well_deserved_award_2026	</userString>
+      <description>	#vehicle_customization:special_style/well_deserved_award_2026_desc	</description>
+      <longDescriptionSpecial>	#vehicle_customization:special_style/well_deserved_award_2026_desc/long	</longDescriptionSpecial>
+      <tags>	progression_required c11n2D	</tags>
+      <outfits>
+        <outfit>
+          <season>	all	</season>
+          <camouflages>
+            <item>
+              <id>	1187	</id>
+              <patternSize>	1	</patternSize>
+              <appliedTo>	4368	</appliedTo>
+              <palette>	0	</palette>
+            </item>
+          </camouflages>
+          <paints>
+            <item>
+              <id>	707	</id>
+              <appliedTo>	30583	</appliedTo>
+            </item>
+          </paints>
+        </outfit>
+      </outfits>
+      <itemFilters>
+        <projection_decal>
+          <include>
+            <itemGroupName>	Progression Decals	</itemGroupName>
+          </include>
+        </projection_decal>
+      </itemFilters>
+    </style>
+  </itemGroup>
+  <itemGroup>
+    <userString>	#vehicle_customization:styles/special_styles	</userString>
+    <season>	ALL	</season>
+    <historical>	1	</historical>
+    <priceGroup>	styles 1500g notInShop	</priceGroup>
+    <vehicleFilter>
+      <exclude>
+        <vehicles>	china:Ch01_Type59_Gold germany:G114_Rheinmetall_Skorpian germany:G119_Panzer58_BF usa:A13_T34_hvy_BF ussr:R61_Object252_BF	</vehicles>
+      </exclude>
+      <exclude>
+        <tags>	excluded_from_customization	</tags>
+      </exclude>
+    </vehicleFilter>
+    <style>
+      <id>	1419	</id>
+      <texture>	gui/maps/vehicles/styles/tankmas_2026.png	</texture>
+      <userString>	#vehicle_customization:special_style/tankmas_2026	</userString>
+      <description>	#vehicle_customization:special_style/tankmas_2026_desc	</description>
+      <longDescriptionSpecial>	#vehicle_customization:special_style/tankmas_2026_desc/long	</longDescriptionSpecial>
+      <tags>	progression_required c11n2D	</tags>
+      <outfits>
+        <outfit>
+          <season>	all	</season>
+          <camouflages>
+            <item>
+              <id>	1188	</id>
+              <patternSize>	1	</patternSize>
+              <appliedTo>	4368	</appliedTo>
+              <palette>	0	</palette>
+            </item>
+          </camouflages>
+          <modifications>
+            <item>	8	</item>
+          </modifications>
+          <paints>
+            <item>
+              <id>	708	</id>
+              <appliedTo>	30583	</appliedTo>
+            </item>
+          </paints>
+        </outfit>
+      </outfits>
+      <itemFilters>
+        <projection_decal>
+          <include>
+            <itemGroupName>	Progression Decals	</itemGroupName>
+          </include>
+        </projection_decal>
+      </itemFilters>
+    </style>
+  </itemGroup>
+  <itemGroup>
+    <userString>	#vehicle_customization:styles/special_styles	</userString>
+    <season>	ALL	</season>
+    <historical>	1	</historical>
+    <priceGroup>	styles 1500g notInShop	</priceGroup>
+    <vehicleFilter>
+      <exclude>
+        <vehicles>	china:Ch01_Type59_Gold germany:G114_Rheinmetall_Skorpian germany:G119_Panzer58_BF usa:A13_T34_hvy_BF ussr:R61_Object252_BF	</vehicles>
+      </exclude>
+      <exclude>
+        <tags>	excluded_from_customization	</tags>
+      </exclude>
+    </vehicleFilter>
+    <style>
+      <id>	1452	</id>
+      <texture>	gui/maps/vehicles/styles/elite_amethyst.png	</texture>
+      <description>	#vehicle_customization:special_style/elite_amethyst_desc	</description>
+      <userString>	#vehicle_customization:special_style/elite_amethyst	</userString>
+      <tags>	c11n2D	</tags>
+      <outfits>
+        <outfit>
+          <season>	ALL	</season>
+          <camouflages>
+            <item>
+              <id>	1220	</id>
+              <appliedTo>	4368	</appliedTo>
+              <patternSize>	1	</patternSize>
+              <palette>	0	</palette>
+            </item>
+          </camouflages>
+          <decals>
+            <item>
+              <id>	1392	</id>
+              <appliedTo>	13104	</appliedTo>
+            </item>
+          </decals>
+        </outfit>
+      </outfits>
+    </style>
+  </itemGroup>
+  <itemGroup>
+    <userString>	#vehicle_customization:styles/special_styles	</userString>
+    <season>	ALL	</season>
+    <historical>	1	</historical>
+    <priceGroup>	styles 750g notInShop	</priceGroup>
+    <vehicleFilter>
+      <exclude>
+        <vehicles>	china:Ch01_Type59_Gold germany:G114_Rheinmetall_Skorpian germany:G119_Panzer58_BF usa:A13_T34_hvy_BF ussr:R61_Object252_BF	</vehicles>
+      </exclude>
+      <exclude>
+        <tags>	excluded_from_customization	</tags>
+      </exclude>
+    </vehicleFilter>
+    <style>
+      <id>	1453	</id>
+      <texture>	gui/maps/vehicles/styles/streamline.png	</texture>
+      <userString>	#vehicle_customization:special_style/streamline	</userString>
+      <description>	#vehicle_customization:special_style/streamline_desc	</description>
+      <tags>	c11n2D	</tags>
+      <outfits>
+        <outfit>
+          <season>	ALL	</season>
+          <camouflages>
+            <item>
+              <id>	1221	</id>
+              <appliedTo>	4368	</appliedTo>
+              <patternSize>	1	</patternSize>
+              <palette>	0	</palette>
+            </item>
+          </camouflages>
+          <modifications>
+            <item>	5	</item>
+          </modifications>
+          <paints>
+            <item>
+              <id>	736	</id>
+              <appliedTo>	30583	</appliedTo>
+            </item>
+          </paints>
+        </outfit>
+      </outfits>
+    </style>
+  </itemGroup>
+  <itemGroup>
+    <userString>	#vehicle_customization:styles/special_styles	</userString>
+    <season>	ALL	</season>
+    <historical>	1	</historical>
+    <priceGroup>	styles 1500g notInShop	</priceGroup>
+    <vehicleFilter>
+      <exclude>
+        <vehicles>	china:Ch01_Type59_Gold germany:G114_Rheinmetall_Skorpian germany:G119_Panzer58_BF usa:A13_T34_hvy_BF ussr:R61_Object252_BF	</vehicles>
+      </exclude>
+      <exclude>
+        <tags>	excluded_from_customization	</tags>
+      </exclude>
+    </vehicleFilter>
+    <style>
+      <id>	1425	</id>
+      <texture>	gui/maps/vehicles/styles/ny_boxes_2026_1.png	</texture>
+      <userString>	#vehicle_customization:special_style/ny_boxes_2026_1	</userString>
+      <description>	#vehicle_customization:special_style/ny_boxes_2026_1_desc	</description>
+      <longDescriptionSpecial>	#vehicle_customization:special_style/ny_boxes_2026_1_desc/long	</longDescriptionSpecial>
+      <tags>	c11n2D NY_style	</tags>
+      <outfits>
+        <outfit>
+          <season>	all	</season>
+          <camouflages>
+            <item>
+              <id>	1191	</id>
+              <patternSize>	1	</patternSize>
+              <appliedTo>	272	</appliedTo>
+              <palette>	0	</palette>
+            </item>
+            <item>
+              <id>	1192	</id>
+              <patternSize>	1	</patternSize>
+              <appliedTo>	4096	</appliedTo>
+              <palette>	0	</palette>
+            </item>
+          </camouflages>
+          <paints>
+            <item>
+              <id>	711	</id>
+              <appliedTo>	30583	</appliedTo>
+            </item>
+          </paints>
+          <insignias>
+            <item>
+              <id>	145	</id>
+              <appliedTo>	4096	</appliedTo>
+            </item>
+          </insignias>
+          <projection_decals>
+            <item>
+              <id>	1437	</id>
+              <tags>	formfactor_rect1x2 cover	</tags>
+            </item>
+            <item>
+              <id>	1438	</id>
+              <tags>	mimic formfactor_rect1x2 left	</tags>
+            </item>
+            <item>
+              <id>	1438	</id>
+              <tags>	formfactor_rect1x2 mimic right	</tags>
+            </item>
+          </projection_decals>
+        </outfit>
+      </outfits>
+    </style>
+    <style>
+      <id>	1426	</id>
+      <texture>	gui/maps/vehicles/styles/ny_boxes_2026_2.png	</texture>
+      <userString>	#vehicle_customization:special_style/ny_boxes_2026_2	</userString>
+      <description>	#vehicle_customization:special_style/ny_boxes_2026_2_desc	</description>
+      <longDescriptionSpecial>	#vehicle_customization:special_style/ny_boxes_2026_2_desc/long	</longDescriptionSpecial>
+      <tags>	progression_required c11n2D NY_style	</tags>
+      <outfits>
+        <outfit>
+          <season>	all	</season>
+          <camouflages>
+            <item>
+              <id>	1193	</id>
+              <patternSize>	1	</patternSize>
+              <appliedTo>	4368	</appliedTo>
+              <palette>	0	</palette>
+            </item>
+          </camouflages>
+          <insignias>
+            <item>
+              <id>	146	</id>
+              <appliedTo>	4096	</appliedTo>
+            </item>
+          </insignias>
+          <projection_decals>
+            <item>
+              <id>	1439	</id>
+              <tags>	formfactor_rect1x2 cover	</tags>
+            </item>
+          </projection_decals>
+          <modifications>
+            <item>	9	</item>
+          </modifications>
+        </outfit>
+      </outfits>
+      <itemFilters>
+        <projection_decal>
+          <include>
+            <itemGroupName>	Progression Decals	</itemGroupName>
+          </include>
+        </projection_decal>
+      </itemFilters>
+    </style>
+    <style>
+      <id>	1427	</id>
+      <texture>	gui/maps/vehicles/styles/ny_boxes_2026_3.png	</texture>
+      <userString>	#vehicle_customization:special_style/ny_boxes_2026_3	</userString>
+      <description>	#vehicle_customization:special_style/ny_boxes_2026_3_desc	</description>
+      <longDescriptionSpecial>	#vehicle_customization:special_style/ny_boxes_2026_3_desc/long	</longDescriptionSpecial>
+      <tags>	progression_required c11n2D NY_style	</tags>
+      <outfits>
+        <outfit>
+          <season>	all	</season>
+          <camouflages>
+            <item>
+              <id>	1194	</id>
+              <patternSize>	1	</patternSize>
+              <appliedTo>	272	</appliedTo>
+              <palette>	0	</palette>
+            </item>
+            <item>
+              <id>	1195	</id>
+              <patternSize>	1	</patternSize>
+              <appliedTo>	4096	</appliedTo>
+              <palette>	0	</palette>
+            </item>
+          </camouflages>
+          <paints>
+            <item>
+              <id>	712	</id>
+              <appliedTo>	30583	</appliedTo>
+            </item>
+          </paints>
+          <insignias>
+            <item>
+              <id>	147	</id>
+              <appliedTo>	4096	</appliedTo>
+            </item>
+          </insignias>
+          <projection_decals>
+            <item>
+              <id>	1440	</id>
+              <tags>	formfactor_rect1x2 cover	</tags>
+            </item>
+          </projection_decals>
+          <modifications>
+            <item>	6	</item>
+          </modifications>
+        </outfit>
+      </outfits>
+      <itemFilters>
+        <projection_decal>
+          <include>
+            <itemGroupName>	Progression Decals	</itemGroupName>
+          </include>
+        </projection_decal>
+      </itemFilters>
+    </style>
+    <style>
+      <id>	1428	</id>
+      <texture>	gui/maps/vehicles/styles/ny_boxes_2026_4.png	</texture>
+      <userString>	#vehicle_customization:special_style/ny_boxes_2026_4	</userString>
+      <description>	#vehicle_customization:special_style/ny_boxes_2026_4_desc	</description>
+      <longDescriptionSpecial>	#vehicle_customization:special_style/ny_boxes_2026_4_desc/long	</longDescriptionSpecial>
+      <tags>	progression_required c11n2D NY_style	</tags>
+      <outfits>
+        <outfit>
+          <season>	all	</season>
+          <camouflages>
+            <item>
+              <id>	1196	</id>
+              <patternSize>	1	</patternSize>
+              <appliedTo>	4368	</appliedTo>
+              <palette>	0	</palette>
+            </item>
+          </camouflages>
+          <paints>
+            <item>
+              <id>	713	</id>
+              <appliedTo>	30583	</appliedTo>
+            </item>
+          </paints>
+          <insignias>
+            <item>
+              <id>	148	</id>
+              <appliedTo>	4096	</appliedTo>
+            </item>
+          </insignias>
+          <projection_decals>
+            <item>
+              <id>	1441	</id>
+              <tags>	formfactor_rect1x2 cover	</tags>
+            </item>
+          </projection_decals>
+          <modifications>
+            <item>	8	</item>
+          </modifications>
+        </outfit>
+      </outfits>
+      <itemFilters>
+        <projection_decal>
+          <include>
+            <itemGroupName>	Progression Decals	</itemGroupName>
+          </include>
+        </projection_decal>
+      </itemFilters>
+    </style>
+    <style>
+      <id>	1429	</id>
+      <texture>	gui/maps/vehicles/styles/ny_boxes_2026_5.png	</texture>
+      <userString>	#vehicle_customization:special_style/ny_boxes_2026_5	</userString>
+      <description>	#vehicle_customization:special_style/ny_boxes_2026_5_desc	</description>
+      <longDescriptionSpecial>	#vehicle_customization:special_style/ny_boxes_2026_5_desc/long	</longDescriptionSpecial>
+      <tags>	progression_required c11n2D NY_style	</tags>
+      <outfits>
+        <outfit>
+          <season>	all	</season>
+          <camouflages>
+            <item>
+              <id>	1197	</id>
+              <patternSize>	1	</patternSize>
+              <appliedTo>	4368	</appliedTo>
+              <palette>	0	</palette>
+            </item>
+          </camouflages>
+          <paints>
+            <item>
+              <id>	714	</id>
+              <appliedTo>	30583	</appliedTo>
+            </item>
+          </paints>
+        </outfit>
+      </outfits>
+      <itemFilters>
+        <projection_decal>
+          <include>
+            <itemGroupName>	Progression Decals	</itemGroupName>
+          </include>
+        </projection_decal>
+      </itemFilters>
+    </style>
+    <style>
+      <id>	1430	</id>
+      <texture>	gui/maps/vehicles/styles/ny_boxes_2026_6.png	</texture>
+      <userString>	#vehicle_customization:special_style/ny_boxes_2026_6	</userString>
+      <description>	#vehicle_customization:special_style/ny_boxes_2026_6_desc	</description>
+      <longDescriptionSpecial>	#vehicle_customization:special_style/ny_boxes_2026_6_desc/long	</longDescriptionSpecial>
+      <tags>	progression_required c11n2D NY_style	</tags>
+      <outfits>
+        <outfit>
+          <season>	all	</season>
+          <camouflages>
+            <item>
+              <id>	1198	</id>
+              <patternSize>	1	</patternSize>
+              <appliedTo>	4368	</appliedTo>
+              <palette>	0	</palette>
+            </item>
+          </camouflages>
+          <paints>
+            <item>
+              <id>	715	</id>
+              <appliedTo>	30583	</appliedTo>
+            </item>
+          </paints>
+          <insignias>
+            <item>
+              <id>	149	</id>
+              <appliedTo>	4096	</appliedTo>
+            </item>
+          </insignias>
+          <projection_decals>
+            <item>
+              <id>	1442	</id>
+              <tags>	safe formfactor_square left	</tags>
+            </item>
+          </projection_decals>
+          <modifications>
+            <item>	6	</item>
+          </modifications>
+        </outfit>
+      </outfits>
+      <itemFilters>
+        <projection_decal>
+          <include>
+            <itemGroupName>	Progression Decals	</itemGroupName>
+          </include>
+        </projection_decal>
+      </itemFilters>
+    </style>
+    <style>
+      <id>	1431	</id>
+      <texture>	gui/maps/vehicles/styles/ny_boxes_2026_7.png	</texture>
+      <userString>	#vehicle_customization:special_style/ny_boxes_2026_7	</userString>
+      <description>	#vehicle_customization:special_style/ny_boxes_2026_7_desc	</description>
+      <longDescriptionSpecial>	#vehicle_customization:special_style/ny_boxes_2026_7_desc/long	</longDescriptionSpecial>
+      <tags>	progression_required c11n2D NY_style	</tags>
+      <outfits>
+        <outfit>
+          <season>	all	</season>
+          <camouflages>
+            <item>
+              <id>	1199	</id>
+              <patternSize>	1	</patternSize>
+              <appliedTo>	4368	</appliedTo>
+              <palette>	0	</palette>
+            </item>
+          </camouflages>
+          <paints>
+            <item>
+              <id>	716	</id>
+              <appliedTo>	30583	</appliedTo>
+            </item>
+          </paints>
         </outfit>
       </outfits>
       <itemFilters>

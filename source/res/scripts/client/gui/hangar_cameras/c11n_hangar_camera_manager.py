@@ -152,10 +152,9 @@ class C11nHangarCameraManager(TimeDeltaMeter):
             targetPos += pivotDir * halfWidth * _STYLE_INFO_VEHICLE_SCREEN_X_SHIFT
             futureCamDir = mat.applyVector(Math.Vector3(0, 0, 1))
             futureCamPos = targetPos - futureCamDir * dist
-            paramsDOF = None
             if isLowPreset():
                 paramsDOF = self.__getStyleInfoDOFParams(futureCamPos)
-            cameraManager.setDOFParams(True, paramsDOF)
+                cameraManager.setDOFParams(True, paramsDOF)
             cameraManager.moveCamera(targetPos, _STYLE_INFO_YAW, _STYLE_INFO_PITCH, dist, EASING_TRANSITION_DURATION)
             self.enableMovementByMouse(enableRotation=False, enableZoom=False)
             self.__currentMode = C11nCameraModes.STYLE_INFO

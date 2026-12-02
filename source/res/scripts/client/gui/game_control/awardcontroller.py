@@ -59,6 +59,7 @@ from gui.impl.lobby.clan_supply.clan_supply_helpers import showClanSupplyRewardW
 from gui.impl.lobby.gf_notifications import pushGFNotification, GFNotificationTemplates
 from gui.impl.lobby.mapbox.map_box_awards_view import MapBoxAwardsViewWindow
 from gui.impl.lobby.personal_missions_30.personal_mission_constants import REWARDS_VIEW_TYPES
+from gui.impl.lobby.seniority_awards.seniority_awards_helper import formatRewardCategoryForUI
 from gui.impl.lobby.winback.winback_reward_view import WinbackRewardWindow
 from gui.impl.pub.notification_commands import WindowNotificationCommand
 from gui.limited_ui.lui_rules_storage import LUI_RULES
@@ -68,7 +69,7 @@ from gui.ranked_battles import ranked_helpers
 from gui.ranked_battles.constants import YEAR_AWARD_SELECTABLE_OPT_DEVICE_PREFIX
 from gui.server_events import awards, events_dispatcher as quests_events, recruit_helper
 from gui.server_events.bonuses import getServiceBonuses, getMergedBonusesFromDicts, GoodiesBonus, VehiclesBonus
-from gui.server_events.events_dispatcher import showCurrencyReserveAwardWindow, showPiggyBankRewardWindow, showBanWindow, showPenaltyWindow, showWarningWindow
+from gui.server_events.events_dispatcher import showCurrencyReserveAwardWindow, showBanWindow, showPenaltyWindow, showWarningWindow
 from gui.server_events.events_helpers import isACEmailConfirmationQuest, isDailyQuest, getIdxFromQuestID, isPMAdvancedOperationFinishedQuest
 from gui.server_events.finders import CHAMPION_BADGES_BY_BRANCH, CHAMPION_BADGE_AT_OPERATION_ID, PM_FINAL_TOKEN_QUEST_IDS_BY_OPERATION_ID, getBranchByOperationId, NO_AWARD_LIST_HONOR_POSTFIX, NO_AWARD_LIST_FINISHED_QUEST, isPMNoAwardListMilestone
 from gui.shared import EVENT_BUS_SCOPE, events, g_eventBus
@@ -78,7 +79,7 @@ from gui.shared.events import CustomizationEvent, PersonalMissionsEvent
 from gui.shared.formatters.time_formatters import getTillTimeByResource
 from gui.shared.gui_items import GUI_ITEM_TYPE, GUI_ITEM_TYPE_NAMES
 from gui.shared.gui_items.dossier.factories import getAchievementFactory
-from gui.shared.system_factory import registerAwardControllerHandlers, collectAwardControllerHandlers
+from gui.shared.system_factory import registerAwardControllerHandlers, collectAwardControllerHandlers, collectSeniorityAwardsExtraRewards
 from gui.shared.utils import isPopupsWindowsOpenDisabled
 from gui.sounds.sound_constants import SPEAKERS_CONFIG
 from helpers import dependency, i18n
@@ -90,6 +91,7 @@ from messenger.formatters.service_channel import TelecomReceivedInvoiceFormatter
 from messenger.m_constants import SCH_CLIENT_MSG_TYPE
 from messenger.proto.events import g_messengerEvents
 from nations import NAMES
+from piggy_bank_common.settings_constants import CREDITS_VALUE_KEY, GOLD_VALUE_KEY, FREE_XP_VALUE_KEY
 from potapov_quests import isWithoutAwardListBranchQuest
 from skeletons.account_helpers.settings_core import ISettingsCore
 from skeletons.gui.app_loader import IAppLoader
@@ -499,7 +501,7 @@ class TokenQuestsWindowHandler(ServiceChannelHandler):
         data = ctx[1].data
         completedQuests = {}
         allQuests = self.eventsCache.getAllQuests(includePersonalMissions=True)
-        seniorityQuestPrefix = self.seniorityAwardCtrl.seniorityQuestPrefix
+        seniorityQuestPrefix = self.seniorityAwardCtrl.config.rewardQuestsPrefix
         for qID in data.get('completedQuestIDs', set()):
             if qID in allQuests:
                 if self.isShowCongrats(allQuests[qID]):
@@ -531,6 +533,7 @@ class SeniorityAwardsWindowHandler(ServiceChannelHandler):
         self.__completedQuests = None
         self.__mergedRewards = None
         self.__questsData = None
+        self.__category = None
         self.__callback = None
         return
 
@@ -548,7 +551,7 @@ class SeniorityAwardsWindowHandler(ServiceChannelHandler):
         if not super(SeniorityAwardsWindowHandler, self)._needToShowAward(ctx):
             return False
         data = message.data
-        seniorityQuestPrefix = self.seniorityAwardCtrl.seniorityQuestPrefix
+        seniorityQuestPrefix = self.seniorityAwardCtrl.config.rewardQuestsPrefix
         if not seniorityQuestPrefix:
             self.seniorityAwardCtrl.onUpdated += self.__onSAConfigReady
             return False
@@ -564,12 +567,16 @@ class SeniorityAwardsWindowHandler(ServiceChannelHandler):
         if self.__mergedRewards:
             vehicles = self.__mergedRewards.get('vehicles', [])
             if vehicles or self.seniorityAwardCtrl.isVehicleSelectionAvailable:
-                showSeniorityRewardVehiclesWindow(vehicles, fromEntryPoint=False)
+                showSeniorityRewardVehiclesWindow(vehicles, category=self.__category, isInitialFlow=True)
             self.seniorityAwardCtrl.markRewardReceived()
-            showSeniorityRewardAwardWindow(self.__mergedRewards)
+            showSeniorityRewardAwardWindow(self.__mergedRewards, category=self.__category)
+            for issueExtraRewards in collectSeniorityAwardsExtraRewards():
+                issueExtraRewards()
+
             self.__mergedRewards = None
             self.__questsData = None
             self.__completedQuests = None
+            self.__category = None
         return
 
     def __update(self):
@@ -579,13 +586,19 @@ class SeniorityAwardsWindowHandler(ServiceChannelHandler):
             rewards = list((detailedRewards.get(qID, {}) for qID in self.__completedQuests if self.isShowCongrats(allQuests.get(qID))))
             if rewards:
                 self.__mergedRewards = getMergedBonusesFromDicts(rewards)
+                self.__category = self.__getCategory()
                 return True
             self.seniorityAwardCtrl.onQuestsReceived += self.__onQuestsReceived
         return False
 
+    def __getCategory(self):
+        rewardCategory = self.seniorityAwardCtrl.getCategoryForQuests(self.__completedQuests)
+        testGroup = self.seniorityAwardCtrl.getTestGroupForQuests(self.__completedQuests)
+        return formatRewardCategoryForUI(rewardCategory, testGroup)
+
     def __onSAConfigReady(self):
         self.seniorityAwardCtrl.onUpdated -= self.__onSAConfigReady
-        if self.seniorityAwardCtrl.seniorityQuestPrefix:
+        if self.seniorityAwardCtrl.config.rewardQuestsPrefix:
             self.handle(None)
         return
 
@@ -606,27 +619,11 @@ class PiggyBankOpenHandler(ServiceChannelHandler):
     def _showAward(self, ctx):
         if ctx[1].data:
             data = ctx[1].data
-            creditsEarned = data.get('credits', 0)
-            goldEarned = data.get('gold', 0)
-            if creditsEarned or goldEarned:
-                self._showWindow(creditsEarned, goldEarned, self.__isPremiumEnable())
-
-    @staticmethod
-    def _showWindow(creditsEarned, goldEarned, isPremium):
-        showNewWindow = PiggyBankOpenHandler._canShowWotPlusWindow(goldEarned)
-        if not showNewWindow and goldEarned:
-            _logger.info('There is hidden gold in piggy bank award screen.')
-        if showNewWindow:
-            showCurrencyReserveAwardWindow(creditsEarned, goldEarned)
-        else:
-            showPiggyBankRewardWindow(creditsEarned, isPremium)
-
-    @staticmethod
-    def _canShowWotPlusWindow(goldEarned):
-        wotPlusCtrl = dependency.instance(IWotPlusController)
-        isWotPlusEnabled = wotPlusCtrl.isWotPlusVisible()
-        hasWotPlusActive = wotPlusCtrl.hasSubscription()
-        return isWotPlusEnabled and (hasWotPlusActive or goldEarned)
+            creditsEarned = data.get(CREDITS_VALUE_KEY, 0)
+            goldEarned = data.get(GOLD_VALUE_KEY, 0)
+            freeXPEarned = data.get(FREE_XP_VALUE_KEY, 0)
+            if creditsEarned or goldEarned or freeXPEarned:
+                showCurrencyReserveAwardWindow(ctx[1].data)
 
     def __isPremiumEnable(self):
         return self.itemsCache.items.stats.isActivePremium(PREMIUM_TYPE.PLUS)

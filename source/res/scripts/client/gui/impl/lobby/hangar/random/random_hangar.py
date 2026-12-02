@@ -16,6 +16,7 @@ from gui.impl.gen import R
 from gui.impl.gen.view_models.views.lobby.common.router_model import RouterModel
 from gui.impl.gen.view_models.views.lobby.hangar.hangar_settings_model import HangarSettingsModel
 from gui.impl.gen.view_models.views.lobby.hangar.key_bindings_model import KeyBindingsModel
+from gui.impl.lobby.common.presenters.dynamic_economics_presenter import DynamicEconomicsPresenter
 from gui.impl.lobby.common.presenters.manage_vehicle_playlists_presenter import ManageableVehiclePlaylistsPresenter
 from gui.impl.lobby.common.presenters.settings_presenter import SettingsPresenter
 from gui.impl.lobby.common.presenters.vehicles_info_presenter import VehiclesInfoPresenter
@@ -99,7 +100,9 @@ class RandomHangar(ViewComponent[RouterModel], IRoutableView):
 
     def _getChildComponents(self):
         hangar = R.aliases.hangar.shared
-        children = {hangar.VehiclesInfo(): lambda : VehiclesInfoPresenter(self.__randomVehicleFilter),
+        common = R.aliases.common.shared
+        children = {common.DynamicEconomics(): DynamicEconomicsPresenter,
+         hangar.VehiclesInfo(): lambda : VehiclesInfoPresenter(self.__randomVehicleFilter),
          hangar.VehiclesStatistics(): lambda : VehiclesStatisticsPresenter(self.__randomInvVehicleFilter, self.__accountStyles),
          hangar.Loadout(): LoadoutPresenter,
          hangar.Crew(): CrewPresenter,

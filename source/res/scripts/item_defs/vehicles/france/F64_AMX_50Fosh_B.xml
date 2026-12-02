@@ -1,5 +1,10 @@
 <F64_AMX_50Fosh_B.xml>
   <xmlns:xmlref>	http://bwt/xmlref	</xmlns:xmlref>
+  <visualScript>
+    <server>
+      <plan>	plans/vehicles/F64_AMX_50Fosh_HO26_3Dst	</plan>
+    </server>
+  </visualScript>
   <crew>
     <commander>	radioman	</commander>
     <gunner></gunner>
@@ -96,6 +101,11 @@
           <destroyed>	vehicles/french/F64_AMX_50Fosh_155/_skins/F64_AMX_50Fosh_B_BXI_3DSt/crash/lod0/Hull.model	</destroyed>
           <exploded>	vehicles/french/F64_AMX_50Fosh_155/_skins/F64_AMX_50Fosh_B_BXI_3DSt/crash/lod0/Hull.model	</exploded>
         </F64_AMX_50Fosh_B_BXI_3DSt>
+        <F64_AMX_50Fosh_HO26_3Dst>
+          <undamaged>	vehicles/french/F64_AMX_50Fosh_155/_skins/F64_AMX_50Fosh_HO26_3Dst/normal/lod0/Hull.model	</undamaged>
+          <destroyed>	vehicles/french/F64_AMX_50Fosh_155/_skins/F64_AMX_50Fosh_HO26_3Dst/crash/lod0/Hull.model	</destroyed>
+          <exploded>	vehicles/french/F64_AMX_50Fosh_155/_skins/F64_AMX_50Fosh_HO26_3Dst/crash/lod0/Hull.model	</exploded>
+        </F64_AMX_50Fosh_HO26_3Dst>
       </sets>
     </models>
     <swinging>
@@ -127,6 +137,15 @@
         <rayEnd>	1.268296 0.41478 2.038137	</rayEnd>
         <rayUp>	-0.015355 0.58684 -0.809557	</rayUp>
         <size>	0.32	</size>
+      </slot>
+      <slot>
+        <slotType>	clan	</slotType>
+        <slotId>	10001	</slotId>
+        <rayStart>	-0.001022 -0.000182 2.902953	</rayStart>
+        <rayEnd>	0.003213 -0.16204 2.785545	</rayEnd>
+        <rayUp>	-0.015354 0.586838 -0.809559	</rayUp>
+        <size>	0.32	</size>
+        <compatibleModels>	F64_AMX_50Fosh_HO26_3Dst	</compatibleModels>
       </slot>
       <slot>
         <slotType>	paint	</slotType>
@@ -1255,6 +1274,14 @@
         <enableVisTunnel>	true	</enableVisTunnel>
         <hangerId>	2	</hangerId>
       </slot>
+      <slot>
+        <slotType>	attachment	</slotType>
+        <slotId>	18006	</slotId>
+        <position>	0 0 0	</position>
+        <rotation>	0 0 0	</rotation>
+        <hiddenForUser>	true	</hiddenForUser>
+        <scale>	1 1 1	</scale>
+      </slot>
     </customizationSlots>
     <customization>
       <customizableVehicleAreas>
@@ -1301,6 +1328,11 @@
             <destroyed>	vehicles/french/F64_AMX_50Fosh_155/_skins/F64_AMX_50Fosh_B_BXI_3DSt/crash/lod0/Chassis.model	</destroyed>
             <exploded>	vehicles/french/F64_AMX_50Fosh_155/_skins/F64_AMX_50Fosh_B_BXI_3DSt/crash/lod0/Chassis.model	</exploded>
           </F64_AMX_50Fosh_B_BXI_3DSt>
+          <F64_AMX_50Fosh_HO26_3Dst>
+            <undamaged>	vehicles/french/F64_AMX_50Fosh_155/_skins/F64_AMX_50Fosh_HO26_3Dst/normal/lod0/Chassis.model	</undamaged>
+            <destroyed>	vehicles/french/F64_AMX_50Fosh_155/_skins/F64_AMX_50Fosh_HO26_3Dst/crash/lod0/Chassis.model	</destroyed>
+            <exploded>	vehicles/french/F64_AMX_50Fosh_155/_skins/F64_AMX_50Fosh_HO26_3Dst/crash/lod0/Chassis.model	</exploded>
+          </F64_AMX_50Fosh_HO26_3Dst>
         </sets>
       </models>
       <traces>
@@ -1385,6 +1417,33 @@
                   <row3>	-1.872206 1.129405 -0.218056	</row3>
                 </boxCollider>
               </hullCollider>
+              <hullCollider>
+                <modelsSet>	F64_AMX_50Fosh_HO26_3Dst	</modelsSet>
+                <boxCollider>
+                  <row0>	1.891854 0.000000 0.000000	</row0>
+                  <row1>	0.000000 2.137549 0.000000	</row1>
+                  <row2>	0.000000 0.000000 7.554000	</row2>
+                  <row3>	0.000000 1.470000 -0.240000	</row3>
+                </boxCollider>
+                <boxCollider>
+                  <row0>	3.603000 0.000000 0.000000	</row0>
+                  <row1>	0.000000 0.341496 0.000000	</row1>
+                  <row2>	0.000000 0.000000 7.178000	</row2>
+                  <row3>	0.000000 1.475604 -0.428371	</row3>
+                </boxCollider>
+                <boxCollider>
+                  <row0>	3.607000 -0.000001 0.000000	</row0>
+                  <row1>	0.000000 0.242857 0.240084	</row1>
+                  <row2>	0.000000 -0.530792 0.536922	</row2>
+                  <row3>	0.000000 1.262506 3.377579	</row3>
+                </boxCollider>
+                <boxCollider>
+                  <row0>	0.300000 0.000000 0.000000	</row0>
+                  <row1>	0.000000 0.932583 0.000000	</row1>
+                  <row2>	0.000000 0.000000 7.504887	</row2>
+                  <row3>	-1.872206 1.234000 -0.275000	</row3>
+                </boxCollider>
+              </hullCollider>
             </physicalParams>
           </trackDebris>
           <trackDebris>
@@ -1454,6 +1513,33 @@
                   <row1>	0.000000 1.332525 0.000000	</row1>
                   <row2>	0.000000 0.000000 7.504888	</row2>
                   <row3>	1.872206 1.129405 -0.218056	</row3>
+                </boxCollider>
+              </hullCollider>
+              <hullCollider>
+                <modelsSet>	F64_AMX_50Fosh_HO26_3Dst	</modelsSet>
+                <boxCollider>
+                  <row0>	1.891850 0.000000 0.000000	</row0>
+                  <row1>	0.000000 2.137550 0.000000	</row1>
+                  <row2>	0.000000 0.000000 7.554000	</row2>
+                  <row3>	0.000000 1.470000 -0.240000	</row3>
+                </boxCollider>
+                <boxCollider>
+                  <row0>	3.603000 0.000000 0.000000	</row0>
+                  <row1>	0.000000 0.341496 0.000000	</row1>
+                  <row2>	0.000000 0.000000 7.178000	</row2>
+                  <row3>	0.000000 1.475600 -0.428371	</row3>
+                </boxCollider>
+                <boxCollider>
+                  <row0>	3.607000 -0.000001 0.000000	</row0>
+                  <row1>	0.000000 0.242857 0.240084	</row1>
+                  <row2>	0.000000 -0.530792 0.536922	</row2>
+                  <row3>	0.000000 1.262510 3.377580	</row3>
+                </boxCollider>
+                <boxCollider>
+                  <row0>	0.300000 0.000000 0.000000	</row0>
+                  <row1>	0.000000 0.932583 0.000000	</row1>
+                  <row2>	0.000000 0.000000 7.504890	</row2>
+                  <row3>	1.872000 1.234000 -0.275000	</row3>
                 </boxCollider>
               </hullCollider>
             </physicalParams>
@@ -1747,21 +1833,25 @@
           <isLeft>	false	</isLeft>
           <name>	Track_VD_R0	</name>
           <forwardElastK>	0.7	</forwardElastK>
+          <offset>	-0.06	</offset>
         </node>
         <node>
           <isLeft>	true	</isLeft>
           <name>	Track_VD_L0	</name>
           <forwardElastK>	0.7	</forwardElastK>
+          <offset>	-0.06	</offset>
         </node>
         <node>
           <isLeft>	true	</isLeft>
           <name>	Track_VD_L1	</name>
           <backwardElastK>	0.7	</backwardElastK>
+          <offset>	-0.14	</offset>
         </node>
         <node>
           <isLeft>	false	</isLeft>
           <name>	Track_VD_R1	</name>
           <backwardElastK>	0.7	</backwardElastK>
+          <offset>	-0.14	</offset>
         </node>
       </trackNodes>
       <splineDesc>
@@ -1777,6 +1867,12 @@
             <UTiles>	1	</UTiles>
             <VTiles>	1	</VTiles>
           </atlas>
+          <modelSets>
+            <F64_AMX_50Fosh_HO26_3Dst>
+              <segmentModelLeft>	vehicles/french/F64_AMX_50Fosh_155/_skins/F64_AMX_50Fosh_HO26_3Dst/track/segment.model	</segmentModelLeft>
+              <segmentModelRight>	vehicles/french/F64_AMX_50Fosh_155/_skins/F64_AMX_50Fosh_HO26_3Dst/track/segment.model	</segmentModelRight>
+            </F64_AMX_50Fosh_HO26_3Dst>
+          </modelSets>
         </trackPair>
         <lodDist>	SPLINE_TRACK	</lodDist>
       </splineDesc>
@@ -1804,8 +1900,12 @@
             <model>	vehicles/french/F64_AMX_50Fosh_155/track/segment.model	</model>
             <length>	0.156402	</length>
           </mainSegment>
+          <modelSets>
+            <F64_AMX_50Fosh_HO26_3Dst>
+              <mainSegmentModel>	vehicles/french/F64_AMX_50Fosh_155/_skins/F64_AMX_50Fosh_HO26_3Dst/track/segment.model	</mainSegmentModel>
+            </F64_AMX_50Fosh_HO26_3Dst>
+          </modelSets>
           <collisionHull>
-            <bottom></bottom>
             <top>
               <part>
                 <xStart>	-3.46976	</xStart>
@@ -1868,12 +1968,12 @@
             <segmentSyncPivotOffset>	-1.33198	</segmentSyncPivotOffset>
             <sync>
               <name>	WD_L2	</name>
-              <startAngle>	-145.944	</startAngle>
+              <startAngle>	-0.069813	</startAngle>
               <teethCount>	16	</teethCount>
             </sync>
             <sync>
               <name>	WD_L0	</name>
-              <startAngle>	-143.011002	</startAngle>
+              <startAngle>	0	</startAngle>
               <teethCount>	16	</teethCount>
             </sync>
           </teethSyncs>
@@ -1997,8 +2097,12 @@
             <model>	vehicles/french/F64_AMX_50Fosh_155/track/segment.model	</model>
             <length>	0.156493	</length>
           </mainSegment>
+          <modelSets>
+            <F64_AMX_50Fosh_HO26_3Dst>
+              <mainSegmentModel>	vehicles/french/F64_AMX_50Fosh_155/_skins/F64_AMX_50Fosh_HO26_3Dst/track/segment.model	</mainSegmentModel>
+            </F64_AMX_50Fosh_HO26_3Dst>
+          </modelSets>
           <collisionHull>
-            <bottom></bottom>
             <top>
               <part>
                 <xStart>	-3.46799	</xStart>
@@ -2061,12 +2165,12 @@
             <segmentSyncPivotOffset>	1.33198	</segmentSyncPivotOffset>
             <sync>
               <name>	WD_R2	</name>
-              <startAngle>	-145.949005	</startAngle>
+              <startAngle>	-0.069813	</startAngle>
               <teethCount>	16	</teethCount>
             </sync>
             <sync>
               <name>	WD_R0	</name>
-              <startAngle>	-143.031998	</startAngle>
+              <startAngle>	0	</startAngle>
               <teethCount>	16	</teethCount>
             </sync>
           </teethSyncs>
@@ -2260,6 +2364,11 @@
                 <destroyed>	vehicles/french/F64_AMX_50Fosh_155/_skins/F64_AMX_50Fosh_B_BXI_3DSt/crash/lod0/Gun_01.model	</destroyed>
                 <exploded>	vehicles/french/F64_AMX_50Fosh_155/_skins/F64_AMX_50Fosh_B_BXI_3DSt/crash/lod0/Gun_01.model	</exploded>
               </F64_AMX_50Fosh_B_BXI_3DSt>
+              <F64_AMX_50Fosh_HO26_3Dst>
+                <undamaged>	vehicles/french/F64_AMX_50Fosh_155/_skins/F64_AMX_50Fosh_HO26_3Dst/normal/lod0/Gun_01.model	</undamaged>
+                <destroyed>	vehicles/french/F64_AMX_50Fosh_155/_skins/F64_AMX_50Fosh_HO26_3Dst/crash/lod0/Gun_01.model	</destroyed>
+                <exploded>	vehicles/french/F64_AMX_50Fosh_155/_skins/F64_AMX_50Fosh_HO26_3Dst/crash/lod0/Gun_01.model	</exploded>
+              </F64_AMX_50Fosh_HO26_3Dst>
             </sets>
           </models>
           <hitTester>
@@ -2344,6 +2453,15 @@
               <rayEnd>	0.003012 -0.02706 4.09715	</rayEnd>
               <rayUp>	0.113 0 0	</rayUp>
               <size>	0.66	</size>
+            </slot>
+            <slot>
+              <slotType>	insigniaOnGun	</slotType>
+              <slotId>	49001	</slotId>
+              <rayStart>	0.003 -0.035 5.03	</rayStart>
+              <rayEnd>	0.003 -0.035 5.46	</rayEnd>
+              <rayUp>	0.113 0 0	</rayUp>
+              <size>	0.43	</size>
+              <compatibleModels>	F64_AMX_50Fosh_HO26_3Dst	</compatibleModels>
             </slot>
           </customizationSlots>
           <customization>

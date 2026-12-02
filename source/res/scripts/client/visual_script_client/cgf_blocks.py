@@ -59,10 +59,6 @@ class GetVehicleAppearanceGameObject(Block, CGFClientMeta, HierarchySingletonMix
     def validate(self):
         return 'GameObject is required' if not self._object.hasValue() else super(GetVehicleAppearanceGameObject, self).validate()
 
-    def onStartScript(self):
-        currentGO = self._object.getValue()
-        self._setHierarchySingleton(currentGO)
-
     def _exec(self):
         currentGO = self._object.getValue()
         self._setHierarchySingleton(currentGO)
@@ -85,10 +81,6 @@ class GetVehicleGameObject(Block, CGFClientMeta, HierarchySingletonMixin):
 
     def validate(self):
         return 'GameObject is required' if not self._object.hasValue() else super(GetVehicleGameObject, self).validate()
-
-    def onStartScript(self):
-        currentGO = self._object.getValue()
-        self._setHierarchySingleton(currentGO)
 
     def _exec(self):
         currentGO = self._object.getValue()

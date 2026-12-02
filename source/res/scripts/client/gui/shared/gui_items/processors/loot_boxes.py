@@ -21,6 +21,7 @@ from gui.shared.gui_items.processors import Processor, makeI18nError, makeSucces
 from gui.shared.gui_items.processors.plugins import SyncValidator
 from gui.shared.notifications import NotificationPriorityLevel
 from gui.shared.money import Currency, ZERO_MONEY, Money
+from gui.shared.system_factory import collectLootBoxSystemFormatter
 from helpers import dependency
 from messenger.formatters.service_channel import LootBoxAchievesFormatter, LootBoxSystemAchievesFormatter
 from skeletons.gui.game_control import ILootBoxSystemController
@@ -49,12 +50,20 @@ def _makeEventError(errStr, eventName):
     return makeError(userMsg=backport.text(getTextResource(_SERVER_ERROR_TEXT_PATH + [errStr], eventName)()), msgType=SystemMessages.SM_TYPE.ErrorSimple, msgPriority=NotificationPriorityLevel.MEDIUM)
 
 
+def _getAchievesFormatter(eventName):
+    for validator, formatter in collectLootBoxSystemFormatter():
+        if validator(eventName):
+            return formatter
+
+    return LootBoxSystemAchievesFormatter
+
+
 def _makeBoxOpenSuccess(eventName, boxName, count, rewardsList, auxData=None):
     if count > 1:
         header = backport.text(getTextResource(['serviceChannelMessages', 'multipleOpen'], eventName)(), boxName=boxName, count=count)
     else:
         header = backport.text(getTextResource(['serviceChannelMessages', 'open'], eventName)(), boxName=boxName)
-    fmt = LootBoxSystemAchievesFormatter.formatQuestAchieves(getMergedBonusesFromDicts(rewardsList), False)
+    fmt = _getAchievesFormatter(eventName).formatQuestAchieves(getMergedBonusesFromDicts(rewardsList), False)
     if fmt is not None:
         rewardsHeader = backport.text(getTextResource(['serviceChannelMessages', 'received'], eventName)())
         return makeSuccess(userMsg=fmt, msgType=SystemMessages.SM_TYPE.LootBoxSystemRewards, msgPriority=NotificationPriorityLevel.LOW, msgData={'header': header,

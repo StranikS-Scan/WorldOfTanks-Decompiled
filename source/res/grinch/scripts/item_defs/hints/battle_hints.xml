@@ -1,0 +1,755 @@
+<battle_hints.xml>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	await_for_players	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	3	</priority>
+      <showCountdown>	False	</showCountdown>
+    </props>
+    <text>
+      <key>	#grinch.grinch_battle_hints:battle_hint/awaiting_players/title	</key>
+      <subtitleKey>	#grinch.grinch_battle_hints:battle_hint/awaiting_players/subtitle	</subtitleKey>
+      <hasBanner>	True	</hasBanner>
+    </text>
+    <lifecycle>
+      <showTime>	0	</showTime>
+    </lifecycle>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	prebattle	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	3	</priority>
+      <showCountdown>	True	</showCountdown>
+    </props>
+    <text>
+      <key>	#grinch.grinch_battle_hints:battle_hint/pre_battle/title	</key>
+      <subtitleKey>	#grinch.grinch_battle_hints:battle_hint/pre_battle/subtitle	</subtitleKey>
+      <hasBanner>	True	</hasBanner>
+    </text>
+    <lifecycle>
+      <showTime>	0	</showTime>
+    </lifecycle>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	start_battle	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	3	</priority>
+      <showCountdown>	False	</showCountdown>
+      <icon>	gift	</icon>
+    </props>
+    <text>
+      <key>	#grinch.grinch_battle_hints:battle_hint/start_battle/title	</key>
+      <subtitleKey>	#grinch.grinch_battle_hints:battle_hint/start_battle/subtitle	</subtitleKey>
+      <hasBanner>	True	</hasBanner>
+    </text>
+    <lifecycle>
+      <showTime>	5	</showTime>
+    </lifecycle>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	capture_objective	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	3	</priority>
+      <showCountdown>	False	</showCountdown>
+      <icon>	bases	</icon>
+    </props>
+    <text>
+      <key>	#grinch.grinch_battle_hints:battle_hint/capture_objective/title	</key>
+      <subtitleKey>	#grinch.grinch_battle_hints:battle_hint/capture_objective/subtitle	</subtitleKey>
+    </text>
+    <lifecycle>
+      <showTime>	5	</showTime>
+    </lifecycle>
+    <sound>
+      <notify>	grinch_vo_towers_objective	</notify>
+    </sound>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	respawn	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	3	</priority>
+      <showCountdown>	True	</showCountdown>
+    </props>
+    <text>
+      <key>	#grinch.grinch_battle_hints:battle_hint/respawn/title	</key>
+      <hasBanner>	True	</hasBanner>
+    </text>
+    <lifecycle>
+      <showTime>	12	</showTime>
+      <minShowTime>	0.1	</minShowTime>
+    </lifecycle>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	present_spawn_in	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	2	</priority>
+      <showCountdown>	True	</showCountdown>
+      <icon>	gift	</icon>
+    </props>
+    <text>
+      <key>	#grinch.grinch_battle_hints:battle_hint/presents_spawn/title	</key>
+      <hasBanner>	True	</hasBanner>
+    </text>
+    <lifecycle>
+      <showTime>	10	</showTime>
+    </lifecycle>
+    <sound>
+      <notify>	grinch_vo_gift_spawn_in	</notify>
+    </sound>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	big_present_spawn_in	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	2	</priority>
+      <showCountdown>	True	</showCountdown>
+      <icon>	bigGift	</icon>
+    </props>
+    <text>
+      <key>	#grinch.grinch_battle_hints:battle_hint/presents_spawn/title	</key>
+      <hasBanner>	True	</hasBanner>
+    </text>
+    <lifecycle>
+      <showTime>	10	</showTime>
+    </lifecycle>
+    <sound>
+      <notify>	grinch_vo_big_gift	</notify>
+    </sound>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	present_spawned	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	2	</priority>
+      <showCountdown>	False	</showCountdown>
+      <icon>	gift	</icon>
+    </props>
+    <text>
+      <key>	#grinch.grinch_battle_hints:battle_hint/presents_spawned/title	</key>
+    </text>
+    <lifecycle>
+      <showTime>	4	</showTime>
+    </lifecycle>
+    <sound>
+      <notify>	gift_hunt_music_battle	</notify>
+    </sound>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	present_spawned_last	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	2	</priority>
+      <showCountdown>	False	</showCountdown>
+      <icon>	gift	</icon>
+    </props>
+    <text>
+      <key>	#grinch.grinch_battle_hints:battle_hint/presents_spawned/title	</key>
+    </text>
+    <lifecycle>
+      <showTime>	4	</showTime>
+    </lifecycle>
+    <sound>
+      <notify>	gift_hunt_music_battle_last	</notify>
+    </sound>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	big_present_spawned_music_last	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	2	</priority>
+      <showCountdown>	False	</showCountdown>
+    </props>
+    <lifecycle>
+      <minShowTime>	0.1	</minShowTime>
+      <showTime>	0.11	</showTime>
+    </lifecycle>
+    <sound>
+      <notify>	gift_hunt_music_battle_last	</notify>
+    </sound>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	gifts_spawned_sound	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	2	</priority>
+      <showCountdown>	False	</showCountdown>
+    </props>
+    <lifecycle>
+      <minShowTime>	0.1	</minShowTime>
+      <showTime>	0.11	</showTime>
+    </lifecycle>
+    <sound>
+      <notify>	grinch_gameplay_gifts_spawned	</notify>
+    </sound>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	gift_hunt_music_spawn	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	2	</priority>
+      <showCountdown>	False	</showCountdown>
+    </props>
+    <lifecycle>
+      <minShowTime>	0.1	</minShowTime>
+      <showTime>	0.11	</showTime>
+    </lifecycle>
+    <sound>
+      <notify>	gift_hunt_music_spawn_counter	</notify>
+    </sound>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	gift_hunt_music_spawn_last	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	2	</priority>
+      <showCountdown>	False	</showCountdown>
+    </props>
+    <lifecycle>
+      <minShowTime>	0.1	</minShowTime>
+      <showTime>	0.11	</showTime>
+    </lifecycle>
+    <sound>
+      <notify>	gift_hunt_music_spawn_counter_last	</notify>
+    </sound>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	big_present_spawned	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	2	</priority>
+      <showCountdown>	False	</showCountdown>
+      <icon>	bigGift	</icon>
+    </props>
+    <text>
+      <key>	#grinch.grinch_battle_hints:battle_hint/big_presents_spawned/title	</key>
+    </text>
+    <lifecycle>
+      <showTime>	4	</showTime>
+    </lifecycle>
+    <sound>
+      <notify>	grinch_vo_big_gift_spawn	</notify>
+    </sound>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	snowstorm_warning	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	2	</priority>
+      <showCountdown>	True	</showCountdown>
+    </props>
+    <text>
+      <key>	#grinch.grinch_battle_hints:battle_hint/snowstorm_warning/title	</key>
+      <hasBanner>	True	</hasBanner>
+    </text>
+    <lifecycle>
+      <showTime>	10	</showTime>
+    </lifecycle>
+    <sound>
+      <notify>	grinch_vo_blizzard_warning	</notify>
+    </sound>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	stealing_from_you	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	1	</priority>
+      <showCountdown>	False	</showCountdown>
+    </props>
+    <text>
+      <key>	#grinch.grinch_battle_hints:battle_hint/stealing_from_you/title	</key>
+    </text>
+    <lifecycle>
+      <showTime>	4	</showTime>
+      <waitTime>	1	</waitTime>
+    </lifecycle>
+    <history>
+      <modifyPriority>	true	</modifyPriority>
+      <cooldown>	40	</cooldown>
+    </history>
+    <sound>
+      <notify>	grinch_vo_gift_raid	</notify>
+    </sound>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	your_team_winning	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	1	</priority>
+      <showCountdown>	False	</showCountdown>
+    </props>
+    <text>
+      <key>	#grinch.grinch_battle_hints:battle_hint/your_team_winning/title	</key>
+    </text>
+    <lifecycle>	&gt;	  <showTime>	4	</showTime>
+      <waitTime>	1	</waitTime>
+      <minShowTime>	0.5	</minShowTime>
+    </lifecycle>
+    <sound>
+      <notify>	grinch_vo_close_to_victory	</notify>
+    </sound>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	enemies_winning	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	1	</priority>
+      <showCountdown>	False	</showCountdown>
+    </props>
+    <text>
+      <key>	#grinch.grinch_battle_hints:battle_hint/enemies_winning/title	</key>
+    </text>
+    <lifecycle>	&gt;	  <showTime>	4	</showTime>
+      <waitTime>	1	</waitTime>
+      <minShowTime>	0.5	</minShowTime>
+    </lifecycle>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	enemies_winning_team_01	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	1	</priority>
+      <showCountdown>	False	</showCountdown>
+    </props>
+    <text>
+      <key>	#grinch.grinch_battle_hints:battle_hint/enemies_winning/title	</key>
+    </text>
+    <lifecycle>	&gt;	  <showTime>	4	</showTime>
+      <waitTime>	1	</waitTime>
+      <minShowTime>	0.5	</minShowTime>
+    </lifecycle>
+    <sound>
+      <notify>	grinch_vo_close_to_victory_team_cyan	</notify>
+    </sound>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	enemies_winning_team_02	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	1	</priority>
+      <showCountdown>	False	</showCountdown>
+    </props>
+    <text>
+      <key>	#grinch.grinch_battle_hints:battle_hint/enemies_winning/title	</key>
+    </text>
+    <lifecycle>	&gt;	  <showTime>	4	</showTime>
+      <waitTime>	1	</waitTime>
+      <minShowTime>	0.5	</minShowTime>
+    </lifecycle>
+    <sound>
+      <notify>	grinch_vo_close_to_victory_team_yellow	</notify>
+    </sound>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	enemies_winning_team_03	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	1	</priority>
+      <showCountdown>	False	</showCountdown>
+    </props>
+    <text>
+      <key>	#grinch.grinch_battle_hints:battle_hint/enemies_winning/title	</key>
+    </text>
+    <lifecycle>	&gt;	  <showTime>	4	</showTime>
+      <waitTime>	1	</waitTime>
+      <minShowTime>	0.5	</minShowTime>
+    </lifecycle>
+    <sound>
+      <notify>	grinch_vo_close_to_victory_team_magenta	</notify>
+    </sound>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	none_place	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	5	</priority>
+      <showCountdown>	False	</showCountdown>
+    </props>
+    <text>
+      <key>	#grinch.grinch_battle_hints:battle_hint/none_place/title	</key>
+      <hasBanner>	True	</hasBanner>
+    </text>
+    <lifecycle>
+      <showTime>	4	</showTime>
+    </lifecycle>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	first_place	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	5	</priority>
+      <showCountdown>	False	</showCountdown>
+      <icon>	first	</icon>
+    </props>
+    <text>
+      <key>	#grinch.grinch_battle_hints:battle_hint/first_place/title	</key>
+      <hasBanner>	True	</hasBanner>
+    </text>
+    <lifecycle>
+      <showTime>	4	</showTime>
+    </lifecycle>
+    <sound>
+      <notify>	grinch_vo_battle_result_1st	</notify>
+    </sound>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	second_place	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	5	</priority>
+      <showCountdown>	False	</showCountdown>
+      <icon>	second	</icon>
+    </props>
+    <text>
+      <key>	#grinch.grinch_battle_hints:battle_hint/second_place/title	</key>
+      <hasBanner>	True	</hasBanner>
+    </text>
+    <lifecycle>
+      <showTime>	4	</showTime>
+    </lifecycle>
+    <sound>
+      <notify>	grinch_vo_battle_result_2nd	</notify>
+    </sound>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	third_place	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	5	</priority>
+      <showCountdown>	False	</showCountdown>
+      <icon>	third	</icon>
+    </props>
+    <text>
+      <key>	#grinch.grinch_battle_hints:battle_hint/third_place/title	</key>
+      <hasBanner>	True	</hasBanner>
+    </text>
+    <lifecycle>
+      <showTime>	4	</showTime>
+    </lifecycle>
+    <sound>
+      <notify>	grinch_vo_battle_result_3rd	</notify>
+    </sound>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	you_are_capturing	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	3	</priority>
+      <showCountdown>	False	</showCountdown>
+      <icon>	you_are_capturing	</icon>
+    </props>
+    <text>
+      <key>	#grinch.grinch_battle_hints:battle_hint/you_are_capturing/title	</key>
+      <subtitleKey>	#grinch.grinch_battle_hints:battle_hint/you_are_capturing/subtitle	</subtitleKey>
+    </text>
+    <lifecycle>
+      <minShowTime>	0.1	</minShowTime>
+      <showTime>	1	</showTime>
+    </lifecycle>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	someone_is_capturing	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	2	</priority>
+      <showCountdown>	False	</showCountdown>
+      <icon>	someone_is_capturing	</icon>
+    </props>
+    <text>
+      <key>	#grinch.grinch_battle_hints:battle_hint/someone_is_capturing/title	</key>
+      <hasBanner>	True	</hasBanner>
+    </text>
+    <lifecycle>
+      <showTime>	4	</showTime>
+      <minShowTime>	0.5	</minShowTime>
+    </lifecycle>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	base_captured_a_friendly	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	2	</priority>
+      <showCountdown>	False	</showCountdown>
+      <icon>	base_captured_a	</icon>
+    </props>
+    <text>
+      <key>	#grinch.grinch_battle_hints:battle_hint/base_captured/title	</key>
+      <subtitleKey>	#grinch.grinch_battle_hints:battle_hint/base_captured/subtitle	</subtitleKey>
+    </text>
+    <lifecycle>
+      <showTime>	4	</showTime>
+      <minShowTime>	0.5	</minShowTime>
+    </lifecycle>
+    <sound>
+      <notify>	grinch_friendly_capture_minibase	</notify>
+    </sound>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	base_captured_a_enemy	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	2	</priority>
+      <showCountdown>	False	</showCountdown>
+      <icon>	base_captured_a	</icon>
+    </props>
+    <text>
+      <key>	#grinch.grinch_battle_hints:battle_hint/base_captured/title	</key>
+      <subtitleKey>	#grinch.grinch_battle_hints:battle_hint/base_captured/subtitle	</subtitleKey>
+    </text>
+    <lifecycle>
+      <showTime>	4	</showTime>
+      <minShowTime>	0.5	</minShowTime>
+    </lifecycle>
+    <sound>
+      <notify>	grinch_enemy_capture_minibase	</notify>
+    </sound>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	base_captured_b_friendly	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	2	</priority>
+      <showCountdown>	False	</showCountdown>
+      <icon>	base_captured_b	</icon>
+    </props>
+    <text>
+      <key>	#grinch.grinch_battle_hints:battle_hint/base_captured/title	</key>
+      <subtitleKey>	#grinch.grinch_battle_hints:battle_hint/base_captured/subtitle	</subtitleKey>
+    </text>
+    <lifecycle>
+      <showTime>	4	</showTime>
+      <minShowTime>	0.5	</minShowTime>
+    </lifecycle>
+    <sound>
+      <notify>	grinch_friendly_capture_minibase	</notify>
+    </sound>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	base_captured_b_enemy	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	2	</priority>
+      <showCountdown>	False	</showCountdown>
+      <icon>	base_captured_b	</icon>
+    </props>
+    <text>
+      <key>	#grinch.grinch_battle_hints:battle_hint/base_captured/title	</key>
+      <subtitleKey>	#grinch.grinch_battle_hints:battle_hint/base_captured/subtitle	</subtitleKey>
+    </text>
+    <lifecycle>
+      <showTime>	4	</showTime>
+      <minShowTime>	0.5	</minShowTime>
+    </lifecycle>
+    <sound>
+      <notify>	grinch_enemy_capture_minibase	</notify>
+    </sound>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	base_captured_c_friendly	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	2	</priority>
+      <showCountdown>	False	</showCountdown>
+      <icon>	base_captured_c	</icon>
+    </props>
+    <text>
+      <key>	#grinch.grinch_battle_hints:battle_hint/base_captured/title	</key>
+      <subtitleKey>	#grinch.grinch_battle_hints:battle_hint/base_captured/subtitle	</subtitleKey>
+    </text>
+    <lifecycle>
+      <showTime>	4	</showTime>
+      <minShowTime>	0.5	</minShowTime>
+    </lifecycle>
+    <sound>
+      <notify>	grinch_friendly_capture_minibase	</notify>
+    </sound>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	base_captured_c_enemy	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	2	</priority>
+      <showCountdown>	False	</showCountdown>
+      <icon>	base_captured_c	</icon>
+    </props>
+    <text>
+      <key>	#grinch.grinch_battle_hints:battle_hint/base_captured/title	</key>
+      <subtitleKey>	#grinch.grinch_battle_hints:battle_hint/base_captured/subtitle	</subtitleKey>
+    </text>
+    <lifecycle>
+      <showTime>	4	</showTime>
+      <minShowTime>	0.5	</minShowTime>
+    </lifecycle>
+    <sound>
+      <notify>	grinch_enemy_capture_minibase	</notify>
+    </sound>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	base_recaptured_friendly	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	2	</priority>
+      <showCountdown>	False	</showCountdown>
+    </props>
+    <lifecycle>
+      <showTime>	1	</showTime>
+      <minShowTime>	0.5	</minShowTime>
+    </lifecycle>
+    <sound>
+      <notify>	grinch_friendly_capture_minibase	</notify>
+    </sound>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	base_recaptured_enemy	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	2	</priority>
+      <showCountdown>	False	</showCountdown>
+    </props>
+    <lifecycle>
+      <showTime>	1	</showTime>
+      <minShowTime>	0.5	</minShowTime>
+    </lifecycle>
+    <sound>
+      <notify>	grinch_enemy_capture_minibase	</notify>
+    </sound>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	base_captured_friendly_vo	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	1	</priority>
+      <showCountdown>	False	</showCountdown>
+    </props>
+    <lifecycle>
+      <showTime>	4	</showTime>
+    </lifecycle>
+    <sound>
+      <notify>	grinch_vo_towers_captured	</notify>
+    </sound>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	blue_capturing_vo	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	1	</priority>
+      <showCountdown>	False	</showCountdown>
+    </props>
+    <lifecycle>
+      <showTime>	4	</showTime>
+    </lifecycle>
+    <sound>
+      <notify>	grinch_vo_towers_warning_blue	</notify>
+    </sound>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	yellow_capturing_vo	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	1	</priority>
+      <showCountdown>	False	</showCountdown>
+    </props>
+    <lifecycle>
+      <showTime>	4	</showTime>
+    </lifecycle>
+    <sound>
+      <notify>	grinch_vo_towers_warning_yellow	</notify>
+    </sound>
+  </hint>
+  <hint>
+    <clientSchema>	grinch.gui.battle_hints.battle_hints_schema:hintSchema	</clientSchema>
+    <props>
+      <name>	purple_capturing_vo	</name>
+      <scope>	grinch	</scope>
+      <component>	grinchBattleHint	</component>
+      <priority>	1	</priority>
+      <showCountdown>	False	</showCountdown>
+    </props>
+    <lifecycle>
+      <showTime>	4	</showTime>
+    </lifecycle>
+    <sound>
+      <notify>	grinch_vo_towers_warning_purple	</notify>
+    </sound>
+  </hint>
+</battle_hints.xml>

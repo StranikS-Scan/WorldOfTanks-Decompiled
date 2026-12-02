@@ -1,0 +1,156 @@
+<h41_newyear_2027.xml>
+  <boundingBox>
+    <bottomLeft>	-400.000000 -400.000000	</bottomLeft>
+    <upperRight>	400.000000 400.000000	</upperRight>
+  </boundingBox>
+  <wwmusic>	hangar_newyear_silence	</wwmusic>
+  <wwambientSound>	hangar_newyear_ambient_main	</wwambientSound>
+  <soundRemapping>
+    <loadBanks>
+      <bank>
+        <name>	hangar_h30_newyear_2022.bnk	</name>
+        <extension>	holiday_ops	</extension>
+      </bank>
+      <bank>
+        <name>	hangar_h30_newyear_2022.pck	</name>
+        <extension>	holiday_ops	</extension>
+      </bank>
+      <bank>
+        <name>	env_Forest.bnk	</name>
+      </bank>
+    </loadBanks>
+    <unloadBanks>
+      <bank>	hangar_v4.bnk	</bank>
+    </unloadBanks>
+    <events>
+      <event>
+        <name>	ambient_bush_yellow_dry_big_01	</name>
+        <mod>	hangar_newyear_silence	</mod>
+      </event>
+      <event>
+        <name>	ambient_trees_dry_comb_big_01	</name>
+        <mod>	hangar_newyear_silence	</mod>
+      </event>
+      <event>
+        <name>	ambient_bush_yellow_dry_small_01	</name>
+        <mod>	hangar_newyear_silence	</mod>
+      </event>
+      <event>
+        <name>	ambient_trees_without_foliage_tree_big_01	</name>
+        <mod>	hangar_newyear_silence	</mod>
+      </event>
+      <event>
+        <name>	ambient_trees_coniferous_01	</name>
+        <mod>	hangar_newyear_silence	</mod>
+      </event>
+      <event>
+        <name>	h25_barking_dog_whine_and_barking	</name>
+        <mod>	hangar_newyear_barking_dog_whine_and_barking	</mod>
+      </event>
+      <event>
+        <name>	h25_playing_dog_bark	</name>
+        <mod>	hangar_newyear_playing_dog_bark	</mod>
+      </event>
+      <event>
+        <name>	h25_playing_dog_breathing	</name>
+        <mod>	hangar_newyear_playing_dog_breathing	</mod>
+      </event>
+      <event>
+        <name>	h25_revival_dog_barking_01	</name>
+        <mod>	hangar_newyear_revival_dog_barking_01	</mod>
+      </event>
+      <event>
+        <name>	h25_revival_dog_barking_02	</name>
+        <mod>	hangar_newyear_revival_dog_barking_02	</mod>
+      </event>
+      <event>
+        <name>	h25_revival_dog_whine_and_barking	</name>
+        <mod>	hangar_newyear_revival_dog_whine_and_barking	</mod>
+      </event>
+      <event>
+        <name>	h25_revival_whoosh	</name>
+        <mod>	hangar_newyear_revival_whoosh	</mod>
+      </event>
+      <event>
+        <name>	h25_runaway_dog_barking_01	</name>
+        <mod>	hangar_newyear_runaway_dog_barking_01	</mod>
+      </event>
+      <event>
+        <name>	h25_runaway_whoosh	</name>
+        <mod>	hangar_newyear_runaway_whoosh	</mod>
+      </event>
+      <event>
+        <name>	h25_dog_breathing	</name>
+        <mod>	hangar_newyear_dog_breathing	</mod>
+      </event>
+      <event>
+        <name>	h25_dog_drinking	</name>
+        <mod>	hangar_newyear_dog_drinking	</mod>
+      </event>
+      <event>
+        <name>	h25_dog_howling	</name>
+        <mod>	hangar_newyear_dog_howling	</mod>
+      </event>
+      <event>
+        <name>	h25_dog_scratching	</name>
+        <mod>	hangar_newyear_dog_scratching	</mod>
+      </event>
+      <event>
+        <name>	h25_dog_whine	</name>
+        <mod>	hangar_newyear_dog_whine	</mod>
+      </event>
+    </events>
+  </soundRemapping>
+  <mapActivities></mapActivities>
+  <modules>
+    <common>
+      <module>	BW::CgfCameraModule	</module>
+      <module>	BW::CollisionSceneModule	</module>
+      <module>	cgf::network::ClientNetworkModule	</module>
+      <module>	BW::CompoundModule	</module>
+      <module>	BW::Hangar::SubHangarModule	</module>
+      <module>	BW::input::InputModule	</module>
+      <module>	BW::RompModule	</module>
+      <module>	cgf::events::EventsModule	</module>
+      <module>	cgf::FoundationModule	</module>
+      <module>	cgf::TriggersModule	</module>
+      <module>	BW::ConstraintsModule	</module>
+      <module>	BW::CGF::GenericComponentsModule	</module>
+      <module>	BW::tags::TagsModule	</module>
+      <module>	BW::variables::VariablesModule	</module>
+      <module>	vehicle::hierarchy::HierarchyModule	</module>
+      <module>	BW::DebugSoundRenderModule	</module>
+      <module>	cgf_debug_render::Module	</module>
+      <module>	BW::VisualScriptModule	</module>
+      <module>	BW::GameLogicModule	</module>
+      <module>	BW::SoundModule	</module>
+      <module>	BW::SoundSpatialModule	</module>
+      <module>	wot_physics::Module	</module>
+      <module>	BW::GpuDecalsModule	</module>
+      <module>	BW::WotRenderModule	</module>
+      <module>	BW::WULF::Module	</module>
+      <module>	BW::VehicleTracksModule	</module>
+      <module>	script::AfterburningModule	</module>
+      <module>	script::ClientCommonModule	</module>
+      <module>	script::ClientCommonTestModule	</module>
+      <module>	script::ClientArmorInspectorModule	</module>
+      <module>	script::ClientUiModule	</module>
+      <module>	script::HangarSelectionModule	</module>
+      <module>	script::HangarCameraModule	</module>
+      <module>	script::VehicleToCameraAlignmentModule	</module>
+      <module>	script::PostBattleModule	</module>
+      <module>	script::HangarOperationsModule	</module>
+      <module>	script::HolidayOpsModule	</module>
+      <module>	script::LobbyModule	</module>
+      <module>	script::PetModule	</module>
+      <module>	script::VehicleAppearanceModule	</module>
+      <module>	script::VehicleSystemsModule	</module>
+      <module>	BW::SpaceZonesModule	</module>
+      <module>	BW::ControlPointModule	</module>
+      <module>	script::WotPlusProBoostModule	</module>
+      <module>	BW::VehicleTriggersModule	</module>
+      <module>	BW::VehicleBasicModule	</module>
+      <module>	BW::CGF::CGFBWCompatibilityModule	</module>
+    </common>
+  </modules>
+</h41_newyear_2027.xml>

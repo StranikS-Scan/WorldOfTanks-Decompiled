@@ -1,8 +1,11 @@
 # Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/client/gui/shared/system_factory.py
 from __future__ import absolute_import
+import typing
 from collections import defaultdict, namedtuple, OrderedDict
 from future.utils import viewitems
+if typing.TYPE_CHECKING:
+    from gui.server_events.event_items import Quest
 BATTLE_REPO = 1
 EQUIPMENT_ITEMS = 2
 SCALEFORM_COMMON_PACKAGES = 3
@@ -104,6 +107,24 @@ LOOTBOX_MAIN_VIEW = 98
 REPLAY_RECORD_MAP = 99
 USER_MISSION_PLUGIN = 100
 PREBATTLE_HIGHLIGHTS_WINDOW = 101
+PET_SYSTEM_PROMO_INFO = 102
+QUESTS_GROUP_SORT_FUNC = 103
+TOKEN_STYLE_RESOURCES = 104
+LOOTBOX_SYSTEM_FORMATTER = 105
+SENIORITY_AWARDS_EXTRA_REWARDS = 106
+SENIORITY_AWARD_VIEW_CLASS = 107
+SENIORITY_VEHICLE_VIEW_CLASS = 108
+SENIORITY_AWARDS_BANNER_CLASS = 109
+
+class ProxyInjection(object):
+
+    def __init__(self, collectMethod, defaultFactory):
+        self.__collectMethod = collectMethod
+        self.__defaultFactory = defaultFactory
+
+    def __call__(self):
+        return (self.__collectMethod() or self.__defaultFactory)()
+
 
 class CollectEventsManager(object):
 
@@ -1427,6 +1448,18 @@ def collectLootBoxMainView():
     return __collectEM.handleEvent(LOOTBOX_MAIN_VIEW, {'lootBoxMainView': []})['lootBoxMainView']
 
 
+def registerLootBoxSystemFormatter(validator, formatter):
+
+    def onCollect(ctx):
+        ctx['lootBoxSystemAchievesFormatter'].append((validator, formatter))
+
+    __collectEM.addListener(LOOTBOX_SYSTEM_FORMATTER, onCollect)
+
+
+def collectLootBoxSystemFormatter():
+    return __collectEM.handleEvent(LOOTBOX_SYSTEM_FORMATTER, {'lootBoxSystemAchievesFormatter': []})['lootBoxSystemAchievesFormatter']
+
+
 def registerReplayRecordMap(recordMap):
 
     def onCollect(ctx):
@@ -1449,3 +1482,87 @@ def registerUserMissionPlugins(plugin):
 
 def collectUserMissionPlugins():
     return __collectEM.handleEvent(USER_MISSION_PLUGIN, {'userMissionPlugins': []})['userMissionPlugins']
+
+
+def registerDynamicPetPromoInfoPresenters(accessor, presenter):
+
+    def onCollect(ctx):
+        ctx['dynamicPetPromoInfoPresenters'][accessor] = presenter
+
+    __collectEM.addListener(PET_SYSTEM_PROMO_INFO, onCollect)
+
+
+def collectDynamicPetPromoInfoPresenters():
+    return __collectEM.handleEvent(PET_SYSTEM_PROMO_INFO, {'dynamicPetPromoInfoPresenters': {}})['dynamicPetPromoInfoPresenters']
+
+
+def registerSeniorityAwardsExtraRewards(*args):
+
+    def onCollect(ctx):
+        ctx['seniorityAwardsExtraRewards'].extend(args)
+
+    __collectEM.addListener(SENIORITY_AWARDS_EXTRA_REWARDS, onCollect)
+
+
+def collectSeniorityAwardsExtraRewards():
+    return __collectEM.handleEvent(SENIORITY_AWARDS_EXTRA_REWARDS, ctx={'seniorityAwardsExtraRewards': []})['seniorityAwardsExtraRewards']
+
+
+def registerSeniorityAwardViewClass(cls):
+
+    def onCollect(ctx):
+        ctx['seniorityAwardViewClass'] = cls
+
+    __collectEM.addListener(SENIORITY_AWARD_VIEW_CLASS, onCollect)
+
+
+def collectSeniorityAwardViewClass():
+    return __collectEM.handleEvent(SENIORITY_AWARD_VIEW_CLASS, ctx={}).get('seniorityAwardViewClass')
+
+
+def registerSeniorityVehicleViewClass(cls):
+
+    def onCollect(ctx):
+        ctx['seniorityVehicleViewClass'] = cls
+
+    __collectEM.addListener(SENIORITY_VEHICLE_VIEW_CLASS, onCollect)
+
+
+def collectSeniorityVehicleViewClass():
+    return __collectEM.handleEvent(SENIORITY_VEHICLE_VIEW_CLASS, ctx={}).get('seniorityVehicleViewClass')
+
+
+def registerSeniorityAwardsBannerClass(cls):
+
+    def onCollect(ctx):
+        ctx['seniorityAwardsBannerClass'] = cls
+
+    __collectEM.addListener(SENIORITY_AWARDS_BANNER_CLASS, onCollect)
+
+
+def collectSeniorityAwardsBannerClass():
+    return __collectEM.handleEvent(SENIORITY_AWARDS_BANNER_CLASS, ctx={}).get('seniorityAwardsBannerClass')
+
+
+def registerQuestsGroupSortingFunc(groupID, sortFunc):
+
+    def onCollect(ctx):
+        ctx['sortFuncs'][groupID] = sortFunc
+
+    __collectEM.addListener(QUESTS_GROUP_SORT_FUNC, onCollect)
+
+
+def collectQuestsGroupSortingFuncs():
+    return __collectEM.handleEvent(QUESTS_GROUP_SORT_FUNC, {'sortFuncs': {}})['sortFuncs']
+
+
+def registerTokenStyleResources(styleID, resources):
+
+    def onCollect(ctx):
+        ctx['tokenStyleResources'][styleID] = resources
+
+    __collectEM.addListener(TOKEN_STYLE_RESOURCES, onCollect)
+
+
+def collectTokenStyleResources():
+    return __collectEM.handleEvent(TOKEN_STYLE_RESOURCES, {'tokenStyleResources': {}})['tokenStyleResources']

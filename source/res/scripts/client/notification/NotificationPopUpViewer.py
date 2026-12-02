@@ -98,6 +98,8 @@ class NotificationPopUpViewer(NotificationPopUpViewerMeta, BaseNotificationView)
     def __onNotificationReceived(self, notification):
         if self._model.getDisplayState() == NOTIFICATION_STATE.POPUPS:
             self.__incrementOrDecrementNotifiedMessagesCount(notification)
+            if notification.onlyNCList():
+                return
             if NotificationMVC.g_instance.getAlertController().isAlertShowing():
                 self.__pendingMessagesQueue.append(notification)
             elif self.__pendingMessagesQueue or self.__isLocked(notification):

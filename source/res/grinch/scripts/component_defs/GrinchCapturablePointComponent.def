@@ -1,0 +1,44 @@
+<GrinchCapturablePointComponent.def>
+  <Properties>
+    <currentPoints>
+      <Type>	INT32	</Type>
+      <Flags>	ALL_CLIENTS	</Flags>
+    </currentPoints>
+    <capturablePointName>
+      <Type>	STRING	</Type>
+      <Flags>	ALL_CLIENTS	</Flags>
+    </capturablePointName>
+    <maxPoints>
+      <Type>	INT32	</Type>
+      <Flags>	ALL_CLIENTS	</Flags>
+    </maxPoints>
+    <pointsForInvader>
+      <Type>	INT32	</Type>
+      <Flags>	ALL_CLIENTS	</Flags>
+    </pointsForInvader>
+    <invadingTeam>
+      <Type>	INT8	</Type>
+      <Flags>	ALL_CLIENTS	</Flags>
+    </invadingTeam>
+    <capturablePointOwnerTeam>
+      <Type>	INT8	</Type>
+      <Flags>	ALL_CLIENTS	</Flags>
+    </capturablePointOwnerTeam>
+    <invadersCount>
+      <Type>	INT8	</Type>
+      <Flags>	ALL_CLIENTS	</Flags>
+    </invadersCount>
+    <isContested>
+      <Type>	BOOL	</Type>
+      <Flags>	ALL_CLIENTS	</Flags>
+    </isContested>
+    <ownershipState>
+      <Type>	INT8	</Type>
+      <Flags>	ALL_CLIENTS	</Flags>
+    </ownershipState>
+  </Properties>
+  <ofEntity>
+    <Entity></Entity>
+  </ofEntity>
+  <DefaultKeyName>	grinchCapturablePointComponent	</DefaultKeyName>
+</GrinchCapturablePointComponent.def>

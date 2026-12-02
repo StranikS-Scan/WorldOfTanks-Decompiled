@@ -7,6 +7,7 @@ import weakref
 import typing
 import math
 from collections import namedtuple
+from itertools import chain
 from future.utils import viewvalues
 import BigWorld
 import CGF
@@ -867,14 +868,21 @@ class VehicleStickers(object):
     @classmethod
     def _createComponentSlots(cls, vehicleDesc, showEmblemsOnGun, modelsSet):
         showEmblemsOnGun = vehicleDesc.turret.showEmblemsOnGun
-        componentSlots = ((TankPartNames.HULL, cls._filterClanEmblems(vehicleDesc.hull.emblemSlots, modelsSet)), (TankPartNames.GUN if showEmblemsOnGun else TankPartNames.TURRET, cls._filterClanEmblems(vehicleDesc.turret.emblemSlots, modelsSet)), (TankPartNames.TURRET if showEmblemsOnGun else TankPartNames.GUN, cls._filterClanEmblems([ slot for slot in vehicleDesc.gun.emblemSlots if slot.type != 'insigniaOnGun' ], modelsSet)))
+        skipDefault = cls._hasModelsSetClanSlots(vehicleDesc, modelsSet)
+        componentSlots = ((TankPartNames.HULL, cls._filterClanEmblems(vehicleDesc.hull.emblemSlots, modelsSet, skipDefault)), (TankPartNames.GUN if showEmblemsOnGun else TankPartNames.TURRET, cls._filterClanEmblems(vehicleDesc.turret.emblemSlots, modelsSet, skipDefault)), (TankPartNames.TURRET if showEmblemsOnGun else TankPartNames.GUN, cls._filterClanEmblems([ slot for slot in vehicleDesc.gun.emblemSlots if slot.type != 'insigniaOnGun' ], modelsSet, skipDefault)))
         gunSlots = cls._createGunSlots(vehicleDesc, modelsSet)
         if gunSlots:
             componentSlots += gunSlots
         return componentSlots
 
     @classmethod
-    def _filterClanEmblems(cls, emblemSlots, modelsSet):
+    def _hasModelsSetClanSlots(cls, vehicleDesc, modelsSet):
+        if modelsSet == '':
+            modelsSet = SLOT_DEFAULT_ALLOWED_MODEL
+        return any((slot.type == 'clan' and modelsSet in slot.compatibleModels for slot in chain(vehicleDesc.hull.emblemSlots, vehicleDesc.turret.emblemSlots, vehicleDesc.gun.emblemSlots)))
+
+    @classmethod
+    def _filterClanEmblems(cls, emblemSlots, modelsSet, skipDefault=False):
         clanSlots = []
         nonClanSlots = []
         for slot in emblemSlots:
@@ -890,7 +898,7 @@ class VehicleStickers(object):
                 if modelsSet in slot.compatibleModels:
                     filteredSlots.append(slot)
 
-        if not filteredSlots:
+        if not filteredSlots and not skipDefault:
             for slot in clanSlots:
                 if not slot.compatibleModels:
                     filteredSlots.append(slot)
@@ -1043,7 +1051,7 @@ class VehicleStickers(object):
                 return
             uid = hash(code)
             hitPoint, hitDir, normal = collisionResult
-            CGF.postEvent(collisionComponent.spaceID, game_events.AddDamageStickerEvent(uid, targetGo, hitPoint, hitDir, normal, game_events.GunShellInfo(data.caliber, data.shellType), hitType, isActive, stickerID))
+            CGF.postEvent(collisionComponent.spaceID, game_events.AddDamageStickerEvent(uid, targetGo.uuid, hitPoint, hitDir, normal, game_events.GunShellInfo(data.caliber, data.shellType), hitType, isActive, stickerID))
             _logger.debug('Parametrized damage sticker add with uid: %i', uid)
             self.__parametrizedDamageStickers[code] = DamageSticker(prefabEffIndex, uid, data)
             return

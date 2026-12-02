@@ -14,7 +14,7 @@ from open_bundle.gui.constants import OPEN_BUNDLE_ENTRY_POINT_NAME
 from open_bundle.gui.impl.lobby.tooltips.event_banner_tooltip import EventBannerTooltip
 from open_bundle.gui.shared.event_dispatcher import showOpenBundleMainView
 from open_bundle.helpers.account_settings import isEntryPointShown
-from open_bundle.helpers.resources import getBannerImagesPath, getTextResource
+from open_bundle.helpers.resources import getBannerImagesPath, getDefaultTextResource, getTextResource
 from open_bundle.skeletons.open_bundle_controller import IOpenBundleController
 from shared_utils import findFirst
 if typing.TYPE_CHECKING:
@@ -115,7 +115,7 @@ class OpenBundleEventBanner(StandardEventBanner):
             self.__eventsService.updateEntries()
 
     def __getText(self, path):
-        return '' if self.__bundleID is None else backport.text(getTextResource(self.__bundleID, path)())
+        return backport.text(getDefaultTextResource(path)()) if self.__bundleID is None else backport.text(getTextResource(self.__bundleID, path)())
 
     def __getState(self):
         if not self.__openBundle.isBundleActive(self.__bundleID):

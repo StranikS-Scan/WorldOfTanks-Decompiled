@@ -383,7 +383,7 @@ class SeniorityAwardsFormatter(AsyncTokenQuestsSubFormatter):
 
     @classmethod
     def _isQuestOfThisGroup(cls, questID):
-        questPrefix = cls._seniorityAwardCtrl.seniorityQuestPrefix
+        questPrefix = cls._seniorityAwardCtrl.config.rewardQuestsPrefix
         return questID.startswith(questPrefix) if questPrefix else False
 
     def _buildMessage(self, rewards, message):

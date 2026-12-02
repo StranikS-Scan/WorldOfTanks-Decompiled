@@ -14,14 +14,16 @@ from gui.impl.auxiliary.rewards_helper import getSeniorityAwardsBonuses
 from gui.impl.backport import createTooltipData
 from gui.impl.gen import R
 from gui.impl.gen.view_models.views.lobby.blueprints.blueprint_screen_tooltips import BlueprintScreenTooltips
-from gui.impl.gen.view_models.views.lobby.seniority_awards.seniority_reward_award_view_model import SeniorityRewardAwardViewModel, ShopOnOpenState
+from gui.impl.gen.view_models.views.lobby.seniority_awards.enums import ShopOnOpenState
+from gui.impl.gen.view_models.views.lobby.seniority_awards.seniority_reward_award_view_model import SeniorityRewardAwardViewModel
 from gui.impl.lobby.common.view_wrappers import createBackportTooltipDecorator
-from gui.impl.lobby.seniority_awards.seniority_awards_helper import getVehicleCD, getRewardCategoryForUI
+from gui.impl.lobby.seniority_awards.seniority_awards_helper import getVehicleCD, getRewardCategoryForUI, isWelcomeScreenNeeded, markWelcomeScreenShown
 from gui.impl.lobby.seniority_awards.seniority_awards_sounds import SENIORITY_REWARD_SOUND_SPACE
 from gui.impl.lobby.seniority_awards.tooltip.seniority_awards_tooltip import SeniorityAwardsTooltip
 from gui.impl.pub import ViewImpl
 from gui.impl.pub.lobby_window import LobbyNotificationWindow
 from gui.shared.event_dispatcher import showShop
+from gui.shared.system_factory import collectSeniorityAwardViewClass
 from helpers import dependency, time_utils
 from skeletons.gui.game_control import ISeniorityAwardsController
 from skeletons.gui.lobby_context import ILobbyContext
@@ -33,7 +35,8 @@ _BT_BADGE = backport.text(R.strings.badge.badge_57())
 _AT_NICKNAME_BADGE = backport.text(R.strings.badge.badge_58())
 _BT_NICKNAME_BADGE = backport.text(R.strings.badge.badge_59())
 _EXCLUDED_BONUSES = ('slots', 'vehicles')
-_BONUSES_ORDER = ({'getLabel': _T50_2_STYLE_NAME},
+_BONUSES_ORDER = ({'getName': WDR_CURRENCY},
+ {'getLabel': _T50_2_STYLE_NAME},
  {'getName': 'crystal'},
  {'getName': 'credits'},
  {'getIcon': 'personalBook'},
@@ -71,7 +74,6 @@ def _keySortOrder(bonus, _):
 
 
 class SeniorityRewardAwardView(ViewImpl):
-    __slots__ = ('__bonuses', '__specialCurrencies', '__tooltipData')
     _COMMON_SOUND_SPACE = SENIORITY_REWARD_SOUND_SPACE
     __itemsCache = dependency.descriptor(IItemsCache)
     __lobbyContext = dependency.descriptor(ILobbyContext)
@@ -101,21 +103,27 @@ class SeniorityRewardAwardView(ViewImpl):
         tooltipData = self.__getBackportTooltipData(event)
         return getRewardTooltipContent(event, tooltipData)
 
-    def _onLoading(self, data, *args, **kwargs):
+    def _onLoading(self, data, category=None, *args, **kwargs):
         super(SeniorityRewardAwardView, self)._onLoading(*args, **kwargs)
         if data is None:
             _logger.error('Rewards data is None')
             return
         else:
+            if category is None:
+                category = getRewardCategoryForUI()
             self.__updateBonuses(data)
             self.__tooltipData = {}
+            showWelcomeScreen = isWelcomeScreenNeeded()
             with self.viewModel.transaction() as vm:
                 self.__setBonuses(vm)
                 self.__setSpecialCurrency(vm)
-                vm.setShopOnOpenState(self.__getShopOnOpenState())
-                category = getRewardCategoryForUI()
+                vm.setShopOnOpenState(self._getShopOnOpenState())
                 vm.setCategory(category.lower())
                 vm.setMaxCategory(self.__seniorityAwardsCtrl.maxCategory)
+                vm.setYears(self.__seniorityAwardsCtrl.yearsInGame)
+                vm.setShowWelcomeScreen(showWelcomeScreen)
+            if showWelcomeScreen:
+                markWelcomeScreenShown()
             return
 
     def _onLoaded(self, *args, **kwargs):
@@ -131,14 +139,17 @@ class SeniorityRewardAwardView(ViewImpl):
     def _getEvents(self):
         return ((self.viewModel.onOpenBtnClick, self.__onOpenBtnClick), (self.viewModel.onShopBtnClick, self.__onShopBtnClick), (self.__seniorityAwardsCtrl.onUpdated, self.__onSettingsChange))
 
-    def __getShopOnOpenState(self):
-        if self.__needBlockShopTransition:
+    def _getShopOnOpenState(self):
+        if self._needBlockShopTransition:
             return ShopOnOpenState.NOT_AVAILABLE
         return ShopOnOpenState.DISABLED if not self.__seniorityAwardsCtrl.isAvailable else ShopOnOpenState.AVAILABLE
 
     @property
-    def __needBlockShopTransition(self):
+    def _needBlockShopTransition(self):
         return not self.__specialCurrencies.get(WDR_CURRENCY)
+
+    def _getExtraBonuses(self):
+        return []
 
     def __setBonuses(self, viewModel):
         bonusesList = viewModel.getBonuses()
@@ -173,7 +184,7 @@ class SeniorityRewardAwardView(ViewImpl):
 
     def __updateBonuses(self, data):
         seniorityAwards = getSeniorityAwardsBonuses(data, excluded=_EXCLUDED_BONUSES, sortKey=lambda b: _keySortOrder(*b))
-        self.__bonuses = seniorityAwards.bonuses or []
+        self.__bonuses = self._getExtraBonuses() + (seniorityAwards.bonuses or [])
         self.__specialCurrencies = seniorityAwards.currencies or {}
 
     def __onOpenBtnClick(self):
@@ -185,11 +196,11 @@ class SeniorityRewardAwardView(ViewImpl):
 
     def __onSettingsChange(self):
         with self.viewModel.transaction() as vm:
-            vm.setShopOnOpenState(self.__getShopOnOpenState())
+            vm.setShopOnOpenState(self._getShopOnOpenState())
 
 
 class SeniorityRewardAwardWindow(LobbyNotificationWindow):
-    __slots__ = ()
 
-    def __init__(self, data=None, viewID=None):
-        super(SeniorityRewardAwardWindow, self).__init__(content=SeniorityRewardAwardView(viewID, data=data), layer=WindowLayer.TOP_WINDOW)
+    def __init__(self, data=None, category=None, viewID=None):
+        viewCls = collectSeniorityAwardViewClass() or SeniorityRewardAwardView
+        super(SeniorityRewardAwardWindow, self).__init__(content=viewCls(viewID, data=data, category=category), layer=WindowLayer.TOP_WINDOW)

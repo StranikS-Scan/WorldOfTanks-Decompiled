@@ -1,0 +1,80 @@
+<GrinchScoreComponent.def>
+  <Properties>
+    <teamScore>
+      <Type>	ARRAY	  <of>	FIXED_DICT	  <Properties>
+            <team>
+              <Type>	UINT8	</Type>
+            </team>
+            <score>
+              <Type>	UINT16	</Type>
+            </score>
+            <limit>
+              <Type>	UINT16	</Type>
+            </limit>
+          </Properties>
+        </of>
+      </Type>
+      <Flags>	ALL_CLIENTS	</Flags>
+    </teamScore>
+    <vehiclePoints>
+      <Type>	ARRAY	  <of>	FIXED_DICT	  <Properties>
+            <id>
+              <Type>	OBJECT_ID	</Type>
+            </id>
+            <value>
+              <Type>	ARRAY	  <of>	UINT8	</of>
+              </Type>
+            </value>
+          </Properties>
+        </of>
+      </Type>
+      <Flags>	ALL_CLIENTS	</Flags>
+    </vehiclePoints>
+    <vehicleLimits>
+      <Type>	FIXED_DICT	  <Properties>
+          <lightTank>
+            <Type>	UINT8	</Type>
+          </lightTank>
+          <mediumTank>
+            <Type>	UINT8	</Type>
+          </mediumTank>
+          <heavyTank>
+            <Type>	UINT8	</Type>
+          </heavyTank>
+        </Properties>
+      </Type>
+      <Flags>	ALL_CLIENTS	</Flags>
+    </vehicleLimits>
+    <vehicleTotalScore>
+      <Type>	ARRAY	  <of>	FIXED_DICT	  <Properties>
+            <id>
+              <Type>	OBJECT_ID	</Type>
+            </id>
+            <value>
+              <Type>	UINT32	</Type>
+            </value>
+          </Properties>
+        </of>
+      </Type>
+      <Flags>	ALL_CLIENTS	</Flags>
+    </vehicleTotalScore>
+    <teamPresentLog>
+      <Type>	ARRAY	  <of>	FIXED_DICT	  <Properties>
+            <team>
+              <Type>	UINT8	</Type>
+            </team>
+            <value>
+              <Type>	ARRAY	  <of>	INT16	</of>
+              </Type>
+            </value>
+          </Properties>
+        </of>
+      </Type>
+      <Flags>	ALL_CLIENTS	</Flags>
+    </teamPresentLog>
+  </Properties>
+  <ofEntity>
+    <ArenaInfo></ArenaInfo>
+  </ofEntity>
+  <DefaultKeyName>	GrinchScoreComponent	</DefaultKeyName>
+</GrinchScoreComponent.def>

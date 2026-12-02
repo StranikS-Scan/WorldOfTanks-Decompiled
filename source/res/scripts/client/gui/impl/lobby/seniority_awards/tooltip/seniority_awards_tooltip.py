@@ -24,7 +24,7 @@ class SeniorityAwardsTooltip(ViewImpl):
         return super(SeniorityAwardsTooltip, self).getViewModel()
 
     def _onLoading(self, category, maxCategory, years):
-        categories = list(self.__seniorityAwardsCtrl.categories.items())
+        categories = list(self.__seniorityAwardsCtrl.config.categories.items())
         categories = sorted(categories, key=lambda item: item[1][0])
         with self.viewModel.transaction() as vm:
             vm.setCategory(category)

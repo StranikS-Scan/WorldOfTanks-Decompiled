@@ -177,6 +177,10 @@ def getPremiumAccountTotalXPValue(records, recordConfig, battleResults, wotPlusC
     return premiumAccountValue.getRecord(*recordConfig.recordNames)
 
 
+def getFreeXpPiggyBank(records, recordConfig, _):
+    return records.additionalValue.getRecord(*recordConfig.recordNames)
+
+
 def getDeserterViolation(_, __, battleResults):
     return _getViolationPercent(battleResults, FairplayViolationType.DESERTER)
 

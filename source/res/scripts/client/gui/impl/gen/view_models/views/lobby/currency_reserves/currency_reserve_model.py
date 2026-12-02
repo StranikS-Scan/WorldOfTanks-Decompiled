@@ -6,6 +6,7 @@ from frameworks.wulf import ViewModel
 class CurrencyEnum(Enum):
     CREDITS = 'Credits'
     GOLD = 'Gold'
+    FREEXP = 'FreeXP'
 
 
 class CurrencyReserveModel(ViewModel):

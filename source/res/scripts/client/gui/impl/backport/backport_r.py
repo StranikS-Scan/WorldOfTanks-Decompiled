@@ -1,14 +1,18 @@
 # Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/client/gui/impl/backport/backport_r.py
 from __future__ import absolute_import
+import traceback
 import typing
 import logging
+from constants import IS_DEVELOPMENT
 from frameworks import wulf
 _logger = logging.getLogger(__name__)
 
 def text(resId, *args, **kwargs):
     if resId <= 0:
-        _logger.warning('Invalid resId')
+        _logger.warning('Invalid resId.')
+        if IS_DEVELOPMENT:
+            traceback.print_stack()
         return u''
     if args:
         try:
@@ -29,7 +33,9 @@ def text(resId, *args, **kwargs):
 
 def ntext(resId, n, *args, **kwargs):
     if resId <= 0:
-        _logger.warning('Invalid resId')
+        _logger.warning('Invalid resId.')
+        if IS_DEVELOPMENT:
+            traceback.print_stack()
         return u''
     if args:
         try:

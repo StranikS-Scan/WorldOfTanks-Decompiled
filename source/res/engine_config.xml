@@ -1,7 +1,7 @@
 <engine_config.xml>
   <xmlns:xmlref>	http://bwt/xmlref	</xmlns:xmlref>
   <personality>	game	</personality>
-  <preferences>	preferences_ct.xml	</preferences>
+  <preferences>	preferences.xml	</preferences>
   <enableBalanceCPU>	true	</enableBalanceCPU>
   <enableServerTimeSync>	true	</enableServerTimeSync>
   <lod>
@@ -108,29 +108,14 @@
   <accessMonitor>	false	</accessMonitor>
   <hasDevelopmentAssertions>	true	</hasDevelopmentAssertions>
   <memoryCriticalThresholds>
-    <x86os86>
-      <virtualMemoryLoadThreshold>	85.0	</virtualMemoryLoadThreshold>
-      <virtualMemoryLoadLeftoverMb>	150.0	</virtualMemoryLoadLeftoverMb>
-      <pageFileMemoryLoadThreshold>	99.0	</pageFileMemoryLoadThreshold>
-      <pageFileMemoryLoadLeftoverMb>	200.0	</pageFileMemoryLoadLeftoverMb>
-      <physicalMemoryLoadThreshold>	99.0	</physicalMemoryLoadThreshold>
-      <physicalMemoryLoadLeftoverMb>	200.0	</physicalMemoryLoadLeftoverMb>
-    </x86os86>
-    <x86os64>
-      <virtualMemoryLoadThreshold>	87.0	</virtualMemoryLoadThreshold>
-      <virtualMemoryLoadLeftoverMb>	250.0	</virtualMemoryLoadLeftoverMb>
-      <pageFileMemoryLoadThreshold>	87.0	</pageFileMemoryLoadThreshold>
-      <pageFileMemoryLoadLeftoverMb>	250.0	</pageFileMemoryLoadLeftoverMb>
-      <physicalMemoryLoadThreshold>	87.0	</physicalMemoryLoadThreshold>
-      <physicalMemoryLoadLeftoverMb>	250.0	</physicalMemoryLoadLeftoverMb>
-    </x86os64>
     <x64os64>
-      <virtualMemoryLoadThreshold>	94.0	</virtualMemoryLoadThreshold>
-      <virtualMemoryLoadLeftoverMb>	250.0	</virtualMemoryLoadLeftoverMb>
-      <pageFileMemoryLoadThreshold>	99.0	</pageFileMemoryLoadThreshold>
-      <pageFileMemoryLoadLeftoverMb>	250.0	</pageFileMemoryLoadLeftoverMb>
+      <commitMemoryLoadThreshold>	99.0	</commitMemoryLoadThreshold>
+      <commitMemoryLoadLeftoverMb>	250.0	</commitMemoryLoadLeftoverMb>
       <physicalMemoryLoadThreshold>	99.0	</physicalMemoryLoadThreshold>
       <physicalMemoryLoadLeftoverMb>	250.0	</physicalMemoryLoadLeftoverMb>
+      <pagedOutMemoryLoadThreshold>	20.0	</pagedOutMemoryLoadThreshold>
+      <pagedOutMemoryMinMb>	256.0	</pagedOutMemoryMinMb>
+      <pagingPressureSustainSec>	10.0	</pagingPressureSustainSec>
     </x64os64>
   </memoryCriticalThresholds>
   <scaleformGC>

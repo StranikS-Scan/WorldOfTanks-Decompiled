@@ -5,23 +5,20 @@ import logging
 from frameworks.wulf import ViewSettings
 from frameworks.wulf.gui_constants import WindowFlags, WindowLayer, ViewFlags
 from gui.Scaleform.daapi.settings.views import VIEW_ALIAS
-from gui.Scaleform.daapi.view.lobby.missions.awards_formatters import PackRentVehiclesAwardComposer, AnniversaryAwardComposer, CurtailingAwardsComposer, RawLabelBonusComposer
+from gui.Scaleform.daapi.view.lobby.missions.awards_formatters import PackRentVehiclesAwardComposer, AnniversaryAwardComposer, CurtailingAwardsComposer
 from gui.Scaleform.daapi.view.lobby.missions.missions_helper import getMissionInfoData
-from gui.Scaleform.daapi.view.lobby.store.browser.shop_helpers import getBuyPremiumUrl
 from gui.Scaleform.framework.entities.View import ViewKey
 from gui.impl.backport import TooltipData, BackportTooltipWindow
 from gui.impl.gen import R
 from gui.impl.gen.view_models.ui_kit.reward_renderer_model import RewardRendererModel
 from gui.impl.gen.view_models.views.lobby.player_subscriptions.subscription_reward_view_model import SubscriptionRewardViewModel
-from gui.impl.gen.view_models.windows.piggy_bank_reward_window_content_model import PiggyBankRewardWindowContentModel
 from gui.impl.gen.view_models.windows.reward_window_content_model import RewardWindowContentModel
 from gui.impl.lobby.clan_supply.clan_supply_helpers import showClanSupplyView
 from gui.impl.lobby.player_subscriptions.player_subscriptions_reward_window_view import PlayerSubscriptionRewardWindowView
 from gui.impl.pub import ViewImpl, WindowImpl, WindowView
 from gui.impl.pub.lobby_window import LobbyNotificationWindow
 from gui.server_events.awards_formatters import getPackRentVehiclesAwardPacker, getAnniversaryPacker, getDefaultAwardFormatter
-from gui.server_events.bonuses import getTutorialBonuses, CreditsBonus, getNonQuestBonuses
-from gui.shared.event_dispatcher import showShop
+from gui.server_events.bonuses import getTutorialBonuses, getNonQuestBonuses
 from gui.shared.money import Currency
 from helpers import dependency
 from skeletons.gui.app_loader import IAppLoader
@@ -132,41 +129,6 @@ class BaseRewardWindowContent(ViewImpl):
         rewardTx.setOverlayType(bonus.get('overlayIcon', '') or '')
         rewardTx.setHasCompensation(bonus.get('hasCompensation', False) or False)
         rewardTx.setLabelAlign(bonus.get('align', 'center') or 'center')
-
-
-class PiggyBankRewardWindowContent(BaseRewardWindowContent):
-    __slots__ = ('_credits', '_isPremActive')
-
-    def __init__(self, settings, ctx=None):
-        super(PiggyBankRewardWindowContent, self).__init__(settings, ctx)
-        if ctx is not None:
-            self._isPremActive = ctx.get('isPremActive', False)
-            self._credits = ctx.get('credits', 0)
-        else:
-            self._isPremActive = False
-            self._credits = 0
-        return
-
-    def _initialize(self, *args, **kwargs):
-        super(PiggyBankRewardWindowContent, self)._initialize(*args, **kwargs)
-        self.getViewModel().onHyperLinkClicked += self.onHyperLinkClicked
-        self.getViewModel().setShowDescription(not self._isPremActive)
-
-    def _finalize(self):
-        super(PiggyBankRewardWindowContent, self)._finalize()
-        self.getViewModel().onHyperLinkClicked -= self.onHyperLinkClicked
-
-    def _getBonuses(self):
-        return [CreditsBonus('credits', self._credits)]
-
-    def handleNextButton(self):
-        self.getParentWindow().destroy()
-
-    def onHyperLinkClicked(self):
-        showShop(getBuyPremiumUrl())
-
-    def _getAwardComposer(self):
-        return RawLabelBonusComposer(getDefaultAwardFormatter())
 
 
 class QuestRewardWindowContent(BaseRewardWindowContent):
@@ -352,16 +314,3 @@ class GiveAwayRewardWindow(RewardWindowBase):
     def _initialize(self):
         super(GiveAwayRewardWindow, self)._initialize()
         self.windowModel.setTitle(R.strings.ingame_gui.rewardWindow.anniversary_ga.winHeaderText())
-
-
-class PiggyBankRewardWindow(RewardWindowBase):
-    __slots__ = ()
-
-    def __init__(self, ctx=None, parent=None):
-        contentSettings = ViewSettings(R.views.lobby.reward_window.piggy_bank_reward_window_content.PiggyBankRewardWindowContent())
-        contentSettings.model = PiggyBankRewardWindowContentModel()
-        super(PiggyBankRewardWindow, self).__init__(parent=parent, content=PiggyBankRewardWindowContent(contentSettings, ctx=ctx))
-
-    def _initialize(self):
-        super(PiggyBankRewardWindow, self)._initialize()
-        self.windowModel.setTitle(R.strings.ingame_gui.rewardWindow.piggyBank.winHeaderText())

@@ -35,6 +35,7 @@ class HANGAR_ALIASES(object):
     BATTLE_MATTERS_ENTRY_POINT = 'battleMattersEntryPoint'
     LIVE_OPS_WEB_EVENTS_ENTRY_POINT = 'liveOpsWebEventsEntryPoint'
     CHALLENGES_EVENT_BANNER = 'ChallengesEventBanner'
+    SENIORITY_AWARDS_EVENT_BANNER = 'SeniorityAwardsEventBanner'
     AMMUNITION_SETUP_VIEW_VEHICLE_PARAMS = 'ammunitionSetupViewVehicleParams'
     AMMUNITION_PANEL_INJECT = 'ammunitionPanelInject'
     AMMUNITION_SETUP_VIEW_INJECT = 'ammunitionSetupViewInject'

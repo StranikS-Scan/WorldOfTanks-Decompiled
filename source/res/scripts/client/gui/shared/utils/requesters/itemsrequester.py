@@ -298,6 +298,7 @@ class REQ_CRITERIA(object):
         READY = RequestCriteria(PredicateCondition(lambda item: item.isReadyToFight))
         OBSERVER = RequestCriteria(PredicateCondition(lambda item: item.isObserver))
         EARN_CRYSTALS = RequestCriteria(PredicateCondition(lambda item: item.isEarnCrystals))
+        FREE_XP_RESERVE = RequestCriteria(PredicateCondition(lambda item: item.isFreeXpReserve))
         LOCKED = RequestCriteria(PredicateCondition(lambda item: item.isLocked))
         CLASSES = staticmethod(lambda types=constants.VEHICLE_CLASSES: RequestCriteria(PredicateCondition(lambda item: item.type in types)))
         LEVELS = staticmethod(lambda levels=frozenset(range(1, constants.MAX_VEHICLE_LEVEL + 1)): RequestCriteria(PredicateCondition(lambda item: item.level in levels)))

@@ -64,7 +64,8 @@ def getDirectXpRecords(reusable):
 def getDirectFreeXpRecords(reusable):
     personalResults = reusable.personal
     _, _, baseFreeXP, premiumFreeXP, _, _, baseFreeXPWithWotPlus, premiumFreeXPWithWotPlus = first(personalResults.getXPRecords())
-    return FinancialRecordValues(baseAccountValue=baseFreeXP, premiumAccountValue=premiumFreeXP, additionalValue=None, extraValue=None, baseAccountValueWithWotPlus=baseFreeXPWithWotPlus, premiumAccountValueWithWotPlus=premiumFreeXPWithWotPlus)
+    _, _, _, additional, _, _ = first(personalResults.getMoneyRecords())
+    return FinancialRecordValues(baseAccountValue=baseFreeXP, premiumAccountValue=premiumFreeXP, additionalValue=additional, extraValue=None, baseAccountValueWithWotPlus=baseFreeXPWithWotPlus, premiumAccountValueWithWotPlus=premiumFreeXPWithWotPlus)
 
 
 def hasAogasFine(battleResults):
@@ -108,6 +109,11 @@ def isPiggyBankGoldAvailable(battleResults):
     return ('isAvailable', isAvailable)
 
 
+def isPiggyBankFreeXpAvailable(battleResults):
+    isAvailable = battleResults.reusable.common.checkBonusCaps(_CAPS.PIGGY_BANK_FREE_XP)
+    return ('isAvailable', isAvailable)
+
+
 def isCreditsAvailable(battleResults):
     isAvailable = battleResults.reusable.common.checkBonusCaps(_CAPS.CREDITS)
     return ('isAvailable', isAvailable)
@@ -136,3 +142,12 @@ def hasCreditsPetFactor(battleResults):
     if baseCredits:
         petBonusFactor = baseCredits.getFactor('petSystemCreditsFactor100')
     return ('bonusFactor', max(int(petBonusFactor * 100), 0))
+
+
+def hasXpPetFactor(battleResults):
+    personalResults = battleResults.reusable.personal
+    baseXP, _, _, _, _, _, _, _ = first(personalResults.getXPRecords())
+    petBonusFactor = 0
+    if baseXP:
+        petBonusFactor = baseXP.getFactor('petSystemXPFactor100')
+    return ('bonusFactor', max(int(round(petBonusFactor * 100)), 0))

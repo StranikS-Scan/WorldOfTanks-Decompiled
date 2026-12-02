@@ -43,7 +43,7 @@ from pet_system_common import pet_constants
 from shared_utils import first
 from skeletons.gui.battle_matters import IBattleMattersController
 from skeletons.gui.challenges import IChallengesController
-from skeletons.gui.game_control import IBattlePassController, ICollectionsSystemController, IHangarSpaceSwitchController, ILootBoxSystemController, IMapboxController, ISeniorityAwardsController
+from skeletons.gui.game_control import IBattlePassController, ICollectionsSystemController, IHangarSpaceSwitchController, ILootBoxSystemController, IMapboxController
 from skeletons.gui.app_loader import IAppLoader
 from skeletons.gui.impl import IGuiLoader
 from skeletons.gui.lobby_context import ILobbyContext
@@ -126,6 +126,18 @@ class _NotificationDecorator(EventsHandler):
         result = False
         if self._settings:
             result = self._settings.isNotify
+        return result
+
+    def onlyNCList(self):
+        result = False
+        if self._settings:
+            result = self._settings.onlyNCList
+        return result
+
+    def onlyPopUp(self):
+        result = False
+        if self._settings:
+            result = self._settings.onlyPopUp
         return result
 
     def showAt(self):
@@ -1114,7 +1126,6 @@ class IntegratedAuctionStageFinishDecorator(IntegratedAuctionDecorator):
 
 
 class SeniorityAwardsDecorator(MessageDecorator):
-    __seniorityAwardCtrl = dependency.descriptor(ISeniorityAwardsController)
 
     def __init__(self, entityID, notificationType, savedData, model, template, priority, useCounterOnce=True, isNotify=True):
         self.__notificationType = notificationType
@@ -1141,28 +1152,6 @@ class SeniorityAwardsDecorator(MessageDecorator):
 
     def decrementCounterOnHidden(self):
         return False
-
-    def _make(self, entity=None, settings=None):
-        self.__updateEntityButtons()
-        super(SeniorityAwardsDecorator, self)._make(entity, settings)
-
-    def __updateEntityButtons(self):
-        if self._entity is None:
-            return
-        else:
-            buttonsLayout = self._entity.get('buttonsLayout')
-            if not buttonsLayout:
-                return
-            buttonsStates = self._entity.get('buttonsStates')
-            state = self._getButtonState()
-            buttonsStates['submit'] = state
-            return
-
-    def _getButtonState(self):
-        state = NOTIFICATION_BUTTON_STATE.VISIBLE
-        if self.__seniorityAwardCtrl.timeLeft > 0:
-            state |= NOTIFICATION_BUTTON_STATE.ENABLED
-        return state
 
 
 class LootBoxSystemDecorator(MessageDecorator):
@@ -1645,3 +1634,45 @@ class ChallengesReminderDecorator(MessageDecorator):
 
     def getType(self):
         return NOTIFICATION_TYPE.CHALLENGES_REMINDER
+
+
+class FreeXPVehicleObtainedDecorator(MessageDecorator):
+    __lobbyContext = dependency.descriptor(ILobbyContext)
+
+    def __init__(self, entityID, notificationType, savedData, model, template, priority):
+        self.__notificationType = notificationType
+        entity = g_settings.msgTemplates.format(template, data={'linkageData': savedData})
+        settings = NotificationGuiSettings(isNotify=True, priorityLevel=priority, groupID=self.getGroup())
+        super(FreeXPVehicleObtainedDecorator, self).__init__(entityID, entity=entity, settings=settings, model=model)
+
+    def getSavedData(self):
+        return self._entity.get('linkageData')
+
+    def getGroup(self):
+        return NotificationGroup.INFO
+
+    def getType(self):
+        return NOTIFICATION_TYPE.FREE_XP_VEHICLE_OBTAINED
+
+    def _getEvents(self):
+        return ((self.__lobbyContext.getServerSettings().onServerSettingsChange, self.__update),)
+
+    def _make(self, entity=None, settings=None):
+        self.__updateEntityButtons()
+        super(FreeXPVehicleObtainedDecorator, self)._make(entity, settings)
+
+    def __updateEntityButtons(self):
+        if self._entity is None:
+            return
+        else:
+            state = NOTIFICATION_BUTTON_STATE.VISIBLE
+            if self.__lobbyContext.getServerSettings().getPiggyBankConfig().get('freeXpEnabled', False):
+                state |= NOTIFICATION_BUTTON_STATE.ENABLED
+            self._entity['buttonsStates'] = {'submit': state}
+            return
+
+    def __update(self, *_):
+        self.__updateEntityButtons()
+        if self._model is not None:
+            self._model.updateNotification(self.getType(), self._entityID, self._entity, False)
+        return

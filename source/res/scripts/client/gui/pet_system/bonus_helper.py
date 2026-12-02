@@ -13,7 +13,8 @@ if typing.TYPE_CHECKING:
     from gui.pet_system.requester import BonusID
     from pet_system_common import BonusConfig
 BonusResource = namedtuple('Bonus', ('resourceType', 'resourceValue', 'isPercent'))
-BonusNameToPromoStr = {'credits': PromoBonus.CREDITS.value}
+BonusNameToPromoStr = {'credits': PromoBonus.CREDITS.value,
+ 'experience': PromoBonus.TANKXP.value}
 
 class BonusItem(object):
     petController = dependency.descriptor(IPetSystemController)
@@ -62,7 +63,7 @@ class BonusItem(object):
         for bonusID in bonusIDs:
             model = PetBonusModel()
             model.setId(bonusID)
-            model.setName(cls.getBonusName(bonusID) or '')
+            model.setName(BonusNameToPromoStr.get(cls.getBonusName(bonusID), ''))
             model.setValue(str(cls.getBonusValue(bonusID)))
             bonusModelsArray.addViewModel(model)
 

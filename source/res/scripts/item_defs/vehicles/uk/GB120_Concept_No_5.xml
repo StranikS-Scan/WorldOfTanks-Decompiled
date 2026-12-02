@@ -83,6 +83,11 @@
           <destroyed>	vehicles/british/GB120_Concept_No_5/_skins/GB120_Concept_No_5_3Dst_BPXV/crash/lod0/Hull.model	</destroyed>
           <exploded>	vehicles/british/GB120_Concept_No_5/_skins/GB120_Concept_No_5_3Dst_BPXV/crash/lod0/Hull.model	</exploded>
         </GB120_Concept_No_5_3Dst_BPXV>
+        <GB120_Concept_No_5_HO26_3Dst>
+          <undamaged>	vehicles/british/GB120_Concept_No_5/_skins/GB120_Concept_No_5_HO26_3Dst/normal/lod0/Hull.model	</undamaged>
+          <destroyed>	vehicles/british/GB120_Concept_No_5/_skins/GB120_Concept_No_5_HO26_3Dst/crash/lod0/Hull.model	</destroyed>
+          <exploded>	vehicles/british/GB120_Concept_No_5/_skins/GB120_Concept_No_5_HO26_3Dst/crash/lod0/Hull.model	</exploded>
+        </GB120_Concept_No_5_HO26_3Dst>
       </sets>
     </models>
     <swinging>
@@ -111,6 +116,16 @@
         <rayUp>	-0.001534 0.47701 -0.878897	</rayUp>
         <size>	0.3	</size>
         <isUVProportional>	false	</isUVProportional>
+      </slot>
+      <slot>
+        <slotType>	clan	</slotType>
+        <slotId>	10001	</slotId>
+        <rayStart>	0.618752 0.447902 2.386407	</rayStart>
+        <rayEnd>	0.61135 0.27015 2.295033	</rayEnd>
+        <rayUp>	-0.002078 0.457254 -0.889334	</rayUp>
+        <size>	0.34	</size>
+        <isUVProportional>	false	</isUVProportional>
+        <compatibleModels>	GB120_Concept_No_5_HO26_3Dst	</compatibleModels>
       </slot>
       <slot>
         <slotType>	paint	</slotType>
@@ -419,6 +434,11 @@
             <destroyed>	vehicles/british/GB120_Concept_No_5/_skins/GB120_Concept_No_5_3Dst_BPXV/crash/lod0/Chassis.model	</destroyed>
             <exploded>	vehicles/british/GB120_Concept_No_5/_skins/GB120_Concept_No_5_3Dst_BPXV/crash/lod0/Chassis.model	</exploded>
           </GB120_Concept_No_5_3Dst_BPXV>
+          <GB120_Concept_No_5_HO26_3Dst>
+            <undamaged>	vehicles/british/GB120_Concept_No_5/_skins/GB120_Concept_No_5_HO26_3Dst/normal/lod0/Chassis.model	</undamaged>
+            <destroyed>	vehicles/british/GB120_Concept_No_5/_skins/GB120_Concept_No_5_HO26_3Dst/crash/lod0/Chassis.model	</destroyed>
+            <exploded>	vehicles/british/GB120_Concept_No_5/_skins/GB120_Concept_No_5_HO26_3Dst/crash/lod0/Chassis.model	</exploded>
+          </GB120_Concept_No_5_HO26_3Dst>
         </sets>
       </models>
       <traces>
@@ -901,6 +921,11 @@
                 <destroyed>	vehicles/british/GB120_Concept_No_5/_skins/GB120_Concept_No_5_3Dst_BPXV/crash/lod0/Gun_01.model	</destroyed>
                 <exploded>	vehicles/british/GB120_Concept_No_5/_skins/GB120_Concept_No_5_3Dst_BPXV/crash/lod0/Gun_01.model	</exploded>
               </GB120_Concept_No_5_3Dst_BPXV>
+              <GB120_Concept_No_5_HO26_3Dst>
+                <undamaged>	vehicles/british/GB120_Concept_No_5/_skins/GB120_Concept_No_5_HO26_3Dst/normal/lod0/Gun_01.model	</undamaged>
+                <destroyed>	vehicles/british/GB120_Concept_No_5/_skins/GB120_Concept_No_5_HO26_3Dst/crash/lod0/Gun_01.model	</destroyed>
+                <exploded>	vehicles/british/GB120_Concept_No_5/_skins/GB120_Concept_No_5_HO26_3Dst/crash/lod0/Gun_01.model	</exploded>
+              </GB120_Concept_No_5_HO26_3Dst>
             </sets>
           </models>
           <hitTester>
@@ -924,6 +949,11 @@
             <destroyed>	vehicles/british/GB120_Concept_No_5/_skins/GB120_Concept_No_5_3Dst_BPXV/crash/lod0/Turret_01.model	</destroyed>
             <exploded>	vehicles/british/GB120_Concept_No_5/_skins/GB120_Concept_No_5_3Dst_BPXV/crash/lod0/Turret_01.model	</exploded>
           </GB120_Concept_No_5_3Dst_BPXV>
+          <GB120_Concept_No_5_HO26_3Dst>
+            <undamaged>	vehicles/british/GB120_Concept_No_5/_skins/GB120_Concept_No_5_HO26_3Dst/normal/lod0/Turret_01.model	</undamaged>
+            <destroyed>	vehicles/british/GB120_Concept_No_5/_skins/GB120_Concept_No_5_HO26_3Dst/crash/lod0/Turret_01.model	</destroyed>
+            <exploded>	vehicles/british/GB120_Concept_No_5/_skins/GB120_Concept_No_5_HO26_3Dst/crash/lod0/Turret_01.model	</exploded>
+          </GB120_Concept_No_5_HO26_3Dst>
         </sets>
       </models>
       <hitTester>

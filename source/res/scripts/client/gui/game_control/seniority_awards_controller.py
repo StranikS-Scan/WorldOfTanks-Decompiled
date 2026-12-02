@@ -12,29 +12,33 @@ from constants import Configs
 from gui import SystemMessages
 from gui.ClientUpdateManager import g_clientUpdateManager
 from gui.Scaleform.Waiting import Waiting
+from gui.prb_control.entities.listener import IGlobalListener
+from gui.prb_control.settings import FUNCTIONAL_FLAG
 from gui.shared.gui_items import GUI_ITEM_TYPE
 from gui.shared.items_cache import CACHE_SYNC_REASON
 from gui.shared.notifications import NotificationPriorityLevel
 from helpers import dependency, time_utils
 from helpers.server_settings import SeniorityAwardsConfig
-from skeletons.gui.game_control import ISeniorityAwardsController, IHangarLoadingController
+from skeletons.gui.customization import ICustomizationService
+from skeletons.gui.game_control import ISeniorityAwardsController
 from skeletons.gui.lobby_context import ILobbyContext
 from skeletons.gui.server_events import IEventsCache
 from skeletons.gui.shared import IItemsCache
 from skeletons.gui.shared.utils import IHangarSpace
 if TYPE_CHECKING:
     from gui.server_events.event_items import Quest
-    from typing import Dict, Iterable, Optional
+    from typing import Dict, Optional
 REG_EXP_QUEST_YEAR_TIER = ':([Y, y]\\d+):'
 REG_EXP_QUEST_TEST_GROUP = ':([A,a,B,b][T,t])'
+REG_EXP_QUEST_CATEGORY = ':([Cc][Tt][Gg]\\d+)'
 WDR_CURRENCY = 'wdrcoin'
 CLAIM_REWARD_TIMEOUT = 20
 SELECT_REWARD_TIMEOUT = 20
-NEWBIE_REWARD_BATTLES_COUNT = 15
 NEWBIE_BULLET_BATTLES_COUNT = 4
+TRAINING_FLAGS = FUNCTIONAL_FLAG.TRAINING | FUNCTIONAL_FLAG.EPIC_TRAINING
 
 class VehicleSelectionState(Enum):
-    RECIEVED = 0
+    RECEIVED = 0
     SELECTION_FAILED = 1
     HAS_CLIENT_TOKENS = 2
 
@@ -46,12 +50,12 @@ class VehiclesForSelectionState(Enum):
 
 _logger = logging.getLogger(__name__)
 
-class SeniorityAwardsController(ISeniorityAwardsController):
+class SeniorityAwardsController(ISeniorityAwardsController, IGlobalListener):
     __lobbyContext = dependency.descriptor(ILobbyContext)
     __itemsCache = dependency.descriptor(IItemsCache)
     __hangarSpace = dependency.descriptor(IHangarSpace)
     __eventsCache = dependency.descriptor(IEventsCache)
-    __hangarLoadingController = dependency.descriptor(IHangarLoadingController)
+    __c11nService = dependency.descriptor(ICustomizationService)
 
     def __init__(self):
         super(SeniorityAwardsController, self).__init__()
@@ -59,7 +63,10 @@ class SeniorityAwardsController(ISeniorityAwardsController):
         self.onUpdated = Event.Event(self.__em)
         self.onVehicleSelectionChanged = Event.Event(self.__em)
         self.onQuestsReceived = Event.Event(self.__em)
+        self.onBalanceUpdated = Event.Event(self.__em)
+        self.onEntryPointUpdated = Event.Event(self.__em)
         self.__claimTimeoutId = None
+        self.__isInCustomization = False
         self.__years = -1
         self.__yearTier = None
         self.__rewardCategory = None
@@ -73,24 +80,16 @@ class SeniorityAwardsController(ISeniorityAwardsController):
         return self.__lobbyContext.getServerSettings().getSeniorityAwardsConfig() if self.__lobbyContext else SeniorityAwardsConfig()
 
     @property
-    def isEnabled(self):
-        return self.config.enabled
-
-    @property
-    def isActive(self):
-        return self.config.active
-
-    @property
     def isAvailable(self):
-        return self.isEnabled and self.isActive
+        return self.config.enabled and self.config.active
 
     @property
     def timeLeft(self):
-        return self.config.endTime - time_utils.getServerUTCTime() if self.isEnabled else -1
+        return self.config.endTime - time_utils.getServerUTCTime() if self.config.enabled else -1
 
     @property
-    def endTime(self):
-        return self.config.endTime
+    def isNotificationClockOn(self):
+        return time_utils.getServerUTCTime() > self.config.clockOnNotification
 
     @property
     def isVehicleSelectionAvailable(self):
@@ -122,10 +121,6 @@ class SeniorityAwardsController(ISeniorityAwardsController):
         return self.__itemsCache.items.tokens.isTokenAvailable(self.config.receivedRewardsToken)
 
     @property
-    def seniorityQuestPrefix(self):
-        return self.config.rewardQuestsPrefix
-
-    @property
     def vehicleSelectionQuestPattern(self):
         return self.config.vehicleSelectionQuestPattern.format(category=self.rewardCategory or self.testGroup)
 
@@ -138,10 +133,6 @@ class SeniorityAwardsController(ISeniorityAwardsController):
         return self.config.vehicleSelectionTokenPattern.format(category=self.rewardCategory or self.testGroup)
 
     @property
-    def categories(self):
-        return self.config.categories
-
-    @property
     def maxCategory(self):
         return 'ctg{}'.format(len(self.config.categories))
 
@@ -150,18 +141,12 @@ class SeniorityAwardsController(ISeniorityAwardsController):
         return False
 
     @property
-    def showRewardNotification(self):
-        return self.config.showRewardNotification
-
-    @property
     def isEligibleToReward(self):
-        return self.isEnabled and self.__itemsCache.items.tokens.isTokenAvailable(self.config.rewardEligibilityToken)
+        return self.config.enabled and self.__itemsCache.items.tokens.isTokenAvailable(self.config.rewardEligibilityToken)
 
     @property
     def isNeedToShowRewardNotification(self):
-        battlesCount = self.__itemsCache.items.getAccountDossier().getTotalStats().getBattlesCount()
-        orConditions = self.showRewardNotification or battlesCount < NEWBIE_REWARD_BATTLES_COUNT
-        return self.isAvailable and self.__hangarSpace.spaceInited and self.isEligibleToReward and not self.isRewardReceived and orConditions
+        return self.isAvailable and self.__hangarSpace.spaceInited and self.isEligibleToReward and not self.isRewardReceived and self.config.showRewardNotification
 
     @property
     def isNeedToShowNotificationBullet(self):
@@ -169,8 +154,21 @@ class SeniorityAwardsController(ISeniorityAwardsController):
         return battlesCount > NEWBIE_BULLET_BATTLES_COUNT
 
     @property
-    def clockOnNotification(self):
-        return self.config.clockOnNotification
+    def isNotificationBlocked(self):
+        return time_utils.getServerUTCTime() < self.config.notificationStart
+
+    @property
+    def isEntryPointEnabled(self):
+        return not self.isRewardReceived or self.isVehicleSelectionAvailable or self.getSACoin() > 0
+
+    @property
+    def isEntryPointActive(self):
+        if self.prbEntity and (self.prbEntity.isInQueue() or self.prbEntity.getModeFlags() & TRAINING_FLAGS):
+            return False
+        if self.prbDispatcher and self.prbDispatcher.getFunctionalState().isInUnit():
+            if self.prbEntity and self.prbEntity.getPlayerInfo().isReady:
+                return False
+        return not self.__isInCustomization
 
     def getSACoin(self):
         return self.__itemsCache.items.stats.dynamicCurrencies.get(WDR_CURRENCY, 0)
@@ -209,7 +207,7 @@ class SeniorityAwardsController(ISeniorityAwardsController):
     def rewardCategory(self):
         if self.__rewardCategory is None:
             self.__rewardCategory = ''
-            for idx, years in self.categories.items():
+            for idx, years in self.config.categories.items():
                 if self.yearsInGame in years:
                     self.__rewardCategory = idx
                     break
@@ -219,14 +217,21 @@ class SeniorityAwardsController(ISeniorityAwardsController):
     @property
     def testGroup(self):
         if self.__testGroup is None:
-            self.__testGroup = self.getSeniorityLevel(list(self.completedSeniorityAwardsQuests.keys()), REG_EXP_QUEST_TEST_GROUP)
+            self.__testGroup = self.getTestGroupForQuests(list(self.completedSeniorityAwardsQuests))
         return self.__testGroup
 
     @property
     def yearTier(self):
         if self.__yearTier is None:
-            self.__yearTier = self.getSeniorityLevel(list(self.completedSeniorityAwardsQuests.keys()), REG_EXP_QUEST_YEAR_TIER)
+            completedQuests = list(self.completedSeniorityAwardsQuests)
+            self.__yearTier = self.getSeniorityLevel(completedQuests, REG_EXP_QUEST_YEAR_TIER)
         return self.__yearTier
+
+    def getTestGroupForQuests(self, completedQuests):
+        return self.getSeniorityLevel(completedQuests, REG_EXP_QUEST_TEST_GROUP)
+
+    def getCategoryForQuests(self, completedQuests):
+        return self.getSeniorityLevel(completedQuests, REG_EXP_QUEST_CATEGORY)
 
     def isVehicleSelectionQuestCompleted(self, vehicleRewardId):
         return self.vehicleSelectionQuestPattern.format(id=vehicleRewardId) in self.completedSeniorityAwardsQuests
@@ -278,16 +283,32 @@ class SeniorityAwardsController(ISeniorityAwardsController):
         super(SeniorityAwardsController, self).onAccountBecomePlayer()
         self.__lobbyContext.getServerSettings().onServerSettingsChange += self.__onSettingsChanged
         self.__itemsCache.onSyncCompleted += self.__onItemsCacheUpdated
-        g_clientUpdateManager.addCallbacks({'tokens': self.__onTokensUpdate})
         self.__eventsCache.onSyncCompleted += self.__onEventsCacheSynced
+        g_clientUpdateManager.addCallbacks({'tokens': self.__onTokensUpdate,
+         'cache.dynamicCurrencies.{}'.format(WDR_CURRENCY): self.__updateWDRCurrency})
         if self.__hangarSpace.spaceInited:
             self.__update()
         else:
             self.__hangarSpace.onSpaceCreate += self.__onHangarLoaded
 
+    def onLobbyInited(self, event):
+        super(SeniorityAwardsController, self).onLobbyInited(event)
+        self.__isInCustomization = self.__isCustomizationState()
+        self.__c11nService.onVisibilityChanged += self.__onC11nVisibilityChanged
+        self.startGlobalListening()
+
     def onAccountBecomeNonPlayer(self):
         super(SeniorityAwardsController, self).onAccountBecomeNonPlayer()
         self.__clear()
+
+    def onPrbEntitySwitched(self):
+        self.onEntryPointUpdated()
+
+    def onUnitPlayerRemoved(self, pInfo):
+        self.onEntryPointUpdated()
+
+    def onUnitPlayerStateChanged(self, pInfo):
+        self.onEntryPointUpdated()
 
     def fini(self):
         self.__em.clear()
@@ -308,10 +329,7 @@ class SeniorityAwardsController(ISeniorityAwardsController):
     def __clear(self):
         self.__removeListeners()
         self.__cancelClaimTimeout()
-        self.__endTimestamp = None
-        self.__clockOnNotification = None
         self.__clearCachedValues()
-        return
 
     def __clearCachedValues(self):
         self.__rewardCategory = None
@@ -323,11 +341,29 @@ class SeniorityAwardsController(ISeniorityAwardsController):
         return
 
     def __removeListeners(self):
-        self.__eventsCache.onSyncCompleted -= self.__onEventsCacheSynced
         self.__lobbyContext.getServerSettings().onServerSettingsChange -= self.__onSettingsChanged
         self.__itemsCache.onSyncCompleted -= self.__onItemsCacheUpdated
+        self.__eventsCache.onSyncCompleted -= self.__onEventsCacheSynced
         self.__hangarSpace.onSpaceCreate -= self.__onHangarLoaded
+        self.__c11nService.onVisibilityChanged -= self.__onC11nVisibilityChanged
+        self.stopGlobalListening()
+        self.__isInCustomization = False
         g_clientUpdateManager.removeObjectCallbacks(self)
+
+    @staticmethod
+    def __isCustomizationState():
+        from gui.Scaleform.daapi.view.lobby.customization.states import CustomizationState
+        from gui.Scaleform.lobby_entry import getLobbyStateMachine
+        lsm = getLobbyStateMachine()
+        if lsm is None:
+            return False
+        else:
+            state = lsm.getStateByCls(CustomizationState)
+            return bool(state and state.isEntered())
+
+    def __onC11nVisibilityChanged(self, isInCustomization):
+        self.__isInCustomization = isInCustomization
+        self.onEntryPointUpdated()
 
     def __onTokensUpdate(self, diff):
         eligibilityToken = self.config.rewardEligibilityToken
@@ -335,6 +371,9 @@ class SeniorityAwardsController(ISeniorityAwardsController):
             self.__update()
         if self.vehicleSelectionToken in diff:
             self.__onVehicleSelectionStateChanged()
+
+    def __updateWDRCurrency(self, *_):
+        self.onBalanceUpdated()
 
     def __onSettingsChanged(self, diff):
         if Configs.SENIORITY_AWARDS_CONFIG.value in diff:

@@ -177,6 +177,7 @@ class VEHICLE_TAGS(CONST_CONTAINER):
     BATTLE_ROYALE = 'battle_royale'
     RENT_PROMOTION = 'rent_promotion'
     EARN_CRYSTALS = 'earn_crystals'
+    FREE_XP_RESERVE = 'freeXP_reserve'
     MAPS_TRAINING = 'maps_training'
     T34_DISCLAIMER = 't34_disclaimer'
     CLAN_WARS_BATTLES = 'clanWarsBattles'
@@ -558,7 +559,8 @@ class Vehicle(FittingItem):
             if not tmanInvData:
                 continue
             tdescr = tankmen.TankmanDescr(compactDescr=tmanInvData['compDescr'])
-            brotherhoodSum += tdescr.skillLevel('brotherhood') or 0
+            if tdescr.isOwnVehicleOrPremium(self.descriptor.type):
+                brotherhoodSum += (tdescr.skillLevel('brotherhood') or 0) * tdescr.skillsEfficiency
             if tdescr.role == Tankman.ROLES.COMMANDER:
                 commanderEffRoleLevel = float(tdescr.roleLevel)
 
@@ -1515,6 +1517,10 @@ class Vehicle(FittingItem):
     @property
     def isEarnCrystals(self):
         return checkForTags(self.tags, VEHICLE_TAGS.EARN_CRYSTALS)
+
+    @property
+    def isFreeXpReserve(self):
+        return checkForTags(self.tags, VEHICLE_TAGS.FREE_XP_RESERVE)
 
     def getCrystalsEarnedInfo(self):
         limit = 0

@@ -36,6 +36,7 @@ _MAX_AWARDS_PER_TOOLTIP = 5
 _MAX_QUESTS_PER_TOOLTIP = 4
 _MAX_BONUSES_PER_QUEST = 2
 _RENT_TYPES = ('rentDays', 'rentBattles', 'rentWins')
+accountRequirementsFormatter = MissionsAccountRequirementsFormatter()
 
 class _StringTokenBonusFormatter(TokenBonusFormatter):
 
@@ -232,7 +233,6 @@ class UnavailableQuestTooltipData(BlocksTooltipData):
             if rankedOverrides:
                 items.extend(rankedOverrides)
                 return items
-        accountRequirementsFormatter = MissionsAccountRequirementsFormatter()
         requirements = accountRequirementsFormatter.format(quest.accountReqs, quest)
         reqList = self.__getList(requirements)
         if reqList:

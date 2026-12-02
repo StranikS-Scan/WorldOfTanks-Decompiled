@@ -24,6 +24,7 @@ class XpDetailsPacker(DetailedCurrencyPacker):
      xp_records.FIRST_WIN_XP,
      xp_records.ADDITIONAL_BONUS_XP,
      xp_records.BOOSTERS_XP,
+     xp_records.PET_SYSTEM_BONUS_XP,
      xp_records.TACTICAL_TRAINING_XP,
      xp_records.EVENT_XP,
      xp_records.REFERRAL_BONUS_XP,
@@ -63,7 +64,8 @@ class FreeXpDetailsPacker(DetailedCurrencyPacker):
      free_xp_records.WOT_PLUS_PRO_BOOST_BONUS_FREE_XP,
      common_records.DESERTER_VIOLATION,
      common_records.SUICIDE_VIOLATION,
-     common_records.AFK_VIOLATION)
+     common_records.AFK_VIOLATION,
+     free_xp_records.FREE_XP_PIGGY_BANK)
     _EXPENSES = None
     _TOTAL = (free_xp_records.TOTAL_FREE_XP,)
 

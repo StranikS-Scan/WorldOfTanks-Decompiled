@@ -47,6 +47,7 @@ class DynamicEconomicsPresenter(ViewComponent[DynamicEconomicsModel], IGlobalLis
             model.setIsCrystalEarnEnabled(dynamicEconomics.checkCurrentCrystalRewards(default=True))
             model.setIsDailyMultipliedXpEnabled(dynamicEconomics.checkCurrentBonusCaps(_CAPS.DAILY_MULTIPLIED_XP, default=True))
             model.setIsInfiniteAmmo(dynamicEconomics.checkCurrentBonusCaps(_CAPS.INFINITE_AMMO, default=False))
+            model.setIsFreeXpReserveEnabled(dynamicEconomics.checkCurrentBonusCaps(_CAPS.PIGGY_BANK_FREE_XP, default=True))
 
     @server_settings.serverSettingsChangeListener(BonusCapsConst.CONFIG_NAME, Configs.CRYSTAL_REWARDS_CONFIG.value)
     def __onServerSettingsChanged(self, diff):

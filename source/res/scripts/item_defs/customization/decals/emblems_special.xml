@@ -6391,6 +6391,9 @@
       <exclude>
         <vehicles>	poland:Pl15_60TP_Lewandowskiego_CFE_A usa:A174_T57_58_Rush_Ep1	</vehicles>
       </exclude>
+      <exclude>
+        <tags>	excluded_from_customization	</tags>
+      </exclude>
     </vehicleFilter>
     <decal>
       <id>	1231	</id>
@@ -6605,6 +6608,25 @@
     <type>	EMBLEM	</type>
   </itemGroup>
   <itemGroup>
+    <userString>	#vehicle_customization:emblem/special	</userString>
+    <season>	ALL	</season>
+    <historical>	1	</historical>
+    <priceGroup>	emblems 50g notInShop	</priceGroup>
+    <vehicleFilter>
+      <exclude>
+        <tags>	excluded_from_customization	</tags>
+      </exclude>
+    </vehicleFilter>
+    <decal>
+      <id>	1366	</id>
+      <texture>	gui/maps/vehicles/decals/player_stickers/special/sticker_887.dds	</texture>
+      <userString>	#vehicle_customization:emblem/special/sticker_887	</userString>
+      <mirror>	true	</mirror>
+    </decal>
+    <name>	Girls und Panzer	</name>
+    <type>	EMBLEM	</type>
+  </itemGroup>
+  <itemGroup>
     <name>	Fortrush 2026 Emblem	</name>
     <type>	EMBLEM	</type>
     <userString>	#vehicle_customization:emblem/special	</userString>
@@ -6623,5 +6645,43 @@
       <texture>	gui/maps/vehicles/decals/player_stickers/special/sticker_886.dds	</texture>
       <userString>	#vehicle_customization:emblem/special/sticker_886	</userString>
     </decal>
+  </itemGroup>
+  <itemGroup>
+    <userString>	#vehicle_customization:emblem/special	</userString>
+    <season>	ALL	</season>
+    <historical>	1	</historical>
+    <priceGroup>	emblems 50g notInShop	</priceGroup>
+    <vehicleFilter>
+      <exclude>
+        <tags>	excluded_from_customization	</tags>
+      </exclude>
+    </vehicleFilter>
+    <decal>
+      <id>	1375	</id>
+      <texture>	gui/maps/vehicles/decals/player_stickers/special/sticker_893.dds	</texture>
+      <userString>	#vehicle_customization:emblem/special/sticker_893	</userString>
+      <mirror>	false	</mirror>
+    </decal>
+    <name>	Well Deserved Award 2026	</name>
+    <type>	EMBLEM	</type>
+  </itemGroup>
+  <itemGroup>
+    <userString>	#vehicle_customization:emblem/special	</userString>
+    <season>	ALL	</season>
+    <historical>	1	</historical>
+    <priceGroup>	emblems 50g notInShop	</priceGroup>
+    <vehicleFilter>
+      <exclude>
+        <tags>	excluded_from_customization	</tags>
+      </exclude>
+    </vehicleFilter>
+    <decal>
+      <id>	1392	</id>
+      <texture>	gui/maps/vehicles/decals/player_stickers/special/sticker_894.dds	</texture>
+      <userString>	#vehicle_customization:emblem/special/sticker_894	</userString>
+      <mirror>	false	</mirror>
+    </decal>
+    <name>	CN	</name>
+    <type>	EMBLEM	</type>
   </itemGroup>
 </emblems_special.xml>

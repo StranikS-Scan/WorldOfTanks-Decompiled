@@ -18,12 +18,14 @@ from gui.Scaleform.locale.RES_ICONS import RES_ICONS
 from gui.server_events.formatters import TOKEN_SIZES, DECORATION_SIZES, parseComplexToken
 from gui.server_events.events_helpers import isMarathon, isDailyQuest, isPremium
 from gui.shared.image_helper import getTextureLinkByID
+from gui.shared.system_factory import collectTokenStyleResources
 from gui.shared.utils import mapTextureToTheMemory, getImageSize, removeTextureFromMemory
 from helpers import getClientLanguage, dependency
 from skeletons.gui.lobby_context import ILobbyContext
 from soft_exception import SoftException
 if typing.TYPE_CHECKING:
     from gui.server_events.event_items import Quest
+    from gui.server_events.EventsCache import EventsCache
 _DEFAULT_TOKENS_STYLES = [ title.split('/')[-1] for title in QUESTS.TOKEN_DEFAULT_ENUM ]
 _DEFAULT_DECORATIONS = [ title.split('_')[-1].replace('.png', '') for title in RES_ICONS.MAPS_ICONS_MISSIONS_DECORATIONS_DECORATION_ENUM ]
 
@@ -140,12 +142,21 @@ class ImagesSubRequester(SubRequester):
 
 class TokenImagesSubRequester(ImagesSubRequester):
 
+    def __init__(self, eventsCache, semaphore, resources=None):
+        super(TokenImagesSubRequester, self).__init__(eventsCache, semaphore)
+        self._resources = resources if resources is not None else {}
+        return
+
     def pickup(self, styleID, size, protocol=GF_RES_PROTOCOL.IMG):
+        resources = self._resources.get(styleID)
+        if resources is not None:
+            return resources.getImage(size)
         ticket = (styleID, size)
         link = self._getTextureLink(ticket, protocol)
         if link:
             return link
-        return RES_ICONS.getTokenImage(size, styleID) if styleID in _DEFAULT_TOKENS_STYLES else RES_ICONS.getTokenUndefinedImage(size)
+        else:
+            return RES_ICONS.getTokenImage(size, styleID) if styleID in _DEFAULT_TOKENS_STYLES else RES_ICONS.getTokenUndefinedImage(size)
 
     def _tickets(self):
         tickets = []
@@ -154,7 +165,8 @@ class TokenImagesSubRequester(ImagesSubRequester):
                 continue
             for token in itertools.chain(_getTokensFromAccountReqs(quest), _getTokensFromBonuses(quest)):
                 styleID = token.styleID
-                if token.isDisplayable and styleID not in _DEFAULT_TOKENS_STYLES and styleID not in tickets:
+                isServedLocally = styleID in _DEFAULT_TOKENS_STYLES or styleID in self._resources
+                if token.isDisplayable and not isServedLocally and styleID not in tickets:
                     tickets.append(styleID)
 
         return itertools.product(tickets, TOKEN_SIZES.ALL())
@@ -168,7 +180,15 @@ _TokenInfoData = namedtuple('_TokenInfoData', ['title', 'description'])
 
 class TokenInfoSubRequester(SubRequester):
 
+    def __init__(self, eventsCache, semaphore, resources=None):
+        super(TokenInfoSubRequester, self).__init__(eventsCache, semaphore)
+        self._resources = resources if resources is not None else {}
+        return
+
     def pickup(self, styleID):
+        resources = self._resources.get(styleID)
+        if resources is not None:
+            return _TokenInfoData(title=resources.getTitle(), description=resources.getDescription())
         ticket = (styleID,)
         storageData = self._storage.get(ticket, None)
         if storageData is not None:
@@ -329,8 +349,9 @@ class Prefetcher(object):
     def init(self):
         self._asyncScope = AsyncScope()
         self._semaphore = AsyncSemaphore(0, self._asyncScope)
-        self._requesters = {'tokenImage': TokenImagesSubRequester(self._eventsCache, self._semaphore),
-         'tokenInfo': TokenInfoSubRequester(self._eventsCache, self._semaphore),
+        resources = collectTokenStyleResources()
+        self._requesters = {'tokenImage': TokenImagesSubRequester(self._eventsCache, self._semaphore, resources),
+         'tokenInfo': TokenInfoSubRequester(self._eventsCache, self._semaphore, resources),
          'tokenSale': TokenSaleSubRequester(self._eventsCache, self._semaphore),
          'decoration': DecorationRequester(self._eventsCache, self._semaphore)}
 

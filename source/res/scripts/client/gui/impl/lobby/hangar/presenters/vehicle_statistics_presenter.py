@@ -9,6 +9,7 @@ from gui.impl.gen import R
 from gui.impl.gen.view_models.views.lobby.hangar.sub_views.vehicle_statistic_model import VehicleStatisticModel
 from gui.impl.gen.view_models.views.lobby.hangar.sub_views.vehicle_statistics_model import VehicleStatisticsModel
 from gui.impl.lobby.battle_pass.tooltips.vehicle_points_tooltip_view import VehiclePointsTooltipView
+from gui.impl.lobby.currency_reserves.helpers import isFreeXpReserveLimitReached
 from gui.impl.lobby.tooltips.rest_bonus_tooltip import RestBonusTooltip
 from gui.impl.pub.tooltip_window import SimpleTooltipContent
 from gui.impl.pub.view_component import ViewComponent
@@ -146,6 +147,7 @@ class VehiclesStatisticsPresenter(ViewComponent[VehicleStatisticsModel]):
         model.setOwn3DStyle(vehicle.intCD in self.__accountStyles.vehiclesWith3DStyles and not vehicle.isOutfitLocked)
         model.setProBoostActive(isProBoosted)
         model.setRestBonusEnabled(self.__restBonusCtrl.hasActiveBattleQuest(vehicle) and vehicle.dailyXPFactor)
+        model.setIsFreeXpLimitReached(isFreeXpReserveLimitReached())
         if vehicle.isEarnCrystals:
             numberOfCrystalEarned = model.getNumberOfCrystalEarned()
             for numberOfCrystals in vehicle.getCrystalsEarnedInfo():

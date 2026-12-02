@@ -1,4 +1,5 @@
 <list.xml>
+  <xmlns:xmlref>	http://bwt/xmlref	</xmlns:xmlref>
   <A21_T14>
     <id>	0	</id>
     <userString>	#usa_vehicles:T14	</userString>
@@ -1084,7 +1085,7 @@
     <price>	100	  <gold></gold>
     </price>
     <notInShop>	true	</notInShop>
-    <tags>	heavyTank role_HT_universal HD improvedVentilation_class1_user tankRammer_class1_user aimingStabilizer_class1_user extraHealthReserve_class1_user antifragmentationLining_heavy_user secret testTank private	</tags>
+    <tags>	heavyTank role_HT_universal HD improvedVentilation_class1_user tankRammer_class1_user aimingStabilizer_class1_user extraHealthReserve_class1_user antifragmentationLining_heavy_user secret testTank private regular_battles	</tags>
     <level>	8	</level>
   </A12_T32_M>
   <A158_T832>
@@ -1251,6 +1252,7 @@
     </price>
     <tags>	mediumTank HD disabledInRoaming improvedVentilation_class2_user tankRammer_class2_user extraHealthReserve_class2_user antifragmentationLining_medium_user	</tags>
     <level>	5	</level>
+    <notInShop>	true	</notInShop>
   </A44_M4A2E4>
   <A45_M6A2E1>
     <id>	205	</id>
@@ -1846,7 +1848,7 @@
     </price>
     <notInShop>	true	</notInShop>
     <cannotBeBought>	true	</cannotBeBought>
-    <tags>	lightTank role_LT_support HD scout epic_battles improvedVentilation_class3_user tankRammer_class2_user aimingStabilizer_class1_user extraHealthReserve_class2_user antifragmentationLining_light_user	</tags>
+    <tags>	lightTank role_LT_support private HD scout epic_battles improvedVentilation_class3_user tankRammer_class2_user aimingStabilizer_class1_user extraHealthReserve_class2_user antifragmentationLining_light_user	</tags>
     <level>	8	</level>
   </A97_M41_Bulldog_FL>
   <A120_M48A5_7x7>
@@ -2022,10 +2024,10 @@
     <shortUserString>	#usa_vehicles:A186_XM94_Shadow_short	</shortUserString>
     <shortDescriptionSpecial>	#usa_vehicles:A186_XM94_Shadow_short_special	</shortDescriptionSpecial>
     <longDescriptionSpecial>	#usa_vehicles:A186_XM94_Shadow_long_special	</longDescriptionSpecial>
-    <price>	100	  <gold></gold>
+    <price>	6750	  <gold></gold>
     </price>
     <notInShop>	true	</notInShop>
-    <tags>	mediumTank role_MT_universal HD improvedVentilation_class2_user tankRammer_class2_user aimingStabilizer_class1_user extraHealthReserve_class2_user antifragmentationLining_medium_user secret testTank	</tags>
+    <tags>	mediumTank role_MT_universal HD improvedVentilation_class2_user tankRammer_class2_user aimingStabilizer_class1_user extraHealthReserve_class2_user antifragmentationLining_medium_user	</tags>
     <level>	8	</level>
   </A186_XM94_Shadow>
   <A187_Ares_75>
@@ -2106,6 +2108,19 @@
     <tags>	mediumTank role_MT_support HD mediumTank3 improvedVentilation_class2_user aimingStabilizer_class1_user extraHealthReserve_class2_user antifragmentationLining_medium_user earn_crystals	</tags>
     <level>	9	</level>
   </A197_Jezevec>
+  <A198_Christie_M1921>
+    <id>	280	</id>
+    <userString>	#usa_vehicles:A198_Christie_M1921	</userString>
+    <description>	#usa_vehicles:A198_Christie_M1921_descr	</description>
+    <shortUserString>	#usa_vehicles:A198_Christie_M1921_short	</shortUserString>
+    <shortDescriptionSpecial>	#usa_vehicles:A198_Christie_M1921_short_special	</shortDescriptionSpecial>
+    <longDescriptionSpecial>	#usa_vehicles:A198_Christie_M1921_long_special	</longDescriptionSpecial>
+    <price>	500	  <gold></gold>
+    </price>
+    <notInShop>	true	</notInShop>
+    <tags>	AT-SPG HD improvedVentilation_class3_user extraHealthReserve_class3_user	</tags>
+    <level>	2	</level>
+  </A198_Christie_M1921>
   <A85_T110E3_7x7>
     <id>	279	</id>
     <userString>	#usa_vehicles:A85_T110E3_7x7	</userString>
@@ -2144,16 +2159,4 @@
     <tags>	AT-SPG role_ATSPG_assault HD heavyAT-SPG siegeMode improvedVentilation_class1_user tankRammer_class1_user extraHealthReserve_class1_user antifragmentationLining_heavy_user earn_crystals private secret cannot_be_sold clanWarsBattles special lockCrew lockCrewSkills lockOptionalDevices	</tags>
     <level>	11	</level>
   </A195_Gorilla_7x7>
-  <A69_T110E5_FR>
-    <id>	282	</id>
-    <userString>	#usa_vehicles:A69_T110E5_FR	</userString>
-    <shortUserString>	#usa_vehicles:A69_T110E5_FR_short	</shortUserString>
-    <description>	#usa_vehicles:A69_T110E5_FR_descr	</description>
-    <price>	100	  <gold></gold>
-    </price>
-    <notInShop>	true	</notInShop>
-    <cannotBeBought>	true	</cannotBeBought>
-    <tags>	heavyTank role_HT_universal HD improvedVentilation_class1_user tankRammer_class1_user aimingStabilizer_class1_user extraHealthReserve_class1_user antifragmentationLining_heavy_user earn_crystals private secret cannot_be_sold special lockOptionalDevices lockCrewSkills lockCrew event_battles fort_rush	</tags>
-    <level>	10	</level>
-  </A69_T110E5_FR>
 </list.xml>

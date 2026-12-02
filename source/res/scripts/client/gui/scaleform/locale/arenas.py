@@ -165,6 +165,8 @@ class ARENAS(object):
     C_142_ROAD_TO_DASH_DESCRIPTION = '#arenas:142_road_to_dash/description'
     C_08_RUINBERG_SM24_NAME = '#arenas:08_ruinberg_sm24/name'
     C_08_RUINBERG_SM24_DESCRIPTION = '#arenas:08_ruinberg_sm24/description'
+    C_227_GIFT_DEFEND_NAME = '#arenas:227_gift_defend/name'
+    C_229_LAST_GIFT_STANDING_IMPROVED_NAME = '#arenas:229_last_gift_standing_improved/name'
     C_14_SIEGFRIED_LINE_WT_NAME = '#arenas:14_siegfried_line_wt/name'
     C_34_REDSHIRE_WT_NAME = '#arenas:34_redshire_wt/name'
     C_35_STEPPES_WT_NAME = '#arenas:35_steppes_wt/name'
@@ -186,8 +188,6 @@ class ARENAS(object):
     C_128_LAST_FRONTIER_V_COMP7_NB_DESCRIPTION = '#arenas:128_last_frontier_v_comp7_nb/description'
     C_212_EPIC_RANDOM_VALLEY_NAME = '#arenas:212_epic_random_valley/name'
     C_212_EPIC_RANDOM_VALLEY_DESCRIPTION = '#arenas:212_epic_random_valley/description'
-    HANGAR_V4_FORTRUSH_NAME = '#arenas:hangar_v4_fortrush/name'
-    HANGAR_V4_FORTRUSH_DESCRIPTION = '#arenas:hangar_v4_fortrush/description'
     ALL_ENUM = (TYPE_CTF_NAME,
      TYPE_CTF_DESCRIPTION,
      TYPE_DOMINATION_NAME,
@@ -350,6 +350,8 @@ class ARENAS(object):
      C_142_ROAD_TO_DASH_DESCRIPTION,
      C_08_RUINBERG_SM24_NAME,
      C_08_RUINBERG_SM24_DESCRIPTION,
+     C_227_GIFT_DEFEND_NAME,
+     C_229_LAST_GIFT_STANDING_IMPROVED_NAME,
      C_14_SIEGFRIED_LINE_WT_NAME,
      C_34_REDSHIRE_WT_NAME,
      C_35_STEPPES_WT_NAME,
@@ -370,9 +372,7 @@ class ARENAS(object):
      C_128_LAST_FRONTIER_V_COMP7_NB_NAME,
      C_128_LAST_FRONTIER_V_COMP7_NB_DESCRIPTION,
      C_212_EPIC_RANDOM_VALLEY_NAME,
-     C_212_EPIC_RANDOM_VALLEY_DESCRIPTION,
-     HANGAR_V4_FORTRUSH_NAME,
-     HANGAR_V4_FORTRUSH_DESCRIPTION)
+     C_212_EPIC_RANDOM_VALLEY_DESCRIPTION)
 
     @classmethod
     def all(cls, key0):

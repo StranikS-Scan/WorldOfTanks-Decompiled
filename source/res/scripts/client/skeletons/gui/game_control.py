@@ -1429,6 +1429,9 @@ class IEpicBattleMetaGameController(IGameController, ISeasonProvider):
     def hasVehiclesToRent(self):
         raise NotImplementedError
 
+    def getCompareVisibleVehiclesList(self):
+        raise NotImplementedError
+
     def getStoredEpicDiscount(self):
         raise NotImplementedError
 
@@ -2370,12 +2373,6 @@ class IWotPlusController(IGameController):
     def simulateWGMoneyBalanceUpdate(self):
         raise NotImplementedError
 
-    def setReservesDev(self, creditsVal, goldVal):
-        raise NotImplementedError
-
-    def smashPiggyBankDev(self):
-        raise NotImplementedError
-
     def isWotPlusVisible(self):
         raise NotImplementedError
 
@@ -2587,17 +2584,11 @@ class ISeniorityAwardsController(IGameController):
     onUpdated = None
     onVehicleSelectionChanged = None
     onQuestsReceived = None
+    onBalanceUpdated = None
+    onEntryPointUpdated = None
 
     @property
     def config(self):
-        raise NotImplementedError
-
-    @property
-    def isEnabled(self):
-        raise NotImplementedError
-
-    @property
-    def isActive(self):
         raise NotImplementedError
 
     @property
@@ -2609,11 +2600,11 @@ class ISeniorityAwardsController(IGameController):
         raise NotImplementedError
 
     @property
-    def endTime(self):
+    def isNotificationClockOn(self):
         raise NotImplementedError
 
     @property
-    def clockOnNotification(self):
+    def isNotificationBlocked(self):
         raise NotImplementedError
 
     @property
@@ -2621,7 +2612,11 @@ class ISeniorityAwardsController(IGameController):
         raise NotImplementedError
 
     @property
-    def seniorityQuestPrefix(self):
+    def isEntryPointEnabled(self):
+        raise NotImplementedError
+
+    @property
+    def isEntryPointActive(self):
         raise NotImplementedError
 
     @property
@@ -2641,19 +2636,11 @@ class ISeniorityAwardsController(IGameController):
         raise NotImplementedError
 
     @property
-    def categories(self):
-        raise NotImplementedError
-
-    @property
     def maxCategory(self):
         raise NotImplementedError
 
     @property
     def isEligibleToReward(self):
-        raise NotImplementedError
-
-    @property
-    def showRewardNotification(self):
         raise NotImplementedError
 
     @property
@@ -2723,6 +2710,12 @@ class ISeniorityAwardsController(IGameController):
 
     @staticmethod
     def getSeniorityLevel(completedQuests, regexp):
+        raise NotImplementedError
+
+    def getTestGroupForQuests(self, completedQuests):
+        raise NotImplementedError
+
+    def getCategoryForQuests(self, completedQuests):
         raise NotImplementedError
 
 

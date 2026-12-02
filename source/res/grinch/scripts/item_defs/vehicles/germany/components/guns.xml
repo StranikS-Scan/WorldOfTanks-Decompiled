@@ -1,0 +1,186 @@
+<guns.xml>
+  <ids>
+    <_105mm_BK_L7A3_L51_grinch>	50001	</_105mm_BK_L7A3_L51_grinch>
+    <_105mm_BK_L7A3_L51_npc_grinch>	50002	</_105mm_BK_L7A3_L51_npc_grinch>
+    <Gun_1_G00_Pillbox_grinch>	50003	</Gun_1_G00_Pillbox_grinch>
+    <Gun_1_G00_Pillbox_grinch_big_bot>	50004	</Gun_1_G00_Pillbox_grinch_big_bot>
+  </ids>
+  <shared>
+    <_105mm_BK_L7A3_L51_npc_grinch>
+      <tags></tags>
+      <level>	10	</level>
+      <price>	290000	</price>
+      <notInShop>	true	</notInShop>
+      <impulse>	0.3	</impulse>
+      <recoil>
+        <lodDist>	MEDIUM	</lodDist>
+        <amplitude>	0.2	</amplitude>
+        <recoilEffect>	main	</recoilEffect>
+      </recoil>
+      <effects>	grinch_shot_small	</effects>
+      <reloadEffect>	reload85_107	</reloadEffect>
+      <pitchLimits>
+        <minPitch>	0.0 -20.0 1.0 -20.0	</minPitch>
+        <maxPitch>	0.0 10.0 1.0 10.0	</maxPitch>
+      </pitchLimits>
+      <turretYawLimits>	-180 180	</turretYawLimits>
+      <rotationSpeed>	90.0	</rotationSpeed>
+      <reloadTime>	5.0	</reloadTime>
+      <maxAmmo>	50	</maxAmmo>
+      <weight>	1282	</weight>
+      <maxHealth>	10000	</maxHealth>
+      <maxRegenHealth>	9000	</maxRegenHealth>
+      <repairCost>	8	</repairCost>
+      <invulnerable>	true	</invulnerable>
+      <invisibilityFactorAtShot>	0.1	</invisibilityFactorAtShot>
+      <shotDispersionRadius>	0.4	</shotDispersionRadius>
+      <aimingTime>	1.0	</aimingTime>
+      <shotDispersionFactors>
+        <turretRotation>	0.01	</turretRotation>
+        <afterShot>	0.005	</afterShot>
+        <whileGunDamaged>	2.0	</whileGunDamaged>
+      </shotDispersionFactors>
+      <shots>
+        <_105mm_AP_DM13_npc_grinch>
+          <defaultPortion>	1.0	</defaultPortion>
+          <speed>	300	</speed>
+          <gravity>	5	</gravity>
+          <maxDistance>	720	</maxDistance>
+          <piercingPower>	250 100	</piercingPower>
+        </_105mm_AP_DM13_npc_grinch>
+      </shots>
+    </_105mm_BK_L7A3_L51_npc_grinch>
+    <_105mm_BK_L7A3_L51_grinch>
+      <tags></tags>
+      <level>	10	</level>
+      <price>	290000	</price>
+      <notInShop>	true	</notInShop>
+      <impulse>	0.3	</impulse>
+      <recoil>
+        <lodDist>	MEDIUM	</lodDist>
+        <amplitude>	0.2	</amplitude>
+        <recoilEffect>	main	</recoilEffect>
+      </recoil>
+      <effects>	grinch_shot_medium	</effects>
+      <reloadEffect>	reload_automat_reloading_115_152	</reloadEffect>
+      <pitchLimits>
+        <minPitch>	0.0 -22.0 1.0 -22.0	</minPitch>
+        <maxPitch>	0.00000 12.00 0.38056 12.00 0.38333 3.00 0.50000 3.00 0.61667 3.00 0.61944 12.00 1.00000 12.00	</maxPitch>
+      </pitchLimits>
+      <turretYawLimits>	-180 180	</turretYawLimits>
+      <rotationSpeed>	180.0	</rotationSpeed>
+      <reloadTime>	10.0	</reloadTime>
+      <maxAmmo>	6000	</maxAmmo>
+      <aimingTime>	0.5	</aimingTime>
+      <weight>	1282	</weight>
+      <maxHealth>	208	</maxHealth>
+      <maxRegenHealth>	104	</maxRegenHealth>
+      <repairCost>	8	</repairCost>
+      <invulnerable>	true	</invulnerable>
+      <invisibilityFactorAtShot>	0.1	</invisibilityFactorAtShot>
+      <shotDispersionRadius>	0.25	</shotDispersionRadius>
+      <shotDispersionFactors>
+        <turretRotation>	0.005	</turretRotation>
+        <afterShot>	1.0	</afterShot>
+        <whileGunDamaged>	2.0	</whileGunDamaged>
+      </shotDispersionFactors>
+      <shots>
+        <_105mm_AP_DM13_grinch>
+          <defaultPortion>	0.9	</defaultPortion>
+          <speed>	1000	</speed>
+          <gravity>	5	</gravity>
+          <maxDistance>	720	</maxDistance>
+          <piercingPower>	180 130	</piercingPower>
+        </_105mm_AP_DM13_grinch>
+      </shots>
+    </_105mm_BK_L7A3_L51_grinch>
+    <Gun_1_G00_Pillbox_grinch>
+      <tags></tags>
+      <level>	1	</level>
+      <price>	0	</price>
+      <notInShop>	true	</notInShop>
+      <impulse>	0.24	</impulse>
+      <recoil>
+        <lodDist>	MEDIUM	</lodDist>
+        <amplitude>	0.32	</amplitude>
+        <recoilEffect>	small	</recoilEffect>
+      </recoil>
+      <effects>	grinch_shot_small	</effects>
+      <reloadEffect>	reload20_45	</reloadEffect>
+      <pitchLimits>
+        <minPitch>	0.0 -50.0 1.0 -50.0	</minPitch>
+        <maxPitch>	0.0 35.0 1.0 35.0	</maxPitch>
+      </pitchLimits>
+      <turretYawLimits>	-180 180	</turretYawLimits>
+      <rotationSpeed>	180.0	</rotationSpeed>
+      <reloadTime>	5.0	</reloadTime>
+      <maxAmmo>	600	</maxAmmo>
+      <weight>	250	</weight>
+      <maxHealth>	10000	</maxHealth>
+      <maxRegenHealth>	9000	</maxRegenHealth>
+      <repairCost>	2	</repairCost>
+      <invulnerable>	true	</invulnerable>
+      <invisibilityFactorAtShot>	0.1	</invisibilityFactorAtShot>
+      <shotDispersionRadius>	0.8	</shotDispersionRadius>
+      <aimingTime>	0.1	</aimingTime>
+      <shotDispersionFactors>
+        <turretRotation>	0.01	</turretRotation>
+        <afterShot>	0.1	</afterShot>
+        <whileGunDamaged>	2.0	</whileGunDamaged>
+      </shotDispersionFactors>
+      <shots>
+        <G00_Pillbox_AP_grinch>
+          <defaultPortion>	1.0	</defaultPortion>
+          <speed>	280	</speed>
+          <gravity>	4.0	</gravity>
+          <maxDistance>	400	</maxDistance>
+          <piercingPower>	220 70	</piercingPower>
+        </G00_Pillbox_AP_grinch>
+      </shots>
+    </Gun_1_G00_Pillbox_grinch>
+    <Gun_1_G00_Pillbox_grinch_big_bot>
+      <tags></tags>
+      <level>	1	</level>
+      <price>	0	</price>
+      <notInShop>	true	</notInShop>
+      <impulse>	0.24	</impulse>
+      <recoil>
+        <lodDist>	MEDIUM	</lodDist>
+        <amplitude>	0.32	</amplitude>
+        <recoilEffect>	small	</recoilEffect>
+      </recoil>
+      <effects>	grinch_turret_large	</effects>
+      <reloadEffect>	reload20_45	</reloadEffect>
+      <pitchLimits>
+        <minPitch>	0.0 -50.0 1.0 -50.0	</minPitch>
+        <maxPitch>	0.0 50.0 1.0 50.0	</maxPitch>
+      </pitchLimits>
+      <turretYawLimits>	-180 180	</turretYawLimits>
+      <rotationSpeed>	5.0	</rotationSpeed>
+      <reloadTime>	6.0	</reloadTime>
+      <maxAmmo>	600	</maxAmmo>
+      <weight>	250	</weight>
+      <maxHealth>	10000	</maxHealth>
+      <maxRegenHealth>	9000	</maxRegenHealth>
+      <repairCost>	2	</repairCost>
+      <invulnerable>	true	</invulnerable>
+      <invisibilityFactorAtShot>	0.1	</invisibilityFactorAtShot>
+      <shotDispersionRadius>	0.5	</shotDispersionRadius>
+      <aimingTime>	0.1	</aimingTime>
+      <shotDispersionFactors>
+        <turretRotation>	0.01	</turretRotation>
+        <afterShot>	0.1	</afterShot>
+        <whileGunDamaged>	2.0	</whileGunDamaged>
+      </shotDispersionFactors>
+      <shots>
+        <G00_Pillbox_HE_grinch>
+          <defaultPortion>	1.0	</defaultPortion>
+          <speed>	600	</speed>
+          <gravity>	5.0	</gravity>
+          <maxDistance>	400	</maxDistance>
+          <piercingPower>	250 100	</piercingPower>
+        </G00_Pillbox_HE_grinch>
+      </shots>
+    </Gun_1_G00_Pillbox_grinch_big_bot>
+  </shared>
+</guns.xml>

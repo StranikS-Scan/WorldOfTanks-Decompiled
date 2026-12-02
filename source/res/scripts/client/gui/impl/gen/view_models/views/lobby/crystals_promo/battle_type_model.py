@@ -1,9 +1,15 @@
 # Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/client/gui/impl/gen/view_models/views/lobby/crystals_promo/battle_type_model.py
+from enum import Enum
 from frameworks.wulf import ViewModel
 from gui.impl.gen import R
 from gui.impl.wrappers.user_list_model import UserListModel
 from gui.impl.gen.view_models.views.lobby.crystals_promo.condition_model import ConditionModel
+
+class battleTypes(Enum):
+    LEVELS = 'levels'
+    VEHICLES = 'vehicles'
+
 
 class BattleTypeModel(ViewModel):
     __slots__ = ()
@@ -25,14 +31,14 @@ class BattleTypeModel(ViewModel):
     def setTitle(self, value):
         self._setResource(1, value)
 
-    def getIcon(self):
-        return self._getResource(2)
+    def getBonusBattleType(self):
+        return battleTypes(self._getString(2))
 
-    def setIcon(self, value):
-        self._setResource(2, value)
+    def setBonusBattleType(self, value):
+        self._setString(2, value.value)
 
     def _initialize(self):
         super(BattleTypeModel, self)._initialize()
         self._addViewModelProperty('conditions', UserListModel())
         self._addResourceProperty('title', R.invalid())
-        self._addResourceProperty('icon', R.invalid())
+        self._addStringProperty('bonusBattleType')

@@ -89,6 +89,7 @@ _CTRLS_DESC_MAP = {_CTRL_MODE.ARCADE: (control_modes.ArcadeControlMode, 'arcadeM
  _CTRL_MODE.KILL_CAM: (kill_cam_modes.KillCamMode, 'killCamMode', _CTRL_TYPE.USUAL),
  _CTRL_MODE.LOOK_AT_KILLER: (kill_cam_modes.LookAtKillerMode, 'killCamMode', _CTRL_TYPE.USUAL),
  _CTRL_MODE.VEHICLES_SELECTION: (VehiclesSelectionControlMode, 'vehiclesSelection', _CTRL_TYPE.USUAL)}
+AIH_COMMANDS_DESC_MAP = {}
 
 def addEmptyIfNotExits(name):
     if name not in _CTRLS_DESC_MAP:
@@ -316,6 +317,11 @@ class AvatarInputHandler(CallbackDelayer, ComponentController):
                 else:
                     status.mode = mode
             self.__commands.append(ArmorFlashlightControl())
+            for bonusCap, commands in AIH_COMMANDS_DESC_MAP.items():
+                if player.hasBonusCap(bonusCap):
+                    for command in commands:
+                        self.__commands.append(command())
+
             return
 
     def prerequisites(self):

@@ -219,7 +219,7 @@ def validateHintTextModel(model):
 
 def validateLifecycleModel(model):
     if model.showTime and model.showTime < model.minShowTime:
-        raise exceptions.ValidationError('ShowTime less than minShowTime.')
+        raise exceptions.ValidationError('ShowTime={} less than minShowTime={}.'.format(model.showTime, model.minShowTime))
 
 
 def validateHintModel(model):

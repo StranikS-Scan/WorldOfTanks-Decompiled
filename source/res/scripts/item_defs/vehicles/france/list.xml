@@ -837,6 +837,19 @@
     <tags>	heavyTank role_HT_universal HD heavyTank1 improvedVentilation_class1_user tankRammer_class1_user aimingStabilizer_class1_user extraHealthReserve_class1_user antifragmentationLining_heavy_user earn_crystals private secret cannot_be_sold comp7 special	</tags>
     <level>	10	</level>
   </F82_AMX_M4_Mle1949_Ter_7x7>
+  <F125_Panhard_M6_Proto>
+    <id>	226	</id>
+    <userString>	#france_vehicles:F125_Panhard_M6_Proto	</userString>
+    <shortUserString>	#france_vehicles:F125_Panhard_M6_Proto_short	</shortUserString>
+    <description>	#france_vehicles:F125_Panhard_M6_Proto_descr	</description>
+    <shortDescriptionSpecial>	#france_vehicles:F125_Panhard_M6_Proto_short_special	</shortDescriptionSpecial>
+    <longDescriptionSpecial>	#france_vehicles:F125_Panhard_M6_Proto_long_special	</longDescriptionSpecial>
+    <price>	100	  <gold></gold>
+    </price>
+    <notInShop>	true	</notInShop>
+    <tags>	lightTank role_LT_support HD wheeledVehicle magneticAutoAim speedometer scout tankRammer_class2_user improvedVentilation_class3_user aimingStabilizer_class1_user extraHealthReserve_class1_user antifragmentationLining_light_user special secret testTank regular_battles	</tags>
+    <level>	9	</level>
+  </F125_Panhard_M6_Proto>
   <F77_FCM_2C>
     <id>	228	</id>
     <userString>	#france_vehicles:F77_FCM_2C	</userString>
@@ -1327,7 +1340,7 @@
     <price>	100	  <gold></gold>
     </price>
     <notInShop>	true	</notInShop>
-    <tags>	mediumTank role_MT_support HD mediumTank2 improvedVentilation_class2_user aimingStabilizer_class1_user extraHealthReserve_class2_user antifragmentationLining_medium_user secret testTank	</tags>
+    <tags>	mediumTank role_MT_support HD mediumTank2 improvedVentilation_class2_user aimingStabilizer_class1_user extraHealthReserve_class2_user antifragmentationLining_medium_user secret testTank regular_battles	</tags>
     <level>	9	</level>
   </F145_Scarabee>
   <F147_AMX29_Belier>
@@ -1337,10 +1350,10 @@
     <description>	#france_vehicles:F147_AMX29_Belier_descr	</description>
     <shortDescriptionSpecial>	#france_vehicles:F147_AMX29_Belier_short_special	</shortDescriptionSpecial>
     <longDescriptionSpecial>	#france_vehicles:F147_AMX29_Belier_long_special	</longDescriptionSpecial>
-    <price>	100	  <gold></gold>
+    <price>	22500	  <gold></gold>
     </price>
     <notInShop>	true	</notInShop>
-    <tags>	mediumTank role_MT_support HD special mediumTank2 improvedVentilation_class2_user aimingStabilizer_class1_user extraHealthReserve_class2_user antifragmentationLining_medium_user earn_crystals secret testTank	</tags>
+    <tags>	mediumTank role_MT_support HD mediumTank2 improvedVentilation_class2_user aimingStabilizer_class1_user extraHealthReserve_class2_user antifragmentationLining_medium_user earn_crystals freeXP_reserve	</tags>
     <level>	10	</level>
   </F147_AMX29_Belier>
 </list.xml>

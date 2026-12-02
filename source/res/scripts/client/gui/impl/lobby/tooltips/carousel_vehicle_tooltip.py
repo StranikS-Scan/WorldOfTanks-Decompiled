@@ -10,9 +10,10 @@ from gui.impl import backport
 from gui.impl.auxiliary.tooltips.simple_tooltip import createSimpleTooltip
 from gui.impl.gen import R
 from gui.impl.gen.view_models.views.lobby.tooltips.carousel_vehicle_tooltip_model import CarouselVehicleTooltipModel
-from gui.impl.lobby.common.vehicle_model_helpers import fillVehicleMechanicsArray
-from gui.impl.lobby.hangar.presenters.crew_presenter import setCrewSlots
 from gui.impl.lobby.common.presenters.dynamic_economics_presenter import DynamicEconomicsPresenter
+from gui.impl.lobby.common.vehicle_model_helpers import fillVehicleMechanicsArray
+from gui.impl.lobby.currency_reserves.helpers import isFreeXpReserveLimitReached
+from gui.impl.lobby.hangar.presenters.crew_presenter import setCrewSlots
 from gui.impl.pub.view_component import ViewComponent
 from gui.prb_control import prbEntityProperty
 from gui.prb_control.settings import PRE_QUEUE_RESTRICTION
@@ -120,6 +121,8 @@ class CarouselVehicleTooltipView(ViewComponent[CarouselVehicleTooltipModel]):
         earningsModel.setCrystalEarning(vehicle.isEarnCrystals)
         numberOfCrystalEarned = earningsModel.getNumberOfCrystalEarned()
         fillIntsArray(vehicle.getCrystalsEarnedInfo(), numberOfCrystalEarned)
+        earningsModel.setFreeXpReserve(vehicle.isFreeXpReserve)
+        earningsModel.setIsFreeXpLimitReached(isFreeXpReserveLimitReached())
 
     def __setServiceRecords(self, serviceRecordsModel, vehicle):
         vehDossier = self._itemsCache.items.getVehicleDossier(vehicle.intCD)

@@ -103,6 +103,8 @@ class VEHICLE_PREVIEW(object):
     INFOPANEL_PREMIUM_NOCREWTRANSFERPENALTYTEXT = '#vehicle_preview:infoPanel/premium/noCrewTransferPenaltyText'
     INFOPANEL_PREMIUM_BONSTITLE = '#vehicle_preview:infoPanel/premium/bonsTitle'
     INFOPANEL_PREMIUM_BONSTEXT = '#vehicle_preview:infoPanel/premium/bonsText'
+    INFOPANEL_PREMIUM_RESERVETITLE = '#vehicle_preview:infoPanel/premium/reserveTitle'
+    INFOPANEL_PREMIUM_RESERVETEXT = '#vehicle_preview:infoPanel/premium/reserveText'
     INFOPANEL_PREMIUM_BUILTINEQUPMENTTITLE = '#vehicle_preview:infoPanel/premium/builtInEqupmentTitle'
     INFOPANEL_PREMIUM_BUILTINEQUPMENTTEXT = '#vehicle_preview:infoPanel/premium/builtInEqupmentText'
     INFOPANEL_COLLECTIBLE_TITLE = '#vehicle_preview:infoPanel/collectible/title'

@@ -30,16 +30,14 @@ class ConstInjector(with_metaclass(ConstInjectorMeta, object)):
     @classmethod
     def inject(cls, personality=None):
         origin = cls.__bases__[0]
-        originValues = {originValue:originAttr for originAttr, originValue in viewitems(origin.__dict__) if originAttr[0] != '_' and cls._isEligible(originValue)}
+        originValues = {originValue for originAttr, originValue in viewitems(origin.__dict__) if originAttr[0] != '_' and cls._isEligible(originValue)}
         for attr in cls._extra_attrs:
             value = getattr(cls, attr)
+            msg = "{cls}: origin {origin} already has attr '{attr}' with value '{value}'"
             if hasattr(origin, attr) and cls._isEligible(value):
-                msg = "{cls}: origin {origin} already has attr '{attr}' with value '{value}'"
                 raise SoftException(msg.format(cls=cls, origin=origin, attr=attr, value=getattr(origin, attr)))
-            attrName = originValues.get(value)
-            if attrName:
-                msg = "'{extAttr}' of {cls}: has the same value '{value}' as '{attr}' in origin {origin}"
-                raise SoftException(msg.format(cls=cls, origin=origin, extAttr=attr, attr=attrName, value=value))
+            if value in originValues:
+                raise SoftException(msg.format(cls=cls, origin=origin, attr=attr, value=value))
             setattr(origin, attr, value)
 
         LOG_DEBUG('{extraAttrs} was injected to {origin}. Personality: {personality}'.format(extraAttrs=cls.getExtraAttrs(), origin=origin, personality=personality))
@@ -128,12 +126,14 @@ def addClientUnitCmd(extClientUnitCmd, personality):
     CMD_NAMES.update({value:attr for attr, value in viewitems(extraAttrs)})
 
 
-def addAttackReasonTypesFromExtension(extAttackReasonType, personality):
+def addAttackReasonTypesFromExtension(extAttackReasonType, personality, afterDeathBattleFeedbackReasons=None):
     extraAttrs = extAttackReasonType.getExtraAttrs()
     extraValues = sorted(viewvalues(extraAttrs))
     extAttackReasonType.inject(personality)
     ATTACK_REASONS.extend(extraValues)
     ATTACK_REASON_INDICES.update(dict(((value, index) for index, value in enumerate(ATTACK_REASONS))))
+    if afterDeathBattleFeedbackReasons:
+        constants.BATTLE_FEEDBACK_REASONS_AFTER_DEATH.update(afterDeathBattleFeedbackReasons)
 
 
 def addDamageResistanceReasonsFromExtension(extDmgResistReasonType, personality):
@@ -302,10 +302,6 @@ def addQuestBonusTypes(bonusNames, personality):
 
     QUEST_BONUS_TYPES.update(bonusNames)
     LOG_DEBUG('bonusNames:{bonusNames} was added to QUEST_BONUS_TYPES. Personality: {p}'.format(bonusNames=bonusNames, p=personality))
-
-
-def addArenaFinishReasonFromExtension(extArenaFinishReason, personality):
-    extArenaFinishReason.inject(personality)
 
 
 def initCommonTypes(extConstants, personality):
@@ -1052,6 +1048,10 @@ class AbstractBattleMode(object):
     def registerDevReplayMode(self):
         if not IS_DEVELOPMENT:
             self.registerNonReplayMode()
+
+    def registerQueueCtrlMatchmakerStatsName(self, matchmakerStatsSectionName):
+        from battle_modes.QueueController import registerMatchmakerStatsName
+        registerMatchmakerStatsName(self._QUEUE_TYPE, matchmakerStatsSectionName)
 
     def registerControlModes(self):
         from AvatarInputHandler import OVERWRITE_CTRLS_DESC_MAP, addEmptyIfNotExits

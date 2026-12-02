@@ -20,7 +20,7 @@ def registerTransitions(machine):
 @SubScopeTopLayerState.parentOf
 class CurrencyReservesState(GuiImplViewLobbyState):
     STATE_ID = 'currencyReserves'
-    VIEW_KEY = ViewKey(R.views.lobby.currency_reserves.CurrencyReserves())
+    VIEW_KEY = ViewKey(R.views.mono.reserves.currency_reserves())
 
     def __init__(self):
         super(CurrencyReservesState, self).__init__(CurrencyReservesView, scope=ScopeTemplates.LOBBY_SUB_SCOPE)

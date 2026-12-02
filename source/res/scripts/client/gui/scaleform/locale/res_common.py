@@ -34,6 +34,7 @@ class RES_COMMON(object):
     MAPS_ICONS_PERSONALEXCHANGERATES_ALLPERSONALEXCHANGES_BG = '../maps/icons/personalExchangeRates/allPersonalExchanges/bg.png'
     MAPS_ICONS_PRESTIGE_VEHICLESTATISTICSVIEW_BG = '../maps/icons/prestige/vehicleStatisticsView/bg.png'
     MAPS_ICONS_RANKEDBATTLES_AWARDS_BG = '../maps/icons/rankedBattles/awards/bg.png'
+    MAPS_ICONS_SENIORITYAWARDS_BG = '../maps/icons/seniorityAwards/bg.png'
     MAPS_ICONS_SKILLTREE_NOTIFICATIONS_PERK_AVAILABLE_BG = '../maps/icons/skillTree/notifications/perk_available/bg.png'
     MAPS_ICONS_TANKMEN_ROLES_BIG_DOG = '../maps/icons/tankmen/roles/big/dog.png'
     MAPS_ICONS_TANKMEN_SKILLS_BIG_NEW_SKILL = '../maps/icons/tankmen/skills/big/new_skill.png'

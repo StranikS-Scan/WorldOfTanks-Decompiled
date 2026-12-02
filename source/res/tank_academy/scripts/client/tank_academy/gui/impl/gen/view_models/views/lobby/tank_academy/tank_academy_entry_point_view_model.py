@@ -5,59 +5,66 @@ from gui.impl.gen.view_models.views.lobby.hangar.header_widget_view_model import
 class TankAcademyEntryPointViewModel(HeaderWidgetViewModel):
     __slots__ = ('onClick',)
 
-    def __init__(self, properties=8, commands=2):
+    def __init__(self, properties=9, commands=2):
         super(TankAcademyEntryPointViewModel, self).__init__(properties=properties, commands=commands)
 
-    def getIsMainViewVisited(self):
+    def getIsSecondaryEntry(self):
         return self._getBool(0)
 
-    def setIsMainViewVisited(self, value):
+    def setIsSecondaryEntry(self, value):
         self._setBool(0, value)
 
+    def getIsMainViewVisited(self):
+        return self._getBool(1)
+
+    def setIsMainViewVisited(self, value):
+        self._setBool(1, value)
+
     def getCurrentProgress(self):
-        return self._getNumber(1)
-
-    def setCurrentProgress(self, value):
-        self._setNumber(1, value)
-
-    def getMaxProgress(self):
         return self._getNumber(2)
 
-    def setMaxProgress(self, value):
+    def setCurrentProgress(self, value):
         self._setNumber(2, value)
 
-    def getQuestNumber(self):
+    def getMaxProgress(self):
         return self._getNumber(3)
 
-    def setQuestNumber(self, value):
+    def setMaxProgress(self, value):
         self._setNumber(3, value)
 
+    def getQuestNumber(self):
+        return self._getNumber(4)
+
+    def setQuestNumber(self, value):
+        self._setNumber(4, value)
+
     def getIsCompleted(self):
-        return self._getBool(4)
-
-    def setIsCompleted(self, value):
-        self._setBool(4, value)
-
-    def getIsPaused(self):
         return self._getBool(5)
 
-    def setIsPaused(self, value):
+    def setIsCompleted(self, value):
         self._setBool(5, value)
 
+    def getIsPaused(self):
+        return self._getBool(6)
+
+    def setIsPaused(self, value):
+        self._setBool(6, value)
+
     def getUnobtainedVehiclesCount(self):
-        return self._getNumber(6)
-
-    def setUnobtainedVehiclesCount(self, value):
-        self._setNumber(6, value)
-
-    def getEndDate(self):
         return self._getNumber(7)
 
-    def setEndDate(self, value):
+    def setUnobtainedVehiclesCount(self, value):
         self._setNumber(7, value)
+
+    def getEndDate(self):
+        return self._getNumber(8)
+
+    def setEndDate(self, value):
+        self._setNumber(8, value)
 
     def _initialize(self):
         super(TankAcademyEntryPointViewModel, self)._initialize()
+        self._addBoolProperty('isSecondaryEntry', False)
         self._addBoolProperty('isMainViewVisited', False)
         self._addNumberProperty('currentProgress', 0)
         self._addNumberProperty('maxProgress', 0)

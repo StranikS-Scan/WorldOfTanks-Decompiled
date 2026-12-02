@@ -39,6 +39,7 @@ class OwnVehicleBase(BigWorld.DynamicScriptComponent):
 
     @noexcept
     def update_vehicleAmmoList(self, ammoList):
+        self._doLog('update_vehicleAmmoList {} {}'.format(self.entity.id, ammoList))
         avatar = self._avatar()
         if not avatar:
             return
@@ -62,6 +63,7 @@ class OwnVehicleBase(BigWorld.DynamicScriptComponent):
 
     @noexcept
     def update_vehicleGunReloadTime(self, prop):
+        self._doLog('update_vehicleGunReloadTime {} {}'.format(self.entity.id, prop))
         avatar = self._avatar()
         if not avatar:
             return
@@ -84,6 +86,7 @@ class OwnVehicleBase(BigWorld.DynamicScriptComponent):
 
     @noexcept
     def update_vehicleSettings(self, prop):
+        self._doLog('update_vehicleSettings {} {}'.format(self.entity.id, prop))
         avatar = self._avatar()
         if not avatar:
             return
@@ -221,7 +224,13 @@ class OwnVehicleBase(BigWorld.DynamicScriptComponent):
         avatar = self._avatar()
         if not avatar:
             return
-        avatar.updateTargetingInfo(self.entity.id, data.turretYaw, data.gunPitch, data.maxTurretRotationSpeed, data.maxGunRotationSpeed, data.shotDispMultiplierFactor, data.gunShotDispersionFactorsAfterShot, data.gunShotDispersionFactorsTurretRotation, data.chassisShotDispersionFactorsMovement, data.chassisShotDispersionFactorsRotation, data.aimingTime)
+        else:
+            attachedVehId = avatar.getVehicleAttached()
+            if attachedVehId is not None and attachedVehId.id != self.entity.id:
+                self._doLog('attempt to update target for wrong vehicle. {}!={}'.format(attachedVehId.id, self.entity.id))
+                return
+            avatar.updateTargetingInfo(self.entity.id, data.turretYaw, data.gunPitch, data.maxTurretRotationSpeed, data.maxGunRotationSpeed, data.shotDispMultiplierFactor, data.gunShotDispersionFactorsAfterShot, data.gunShotDispersionFactorsTurretRotation, data.chassisShotDispersionFactorsMovement, data.chassisShotDispersionFactorsRotation, data.aimingTime)
+            return
 
     @noexcept
     def update_vehicleHealthInfo(self, data):

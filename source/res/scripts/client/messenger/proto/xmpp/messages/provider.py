@@ -1,6 +1,7 @@
 # Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/client/messenger/proto/xmpp/messages/provider.py
 from constants import NOVICE_RESTRICTIONS_BAN_TYPE
+from helpers import dependency
 from messenger.m_constants import PROTO_TYPE
 from messenger.proto.events import g_messengerEvents
 from messenger.proto.xmpp import find_criteria
@@ -9,6 +10,7 @@ from messenger.proto.xmpp.extensions import chat as chat_ext
 from messenger.proto.xmpp.find_criteria import XMPPChannelByJIDFindCriteria, XMPPChannelByNameFindCriteria
 from messenger.proto.xmpp.gloox_wrapper import ClientHolder
 from messenger.storage import storage_getter
+from skeletons.gui.game_control import IReferralProgramController
 
 class ChatProvider(ClientHolder):
     __slots__ = ()
@@ -111,19 +113,21 @@ class ChatProvider(ClientHolder):
         banInfo = self.playerCtx.getBanInfo()
         if not banInfo:
             return True
+        banItem = banInfo.getFirstActiveItem(game=banInfo.getCurrentGame(), components=exists.getBanComponent())
+        if banItem is None:
+            return True
+        elif dbID == 0:
+            return banItem.banType == NOVICE_RESTRICTIONS_BAN_TYPE
+        elif banItem.banType != NOVICE_RESTRICTIONS_BAN_TYPE:
+            return False
+        rfCtrl = dependency.instance(IReferralProgramController)
+        recruiterDbId = rfCtrl.getRecruiterDbId()
+        if recruiterDbId and recruiterDbId == dbID:
+            return True
+        elif rfCtrl.isRecruit(dbID):
+            return True
+        user = self.usersStorage.getUser(dbID, PROTO_TYPE.XMPP)
+        if user is None:
+            return False
         else:
-            banItem = banInfo.getFirstActiveItem(game=banInfo.getCurrentGame(), components=exists.getBanComponent())
-            if banItem is None:
-                return True
-            if dbID == 0:
-                return True
-            if banItem.banType != NOVICE_RESTRICTIONS_BAN_TYPE:
-                return False
-            user = self.usersStorage.getUser(dbID, PROTO_TYPE.XMPP)
-            if user is None:
-                return False
-            if user.isConfirmedFriend():
-                return True
-            from gui.Scaleform.daapi.view.lobby.referral_program.referral_program_helpers import getRecruiterDbId
-            recruiterDbId = getRecruiterDbId()
-            return True if recruiterDbId == dbID else False
+            return True if user.isConfirmedFriend() else False

@@ -7,12 +7,6 @@ class Subtitles(DynAccessor):
 
     class _development(DynAccessor):
         __slots__ = ()
-        cosmic_intro_vp8_8_128 = DynAccessor(113928)
+        cosmic_intro_vp8_8_128 = DynAccessor(117907)
 
     development = _development()
-
-    class _portal(DynAccessor):
-        __slots__ = ()
-        portal_intro_vp8_8_128 = DynAccessor(113929)
-
-    portal = _portal()

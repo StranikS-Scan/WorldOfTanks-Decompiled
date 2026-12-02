@@ -5,6 +5,7 @@ import Event
 from skeletons.gui.game_control import ITankAcademyController
 if typing.TYPE_CHECKING:
     from typing import Optional, List, Callable, Tuple
+    from account_helpers.offers.events_data import OfferEventData
     from gui.Scaleform.daapi.view.lobby.hangar.entry_points.gf_header_widget import GFWidgetAliases
     from gui.server_events.event_items import Quest, ITankAcademyQuest, ITankAcademyGroup
     from gui.shared.gui_items import Vehicle
@@ -79,6 +80,9 @@ class TankAcademyController(ITankAcademyController):
     def getTankAcademyQuestGroups(self, filterFunc=None):
         return []
 
+    def getTankAcademyOffers(self, filterFunc=None):
+        return []
+
     def getCountTankAcademyQuests(self):
         pass
 
@@ -147,3 +151,9 @@ class TankAcademyController(ITankAcademyController):
 
     def isMigrationUpdatesScenario(self):
         return False
+
+    def hasQuestTutorial(self, quest):
+        return False
+
+    def getTutorialChapter(self, quest):
+        pass

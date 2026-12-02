@@ -1037,11 +1037,39 @@
       <devices>	165	</devices>
     </damage>
   </_120mm_APBC_M358_A184>
+  <_120mm_APBC_M358_A185>
+    <id>	31096	</id>
+    <userString>	#usa_vehicles:_120mm_APBC_M358_A185	</userString>
+    <icon>	ap	</icon>
+    <price>	1280	</price>
+    <kind>	ARMOR_PIERCING	</kind>
+    <caliber>	120	</caliber>
+    <isTracer>	true	</isTracer>
+    <effects>	largeArmorPiercing	</effects>
+    <damage>
+      <armor>	440	</armor>
+      <devices>	165	</devices>
+    </damage>
+  </_120mm_APBC_M358_A185>
+  <_120mm_APBC_M358_A186>
+    <id>	31099	</id>
+    <userString>	#usa_vehicles:_120mm_APBC_M358_A186	</userString>
+    <icon>	ap	</icon>
+    <price>	1110	</price>
+    <kind>	ARMOR_PIERCING	</kind>
+    <caliber>	120	</caliber>
+    <isTracer>	true	</isTracer>
+    <effects>	largeArmorPiercing	</effects>
+    <damage>
+      <armor>	440	</armor>
+      <devices>	165	</devices>
+    </damage>
+  </_120mm_APBC_M358_A186>
   <_120mm_APCR_M358_A106>
     <id>	31104	</id>
     <userString>	#usa_vehicles:_120mm_APCR_M358	</userString>
     <icon>	ap_cr	</icon>
-    <price>	4800	</price>
+    <price>	1120	</price>
     <kind>	ARMOR_PIERCING_CR	</kind>
     <caliber>	120	</caliber>
     <isTracer>	true	</isTracer>
@@ -1092,7 +1120,7 @@
     <isTracer>	true	</isTracer>
     <effects>	largeArmorPiercing	</effects>
     <damage>
-      <armor>	440	</armor>
+      <armor>	450	</armor>
       <devices>	165	</devices>
     </damage>
   </_120mm_AP_M355>
@@ -1303,6 +1331,38 @@
     </damage>
     <piercingPowerLossFactorByDistance>	0.05	</piercingPowerLossFactorByDistance>
   </_120mm_HEAT_M469_A184>
+  <_120mm_HEAT_M469_A185>
+    <id>	31097	</id>
+    <userString>	#usa_vehicles:_120mm_HEAT_M469_A185	</userString>
+    <icon>	hc_premium	</icon>
+    <price>	4800	</price>
+    <improved>	true	</improved>
+    <kind>	HOLLOW_CHARGE	</kind>
+    <caliber>	120	</caliber>
+    <isTracer>	true	</isTracer>
+    <effects>	largeHollowCharge	</effects>
+    <damage>
+      <armor>	440	</armor>
+      <devices>	165	</devices>
+    </damage>
+    <piercingPowerLossFactorByDistance>	0.05	</piercingPowerLossFactorByDistance>
+  </_120mm_HEAT_M469_A185>
+  <_120mm_HEAT_M469_A186>
+    <id>	31100	</id>
+    <userString>	#usa_vehicles:_120mm_HEAT_M469_A186	</userString>
+    <icon>	hc_premium	</icon>
+    <price>	5200	</price>
+    <improved>	true	</improved>
+    <kind>	HOLLOW_CHARGE	</kind>
+    <caliber>	120	</caliber>
+    <isTracer>	true	</isTracer>
+    <effects>	largeHollowCharge	</effects>
+    <damage>
+      <armor>	440	</armor>
+      <devices>	165	</devices>
+    </damage>
+    <piercingPowerLossFactorByDistance>	0.05	</piercingPowerLossFactorByDistance>
+  </_120mm_HEAT_M469_A186>
   <_120mm_HEAT_M830>
     <id>	164	</id>
     <userString>	#usa_vehicles:_120mm_HEAT_M830	</userString>
@@ -1346,7 +1406,7 @@
     <isTracer>	true	</isTracer>
     <effects>	largeHollowCharge	</effects>
     <damage>
-      <armor>	440	</armor>
+      <armor>	450	</armor>
       <devices>	165	</devices>
     </damage>
     <piercingPowerLossFactorByDistance>	0.05	</piercingPowerLossFactorByDistance>
@@ -1471,11 +1531,11 @@
       </damage>
     </armorSpalls>
   </_120mm_HE_M356_A184>
-  <_120mm_HE_M358>
-    <id>	206	</id>
-    <userString>	#usa_vehicles:_120mm_HE_M358	</userString>
+  <_120mm_HE_M356_A185>
+    <id>	31098	</id>
+    <userString>	#usa_vehicles:_120mm_HE_M356_A185	</userString>
     <icon>	he_modern	</icon>
-    <price>	800	</price>
+    <price>	1090	</price>
     <kind>	HIGH_EXPLOSIVE	</kind>
     <mechanics>	MODERN	</mechanics>
     <caliber>	120	</caliber>
@@ -1491,6 +1551,54 @@
       <coneAngle>	90	</coneAngle>
       <damage>
         <armor>	265	</armor>
+        <devices>	85	</devices>
+      </damage>
+    </armorSpalls>
+  </_120mm_HE_M356_A185>
+  <_120mm_HE_M356_A186>
+    <id>	31101	</id>
+    <userString>	#usa_vehicles:_120mm_HE_M356_A186	</userString>
+    <icon>	he_modern	</icon>
+    <price>	790	</price>
+    <kind>	HIGH_EXPLOSIVE	</kind>
+    <mechanics>	MODERN	</mechanics>
+    <caliber>	120	</caliber>
+    <explosionRadius>	2.42	</explosionRadius>
+    <isTracer>	true	</isTracer>
+    <effects>	largeHighExplosive	</effects>
+    <damage>
+      <armor>	530	</armor>
+      <devices>	165	</devices>
+    </damage>
+    <armorSpalls>
+      <impactRadius>	2.42	</impactRadius>
+      <coneAngle>	90	</coneAngle>
+      <damage>
+        <armor>	265	</armor>
+        <devices>	85	</devices>
+      </damage>
+    </armorSpalls>
+  </_120mm_HE_M356_A186>
+  <_120mm_HE_M358>
+    <id>	206	</id>
+    <userString>	#usa_vehicles:_120mm_HE_M358	</userString>
+    <icon>	he_modern	</icon>
+    <price>	800	</price>
+    <kind>	HIGH_EXPLOSIVE	</kind>
+    <mechanics>	MODERN	</mechanics>
+    <caliber>	120	</caliber>
+    <explosionRadius>	2.42	</explosionRadius>
+    <isTracer>	true	</isTracer>
+    <effects>	largeHighExplosive	</effects>
+    <damage>
+      <armor>	550	</armor>
+      <devices>	165	</devices>
+    </damage>
+    <armorSpalls>
+      <impactRadius>	2.42	</impactRadius>
+      <coneAngle>	90	</coneAngle>
+      <damage>
+        <armor>	275	</armor>
         <devices>	85	</devices>
       </damage>
     </armorSpalls>
@@ -2668,27 +2776,6 @@
       <protectFromIndirectHits>	internal tankmen	</protectFromIndirectHits>
     </deviceDamagePossibility>
   </_240mm_HE_M146>
-  <_240mm_HE_M146_portal_ability_shell>
-    <id>	40005	</id>
-    <userString>	#usa_vehicles:_240mm_HE_M146	</userString>
-    <icon>	he_spg_stun	</icon>
-    <price>	2500	</price>
-    <notInShop>	True	</notInShop>
-    <kind>	HIGH_EXPLOSIVE	</kind>
-    <caliber>	240	</caliber>
-    <explosionRadius>	12.4	</explosionRadius>
-    <hasStun>	true	</hasStun>
-    <stunDuration>	20.5	</stunDuration>
-    <isTracer>	true	</isTracer>
-    <effects>	hugeSH	</effects>
-    <damage>
-      <armor>	1100	</armor>
-      <devices>	160	</devices>
-    </damage>
-    <deviceDamagePossibility>
-      <protectFromIndirectHits>	internal tankmen	</protectFromIndirectHits>
-    </deviceDamagePossibility>
-  </_240mm_HE_M146_portal_ability_shell>
   <_240mm_HE_M160>
     <id>	49	</id>
     <userString>	#usa_vehicles:_240mm_HE_M160	</userString>
@@ -3887,10 +3974,24 @@
     <isTracer>	true	</isTracer>
     <effects>	mediumAPCR	</effects>
     <damage>
-      <armor>	170	</armor>
+      <armor>	150	</armor>
       <devices>	105	</devices>
     </damage>
   </_76mm_APDS_M331A3_A100_02>
+  <_76mm_APDS_M331A3_A97_02>
+    <id>	31093	</id>
+    <userString>	#usa_vehicles:_76mm_APDS_M331A3_A97_02	</userString>
+    <icon>	ap_cr	</icon>
+    <price>	205	</price>
+    <kind>	ARMOR_PIERCING_CR	</kind>
+    <caliber>	76	</caliber>
+    <isTracer>	true	</isTracer>
+    <effects>	mediumAPCR	</effects>
+    <damage>
+      <armor>	170	</armor>
+      <devices>	105	</devices>
+    </damage>
+  </_76mm_APDS_M331A3_A97_02>
   <_76mm_AP_M339>
     <id>	63	</id>
     <userString>	#usa_vehicles:_76mm_AP_M339	</userString>
@@ -4021,11 +4122,27 @@
     <isTracer>	true	</isTracer>
     <effects>	mediumHollowCharge	</effects>
     <damage>
-      <armor>	170	</armor>
+      <armor>	150	</armor>
       <devices>	105	</devices>
     </damage>
     <piercingPowerLossFactorByDistance>	0.05	</piercingPowerLossFactorByDistance>
   </_76mm_HEAT_M496A1_A100_02>
+  <_76mm_HEAT_M496A1_A97_02>
+    <id>	31095	</id>
+    <userString>	#usa_vehicles:_76mm_HEAT_M496A1_A97_02	</userString>
+    <icon>	hc_premium	</icon>
+    <price>	4400	</price>
+    <improved>	true	</improved>
+    <kind>	HOLLOW_CHARGE	</kind>
+    <caliber>	76	</caliber>
+    <isTracer>	true	</isTracer>
+    <effects>	mediumHollowCharge	</effects>
+    <damage>
+      <armor>	170	</armor>
+      <devices>	105	</devices>
+    </damage>
+    <piercingPowerLossFactorByDistance>	0.05	</piercingPowerLossFactorByDistance>
+  </_76mm_HEAT_M496A1_A97_02>
   <_76mm_HEAT_M496_SH>
     <id>	328	</id>
     <userString>	#usa_vehicles:_76mm_HEAT_M496_SH	</userString>
@@ -4154,6 +4271,30 @@
       </damage>
     </armorSpalls>
   </_76mm_HE_M352A1_A100_02>
+  <_76mm_HE_M352A1_A97_02>
+    <id>	31094	</id>
+    <userString>	#usa_vehicles:_76mm_HE_M352A1_A97_02	</userString>
+    <icon>	he_modern	</icon>
+    <price>	135	</price>
+    <kind>	HIGH_EXPLOSIVE	</kind>
+    <mechanics>	MODERN	</mechanics>
+    <caliber>	76	</caliber>
+    <explosionRadius>	1.09	</explosionRadius>
+    <isTracer>	true	</isTracer>
+    <effects>	mediumHighExplosive	</effects>
+    <damage>
+      <armor>	260	</armor>
+      <devices>	105	</devices>
+    </damage>
+    <armorSpalls>
+      <impactRadius>	1.09	</impactRadius>
+      <coneAngle>	90	</coneAngle>
+      <damage>
+        <armor>	130	</armor>
+        <devices>	55	</devices>
+      </damage>
+    </armorSpalls>
+  </_76mm_HE_M352A1_A97_02>
   <_76mm_HE_M42A1>
     <id>	19	</id>
     <userString>	#usa_vehicles:_76mm_HE_M42A1	</userString>

@@ -260,8 +260,8 @@ class SETTINGS(object):
     VERTSYNC_OFF = '#settings:vertSync/Off'
     SOUNDS_MASTERVOLUMETOGGLE = '#settings:sounds/masterVolumeToggle'
     SOUNDS_MASTERVOLUMETOGGLE_DESCRIPTION = '#settings:sounds/masterVolumeToggle/description'
-    SOUNDS_SYSTEMMIXERVOLUMEDISABLEDLINK = '#settings:sounds/systemMixerVolumeDisabledLink'
-    SOUNDS_SYSTEMMIXERVOLUMEDISABLEDLINK_DESCRIPTION = '#settings:sounds/systemMixerVolumeDisabledLink/description'
+    SOUNDS_FIXBUTTON = '#settings:sounds/fixButton'
+    SOUNDS_SYSTEMMIXERVOLUMEWARNING = '#settings:sounds/systemMixerVolumeWarning'
     SOUNDS_BULBVOICES = '#settings:sounds/bulbVoices'
     SOUNDS_BULBVOICES_DESCRIPTION = '#settings:sounds/bulbVoices/description'
     SOUNDS_ARTYBULBVOICES = '#settings:sounds/artyBulbVoices'
@@ -786,6 +786,10 @@ class SETTINGS(object):
     GAME_ENABLEBATTLECONTEXTHINTS_LABEL = '#settings:game/enableBattleContextHints/label'
     GAME_ENABLEBATTLECONTEXTHINTS_CHECKBOX = '#settings:game/enableBattleContextHints/checkbox'
     GAME_RESETBATTLECONTEXTHINTS_BUTTON = '#settings:game/resetBattleContextHints/button'
+    GAME_VEHICLEDIFFICULTY_LABEL = '#settings:game/vehicleDifficulty/label'
+    GAME_SHOWVEHICLEDIFFICULTYINHANGAR_CHECKBOX = '#settings:game/showVehicleDifficultyInHangar/checkbox'
+    GAME_SHOWVEHICLEDIFFICULTYINTECHTREE_CHECKBOX = '#settings:game/showVehicleDifficultyInTechTree/checkbox'
+    GAME_SHOWVEHICLEDIFFICULTYINRESEARCH_CHECKBOX = '#settings:game/showVehicleDifficultyInResearch/checkbox'
     SOUNDS_ACOUSTICTYPE_ENUM = (SOUNDS_ACOUSTICTYPE_ACOUSTICS20,
      SOUNDS_ACOUSTICTYPE_ACOUSTICS51,
      SOUNDS_ACOUSTICTYPE_ACOUSTICS71,

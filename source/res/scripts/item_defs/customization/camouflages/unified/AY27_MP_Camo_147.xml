@@ -1,0 +1,40 @@
+<AY27_MP_Camo_147.xml>
+  <itemGroup>
+    <userString>	#vehicle_customization:camouflage/opaque	</userString>
+    <season>	ALL	</season>
+    <historical>	1	</historical>
+    <tags>	hiddenInUI fullRGB	</tags>
+    <priceGroup>	MT camouflages 50g notInShop	</priceGroup>
+    <vehicleFilter>
+      <exclude>
+        <vehicles>	china:Ch01_Type59_Gold germany:G114_Rheinmetall_Skorpian germany:G119_Panzer58_BF usa:A13_T34_hvy_BF ussr:R61_Object252_BF	</vehicles>
+      </exclude>
+    </vehicleFilter>
+    <camouflage>
+      <id>	31635	</id>
+      <texture>	vehicles/russian/Camouflage/AY27_MP_Camo_147.dds	</texture>
+      <userString>	#vehicle_customization:AY27_MP_Camo_147/name	</userString>
+      <description>	#vehicle_customization:AY27_MP_Camo_147/description	</description>
+      <scales>	1.2 1 0.7	</scales>
+      <exclusionImpact>	0.6	</exclusionImpact>
+      <palettes>
+        <palette>
+          <c0>	255 0 0 255	</c0>
+          <c1>	0 255 0 255	</c1>
+          <c2>	0 0 255 255	</c2>
+          <c3>	0 0 0 255	</c3>
+        </palette>
+      </palettes>
+      <rotation>
+        <HULL>	-0.145211	</HULL>
+        <TURRET>	-0.145211	</TURRET>
+        <GUN>	-0.145211	</GUN>
+      </rotation>
+      <tilingSettings>
+        <type>	relative	</type>
+        <factor>	1.6 1.6	</factor>
+        <offset>	0.22 0.71	</offset>
+      </tilingSettings>
+    </camouflage>
+  </itemGroup>
+</AY27_MP_Camo_147.xml>

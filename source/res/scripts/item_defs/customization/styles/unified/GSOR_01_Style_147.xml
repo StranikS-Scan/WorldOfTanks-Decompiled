@@ -1,0 +1,75 @@
+<GSOR_01_Style_147.xml>
+  <itemGroup>
+    <userString>	#vehicle_customization:styles/special_styles	</userString>
+    <season>	ALL	</season>
+    <historical>	1	</historical>
+    <vehicleFilter>
+      <include>
+        <vehicles>	uk:GB109_GSOR_1008	</vehicles>
+      </include>
+    </vehicleFilter>
+    <style>
+      <id>	31655	</id>
+      <outfits>
+        <outfit>
+          <season>	all	</season>
+          <modifications>
+            <item>	4	</item>
+          </modifications>
+          <camouflages>
+            <item>
+              <id>	31636	</id>
+              <patternSize>	1	</patternSize>
+              <appliedTo>	16	</appliedTo>
+              <palette>	0	</palette>
+            </item>
+            <item>
+              <id>	31637	</id>
+              <patternSize>	1	</patternSize>
+              <appliedTo>	4096	</appliedTo>
+              <palette>	0	</palette>
+            </item>
+            <item>
+              <id>	31638	</id>
+              <patternSize>	1	</patternSize>
+              <appliedTo>	256	</appliedTo>
+              <palette>	0	</palette>
+            </item>
+          </camouflages>
+          <projection_decals>
+            <item>
+              <id>	31530	</id>
+              <tags>	formfactor_rect1x6 left	</tags>
+              <slotId>	15081	</slotId>
+            </item>
+            <item>
+              <id>	31529	</id>
+              <tags>	right formfactor_rect1x6	</tags>
+              <slotId>	15082	</slotId>
+            </item>
+          </projection_decals>
+          <paints>
+            <item>
+              <id>	31594	</id>
+              <appliedTo>	20753	</appliedTo>
+            </item>
+          </paints>
+        </outfit>
+      </outfits>
+      <userString>	#vehicle_customization:GSOR_01_Style_147/name	</userString>
+      <description>	#vehicle_customization:GSOR_01_Style_147/description	</description>
+      <longDescriptionSpecial>	#vehicle_customization:GSOR_01_Style_147/longDescription	</longDescriptionSpecial>
+      <texture>	gui/maps/vehicles/styles/GSOR_01_Style_147.png	</texture>
+      <itemFilters>
+        <projection_decal>
+          <include>
+            <itemGroupName>	Progression Decals	</itemGroupName>
+          </include>
+        </projection_decal>
+      </itemFilters>
+    </style>
+    <tags>	progression_required	</tags>
+    <priceGroup>	MT 2D styles direct 1500g notInShop	</priceGroup>
+    <maxNumber>	1	</maxNumber>
+  </itemGroup>
+</GSOR_01_Style_147.xml>

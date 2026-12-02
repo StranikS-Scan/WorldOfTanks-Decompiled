@@ -2415,7 +2415,7 @@
           <speed>	1108	</speed>
           <gravity>	9.81	</gravity>
           <maxDistance>	720	</maxDistance>
-          <piercingPower>	244 216	</piercingPower>
+          <piercingPower>	239 221	</piercingPower>
         </_105mm_APDS_M392A>
         <_105mm_HEAT_M456A>
           <defaultPortion>	0.0	</defaultPortion>
@@ -3079,6 +3079,65 @@
         </_120mm_HE_Shot>
       </shots>
     </_120mm_Gun_M58_7x7>
+    <_120mm_Gun_M58_A186>
+      <id>	31040	</id>
+      <userString>	#usa_vehicles:_120mm_Gun_M58_A186	</userString>
+      <tags></tags>
+      <level>	10	</level>
+      <price>	310000	</price>
+      <notInShop>	true	</notInShop>
+      <impulse>	0.68	</impulse>
+      <recoil>
+        <lodDist>	MEDIUM	</lodDist>
+        <amplitude>	0.24	</amplitude>
+        <recoilEffect>	large	</recoilEffect>
+      </recoil>
+      <effects>	shot_large_mb	</effects>
+      <reloadEffect>	reload115_152	</reloadEffect>
+      <pitchLimits>
+        <minPitch>	0.0 -20.0 1.0 -20.0	</minPitch>
+        <maxPitch>	0.0 9.0 1.0 9.0	</maxPitch>
+      </pitchLimits>
+      <turretYawLimits>	-180 180	</turretYawLimits>
+      <rotationSpeed>	26.25	</rotationSpeed>
+      <reloadTime>	11	</reloadTime>
+      <maxAmmo>	22	</maxAmmo>
+      <aimingTime>	2.6	</aimingTime>
+      <weight>	2850	</weight>
+      <maxHealth>	210	</maxHealth>
+      <maxRegenHealth>	105	</maxRegenHealth>
+      <repairCost>	8	</repairCost>
+      <invisibilityFactorAtShot>	0.1	</invisibilityFactorAtShot>
+      <shotDispersionRadius>	0.4	</shotDispersionRadius>
+      <shotDispersionFactors>
+        <turretRotation>	0.08	</turretRotation>
+        <afterShot>	4.0	</afterShot>
+        <whileGunDamaged>	2.0	</whileGunDamaged>
+      </shotDispersionFactors>
+      <shots>
+        <_120mm_APBC_M358_A186>
+          <defaultPortion>	0.9	</defaultPortion>
+          <speed>	1067	</speed>
+          <gravity>	9.81	</gravity>
+          <maxDistance>	720	</maxDistance>
+          <piercingPower>	268 248	</piercingPower>
+        </_120mm_APBC_M358_A186>
+        <_120mm_HEAT_M469_A186>
+          <defaultPortion>	0.0	</defaultPortion>
+          <speed>	1143	</speed>
+          <gravity>	9.81	</gravity>
+          <maxDistance>	720	</maxDistance>
+          <piercingPower>	340 340	</piercingPower>
+        </_120mm_HEAT_M469_A186>
+        <_120mm_HE_M356_A186>
+          <defaultPortion>	0.1	</defaultPortion>
+          <speed>	762	</speed>
+          <gravity>	9.81	</gravity>
+          <maxDistance>	720	</maxDistance>
+          <piercingPower>	60 60	</piercingPower>
+        </_120mm_HE_M356_A186>
+      </shots>
+    </_120mm_Gun_M58_A186>
     <_120mm_Gun_M58_SH>
       <id>	344	</id>
       <userString>	#usa_vehicles:_120mm_Gun_M58_SH	</userString>
@@ -4229,10 +4288,10 @@
       <shots>
         <_120mm_AP_M355>
           <defaultPortion>	1	</defaultPortion>
-          <speed>	1250	</speed>
+          <speed>	1050	</speed>
           <gravity>	9.81	</gravity>
           <maxDistance>	720	</maxDistance>
-          <piercingPower>	276 264	</piercingPower>
+          <piercingPower>	274 254	</piercingPower>
         </_120mm_AP_M355>
         <_120mm_HEAT_M835>
           <defaultPortion>	0.0	</defaultPortion>
@@ -4309,6 +4368,65 @@
         </_120mm_HE_Shot_A106>
       </shots>
     </_120mm_T123E6_A106>
+    <_120mm_T123E6_A185>
+      <id>	31038	</id>
+      <userString>	#usa_vehicles:_120mm_T123E6_A185	</userString>
+      <tags></tags>
+      <level>	11	</level>
+      <price>	310000	</price>
+      <notInShop>	true	</notInShop>
+      <impulse>	0.68	</impulse>
+      <recoil>
+        <lodDist>	MEDIUM	</lodDist>
+        <amplitude>	0.24	</amplitude>
+        <recoilEffect>	large	</recoilEffect>
+      </recoil>
+      <effects>	shot_large	</effects>
+      <reloadEffect>	reload115_152	</reloadEffect>
+      <pitchLimits>
+        <minPitch>	0.0 -15.0 1.0 -15.0	</minPitch>
+        <maxPitch>	0.0 11.0 1.0 11.0	</maxPitch>
+      </pitchLimits>
+      <turretYawLimits>	-180 180	</turretYawLimits>
+      <rotationSpeed>	18	</rotationSpeed>
+      <reloadTime>	10.5	</reloadTime>
+      <maxAmmo>	45	</maxAmmo>
+      <aimingTime>	2	</aimingTime>
+      <weight>	2950	</weight>
+      <maxHealth>	210	</maxHealth>
+      <maxRegenHealth>	105	</maxRegenHealth>
+      <repairCost>	8	</repairCost>
+      <invisibilityFactorAtShot>	0.1	</invisibilityFactorAtShot>
+      <shotDispersionRadius>	0.34	</shotDispersionRadius>
+      <shotDispersionFactors>
+        <turretRotation>	0.10	</turretRotation>
+        <afterShot>	4.0	</afterShot>
+        <whileGunDamaged>	2.0	</whileGunDamaged>
+      </shotDispersionFactors>
+      <shots>
+        <_120mm_APBC_M358_A185>
+          <defaultPortion>	0.9	</defaultPortion>
+          <speed>	1067	</speed>
+          <gravity>	9.81	</gravity>
+          <maxDistance>	720	</maxDistance>
+          <piercingPower>	264 246	</piercingPower>
+        </_120mm_APBC_M358_A185>
+        <_120mm_HEAT_M469_A185>
+          <defaultPortion>	0.0	</defaultPortion>
+          <speed>	1143	</speed>
+          <gravity>	9.81	</gravity>
+          <maxDistance>	720	</maxDistance>
+          <piercingPower>	340 340	</piercingPower>
+        </_120mm_HEAT_M469_A185>
+        <_120mm_HE_M356_A185>
+          <defaultPortion>	0.1	</defaultPortion>
+          <speed>	900	</speed>
+          <gravity>	9.81	</gravity>
+          <maxDistance>	720	</maxDistance>
+          <piercingPower>	60 60	</piercingPower>
+        </_120mm_HE_M356_A185>
+      </shots>
+    </_120mm_T123E6_A185>
     <_120mm_T124>
       <id>	283	</id>
       <userString>	#usa_vehicles:_120mm_T124	</userString>
@@ -8859,14 +8977,14 @@
           <speed>	1262	</speed>
           <gravity>	9.81	</gravity>
           <maxDistance>	720	</maxDistance>
-          <piercingPower>	235 215	</piercingPower>
+          <piercingPower>	235 205	</piercingPower>
         </_76mm_APDS_M331A3_A100_02>
         <_76mm_HEAT_M496A1_A100_02>
           <defaultPortion>	0.0	</defaultPortion>
           <speed>	1081	</speed>
           <gravity>	9.81	</gravity>
           <maxDistance>	720	</maxDistance>
-          <piercingPower>	275 275	</piercingPower>
+          <piercingPower>	270 270	</piercingPower>
         </_76mm_HEAT_M496A1_A100_02>
         <_76mm_HE_M352A1_A100_02>
           <defaultPortion>	0.1	</defaultPortion>
@@ -8935,6 +9053,65 @@
         </_76mm_HE_M352A1>
       </shots>
     </_76mm_Gun_M32_late>
+    <_76mm_Gun_M32_late_A97_02>
+      <id>	31037	</id>
+      <userString>	#usa_vehicles:_76mm_Gun_M32_late_A97_02	</userString>
+      <tags></tags>
+      <level>	8	</level>
+      <price>	96000	</price>
+      <notInShop>	true	</notInShop>
+      <impulse>	0.48	</impulse>
+      <recoil>
+        <lodDist>	MEDIUM	</lodDist>
+        <amplitude>	0.36	</amplitude>
+        <recoilEffect>	medium	</recoilEffect>
+      </recoil>
+      <effects>	shot_medium_mb	</effects>
+      <reloadEffect>	reload50_75	</reloadEffect>
+      <pitchLimits>
+        <minPitch>	0.0 -15.0 1.0 -15.0	</minPitch>
+        <maxPitch>	0.0 10.0 1.0 10.0	</maxPitch>
+      </pitchLimits>
+      <turretYawLimits>	-180 180	</turretYawLimits>
+      <rotationSpeed>	40.25	</rotationSpeed>
+      <reloadTime>	3.25714285714286	</reloadTime>
+      <maxAmmo>	75	</maxAmmo>
+      <aimingTime>	1.71428571428571	</aimingTime>
+      <weight>	775	</weight>
+      <maxHealth>	130	</maxHealth>
+      <maxRegenHealth>	65	</maxRegenHealth>
+      <repairCost>	5	</repairCost>
+      <invisibilityFactorAtShot>	0.1	</invisibilityFactorAtShot>
+      <shotDispersionRadius>	0.388571428571429	</shotDispersionRadius>
+      <shotDispersionFactors>
+        <turretRotation>	0.08	</turretRotation>
+        <afterShot>	3.0	</afterShot>
+        <whileGunDamaged>	2.0	</whileGunDamaged>
+      </shotDispersionFactors>
+      <shots>
+        <_76mm_APDS_M331A3_A97_02>
+          <defaultPortion>	0.90	</defaultPortion>
+          <speed>	1219	</speed>
+          <gravity>	9.81	</gravity>
+          <maxDistance>	720	</maxDistance>
+          <piercingPower>	180 170	</piercingPower>
+        </_76mm_APDS_M331A3_A97_02>
+        <_76mm_HEAT_M496A1_A97_02>
+          <defaultPortion>	0.0	</defaultPortion>
+          <speed>	975	</speed>
+          <gravity>	9.81	</gravity>
+          <maxDistance>	720	</maxDistance>
+          <piercingPower>	215 215	</piercingPower>
+        </_76mm_HEAT_M496A1_A97_02>
+        <_76mm_HE_M352A1_A97_02>
+          <defaultPortion>	0.1	</defaultPortion>
+          <speed>	975	</speed>
+          <gravity>	9.81	</gravity>
+          <maxDistance>	720	</maxDistance>
+          <piercingPower>	38 38	</piercingPower>
+        </_76mm_HE_M352A1_A97_02>
+      </shots>
+    </_76mm_Gun_M32_late_A97_02>
     <_76mm_Gun_M32_late_FL>
       <id>	504	</id>
       <userString>	#usa_vehicles:_76mm_Gun_M32_late	</userString>

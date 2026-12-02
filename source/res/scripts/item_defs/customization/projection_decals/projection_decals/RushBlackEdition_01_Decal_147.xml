@@ -1,0 +1,26 @@
+<RushBlackEdition_01_Decal_147.xml>
+  <itemGroup>
+    <name>	RushBlackEdition_01_Decal_147	</name>
+    <season>	ALL	</season>
+    <historical>	1	</historical>
+    <userString>	#vehicle_customization:projection_decals/special	</userString>
+    <projection_decal>
+      <id>	31526	</id>
+      <texture>	gui/maps/vehicles/decals/projection_decals/special/RushBlackEdition_01_Decal_147.dds	</texture>
+      <userString>	#vehicle_customization:RushBlackEdition_01_Decal_147/name	</userString>
+      <description>	#vehicle_customization:RushBlackEdition_01_Decal_147/description	</description>
+      <tags>	direction_right_to_left disableVerticalMirror formfactor_square hiddenInUI styleOnly	</tags>
+      <forwardEmissionBrightness>	5	</forwardEmissionBrightness>
+      <deferredEmissionBrightness>	5	</deferredEmissionBrightness>
+      <emissionAnimationSpeed>	0.5	</emissionAnimationSpeed>
+      <emissionMap>	gui/maps/vehicles/decals/projection_decals/special/RushBlackEdition_01_Decal_147_Emission.dds	</emissionMap>
+      <emissionPatternMap>	gui/maps/vehicles/decals/projection_decals/special/RushBlackEdition_01_Decal_147_Pattern.dds	</emissionPatternMap>
+    </projection_decal>
+    <priceGroup>	MT projection_decals 100g notInShop	</priceGroup>
+    <vehicleFilter>
+      <exclude>
+        <vehicles>	china:Ch01_Type59_Gold germany:G114_Rheinmetall_Skorpian germany:G119_Panzer58_BF usa:A13_T34_hvy_BF usa:A104_M4A3E8A usa:A126_PzVI_Tiger_II_capt ussr:R61_Object252_BF	</vehicles>
+      </exclude>
+    </vehicleFilter>
+  </itemGroup>
+</RushBlackEdition_01_Decal_147.xml>

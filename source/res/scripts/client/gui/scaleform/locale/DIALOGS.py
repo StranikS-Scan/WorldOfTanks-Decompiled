@@ -153,6 +153,7 @@ class DIALOGS(object):
     DISCONNECTED_TITLE = '#dialogs:disconnected/title'
     DISCONNECTED_MESSAGE = '#dialogs:disconnected/message'
     DISCONNECTED_MESSAGEKICK = '#dialogs:disconnected/messageKick'
+    DISCONNECTED_MESSAGENONETWORK = '#dialogs:disconnected/messageNoNetwork'
     DISCONNECTED_MESSAGEBAN = '#dialogs:disconnected/messageBan'
     DISCONNECTED_MESSAGEBANPERIOD = '#dialogs:disconnected/messageBanPeriod'
     DISCONNECTED_REASON = '#dialogs:disconnected/reason'
@@ -922,6 +923,10 @@ class DIALOGS(object):
     EDITABLESTYLES_CONFIRMRESET_CHECKBOXLABEL = '#dialogs:editableStyles/confirmReset/checkboxLabel'
     EDITABLESTYLES_CONFIRMRESET_SUBMIT = '#dialogs:editableStyles/confirmReset/submit'
     EDITABLESTYLES_CONFIRMRESET_CANCEL = '#dialogs:editableStyles/confirmReset/cancel'
+    NEWYEAR_BUYTOY_TITLE = '#dialogs:newYear/buyToy/title'
+    NEWYEAR_BUYTOY_MESSAGE = '#dialogs:newYear/buyToy/message'
+    NEWYEAR_BUYTOY_SUBMIT = '#dialogs:newYear/buyToy/submit'
+    NEWYEAR_BUYTOY_CANCEL = '#dialogs:newYear/buyToy/cancel'
     CONFIRMEQUIPMENTBUYINSTALL_SUBMIT = '#dialogs:confirmEquipmentBuyInstall/submit'
     EQUIPMENTPURCASE_CONFORMATION_ALL = '#dialogs:equipmentPurcase/conformation/all'
     EQUIPMENTBUYINSTALL_PRICE = '#dialogs:equipmentBuyInstall/price'
@@ -1307,6 +1312,7 @@ class DIALOGS(object):
      DISCONNECTED_TITLE,
      DISCONNECTED_MESSAGE,
      DISCONNECTED_MESSAGEKICK,
+     DISCONNECTED_MESSAGENONETWORK,
      DISCONNECTED_MESSAGEBAN,
      DISCONNECTED_MESSAGEBANPERIOD,
      DISCONNECTED_REASON,
@@ -2076,6 +2082,10 @@ class DIALOGS(object):
      EDITABLESTYLES_CONFIRMRESET_CHECKBOXLABEL,
      EDITABLESTYLES_CONFIRMRESET_SUBMIT,
      EDITABLESTYLES_CONFIRMRESET_CANCEL,
+     NEWYEAR_BUYTOY_TITLE,
+     NEWYEAR_BUYTOY_MESSAGE,
+     NEWYEAR_BUYTOY_SUBMIT,
+     NEWYEAR_BUYTOY_CANCEL,
      CONFIRMEQUIPMENTBUYINSTALL_SUBMIT,
      EQUIPMENTPURCASE_CONFORMATION_ALL,
      EQUIPMENTBUYINSTALL_PRICE,

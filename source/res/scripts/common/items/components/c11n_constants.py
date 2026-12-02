@@ -141,6 +141,7 @@ class ProjectionDecalDirectionTags(object):
      LEFT,
      RIGHT,
      FRONT)
+    ALL_CONCRETE = (LEFT, RIGHT, FRONT)
 
 
 class ProjectionDecalFormTags(object):

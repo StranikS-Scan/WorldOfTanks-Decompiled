@@ -1,0 +1,2331 @@
+<R252_Object_430_IT_siege_mode.xml>
+  <xmlns:xmlref>	http://bwt/xmlref	</xmlns:xmlref>
+  <crew>
+    <commander>	radioman	</commander>
+    <driver></driver>
+    <gunner>	loader	</gunner>
+  </crew>
+  <supplySlots>	4 1 1 6 6 6 7 8 8 8	</supplySlots>
+  <postProgressionTree>	role_ATSPG_sniper	</postProgressionTree>
+  <customRoleSlotOptions>	3 5	</customRoleSlotOptions>
+  <speedLimits>
+    <forward>	46	</forward>
+    <backward>	18	</backward>
+  </speedLimits>
+  <invisibility>
+    <moving>	0.222	</moving>
+    <still>	0.370	</still>
+    <camouflageBonus>	0.04	</camouflageBonus>
+    <firePenalty>	0.555	</firePenalty>
+  </invisibility>
+  <optDevsOverrides>
+    <camouflageNet>
+      <invisibilityBonus>	0.15 0.175	</invisibilityBonus>
+    </camouflageNet>
+    <additionalInvisibilityDevice>
+      <invisibilityBonus>	0.05 0.06	</invisibilityBonus>
+    </additionalInvisibilityDevice>
+    <trophyBasicAdditionalInvisibilityDevice>
+      <invisibilityBonus>	0.05	</invisibilityBonus>
+    </trophyBasicAdditionalInvisibilityDevice>
+    <trophyUpgradedAdditionalInvisibilityDevice>
+      <invisibilityBonus>	0.07	</invisibilityBonus>
+    </trophyUpgradedAdditionalInvisibilityDevice>
+  </optDevsOverrides>
+  <repairCost>	13.0	</repairCost>
+  <premiumVehicleXPFactor>	0.05	</premiumVehicleXPFactor>
+  <crewXpFactor>	1.5	</crewXpFactor>
+  <camouflage>
+    <priceFactor>	2.2	</priceFactor>
+    <density>	1.056501 1.056501	</density>
+  </camouflage>
+  <hull>
+    <fakeTurrets>
+      <lobby>	0	</lobby>
+      <battle>	0	</battle>
+    </fakeTurrets>
+    <armor>
+      <armor_1>	310	</armor_1>
+      <armor_2>	170	</armor_2>
+      <armor_3>	80	</armor_3>
+      <armor_4>	50	</armor_4>
+      <armor_5>	60	</armor_5>
+      <armor_6>	30	</armor_6>
+      <armor_7>	30	</armor_7>
+      <armor_8>	0	</armor_8>
+      <armor_9>	60	</armor_9>
+      <armor_10>	230	</armor_10>
+      <armor_11>	130	</armor_11>
+      <armor_12>	80	</armor_12>
+      <armor_13>	10	  <vehicleDamageFactor>	0	</vehicleDamageFactor>
+      </armor_13>
+      <armor_14>	45	</armor_14>
+      <armor_15>	50	</armor_15>
+      <armor_16>	35	</armor_16>
+      <armor_17>	20	</armor_17>
+      <armor_18>	210	</armor_18>
+      <armor_19>	140	</armor_19>
+      <armor_20>	45	</armor_20>
+      <armor_21>	250	</armor_21>
+      <armor_22>	65	</armor_22>
+      <armor_23>	210	</armor_23>
+      <armor_24>	65	</armor_24>
+      <armor_25>	250	</armor_25>
+      <armor_26>	200	</armor_26>
+      <armor_27>	110	</armor_27>
+      <armor_28>	60	</armor_28>
+      <armor_29>	260	</armor_29>
+      <armor_30>	140	</armor_30>
+      <armor_31>	110	</armor_31>
+      <armor_32>	40	</armor_32>
+      <armor_33>	120	</armor_33>
+      <armor_34>	10	  <vehicleDamageFactor>	0	</vehicleDamageFactor>
+      </armor_34>
+      <armor_35>	15	  <vehicleDamageFactor>	0	</vehicleDamageFactor>
+      </armor_35>
+      <armor_36>	50	  <vehicleDamageFactor>	0	</vehicleDamageFactor>
+      </armor_36>
+      <leftTrack>	20	</leftTrack>
+      <rightTrack>	20	</rightTrack>
+    </armor>
+    <primaryArmor>	armor_1 armor_3 armor_4	</primaryArmor>
+    <weight>	25295	</weight>
+    <maxHealth>	1800	</maxHealth>
+    <ammoBayHealth>
+      <maxHealth>	310	</maxHealth>
+      <maxRegenHealth>	210	</maxRegenHealth>
+      <repairCost>	1.0	</repairCost>
+    </ammoBayHealth>
+    <models>
+      <undamaged>	vehicles/russian/R252_Object_430_IT/normal/lod0/Hull.model	</undamaged>
+      <destroyed>	vehicles/russian/R252_Object_430_IT/crash/lod0/Hull.model	</destroyed>
+      <exploded>	vehicles/russian/R252_Object_430_IT/crash/lod0/Hull.model	</exploded>
+    </models>
+    <swinging>
+      <lodDist>	FAR	</lodDist>
+      <pitchParams>	0.34 38 0.36 1 0.05 0.34	</pitchParams>
+      <rollParams>	1 0.34 38 0.36 1 0.06 0.4	</rollParams>
+      <sensitivityToImpulse>	0.94	</sensitivityToImpulse>
+    </swinging>
+    <exhaust>
+      <pixie>	diesel_large	</pixie>
+      <nodes>	HP_Track_Exhaus_1 HP_Track_Exhaus_2 HP_Track_Exhaus_3	</nodes>
+    </exhaust>
+    <turretPositions>
+      <turret>	0.000000 0.668695 0.581051	</turret>
+    </turretPositions>
+    <hitTester>
+      <collisionModelServer>	vehicles/russian/R252_Object_430_IT/collision/Hull.model	</collisionModelServer>
+      <collisionModelClient>	vehicles/russian/R252_Object_430_IT/collision_client/Hull.model	</collisionModelClient>
+    </hitTester>
+    <customizationSlots>
+      <slot>
+        <slotType>	clan	</slotType>
+        <slotId>	10000	</slotId>
+        <rayStart>	-0.002547 0.012974 3.210232	</rayStart>
+        <rayEnd>	-0.010593 -0.08435 3.035696	</rayEnd>
+        <rayUp>	-0.001655 0.873424 -0.486957	</rayUp>
+        <size>	0.32	</size>
+        <isUVProportional>	false	</isUVProportional>
+      </slot>
+      <slot>
+        <slotType>	paint	</slotType>
+        <slotId>	11000	</slotId>
+        <anchorPosition>	0.000009 0.696329 -1.897729	</anchorPosition>
+        <anchorDirection>	0 1 0	</anchorDirection>
+      </slot>
+      <slot>
+        <slotType>	camouflage	</slotType>
+        <slotId>	12000	</slotId>
+        <anchorPosition>	0.000009 0.696329 -1.89773	</anchorPosition>
+        <anchorDirection>	0 1 0	</anchorDirection>
+      </slot>
+      <slot>
+        <slotType>	player	</slotType>
+        <slotId>	13000	</slotId>
+        <rayStart>	-1.758837 0.599614 0.703082	</rayStart>
+        <rayEnd>	-1.558848 0.599614 0.700895	</rayEnd>
+        <rayUp>	0 1 0.000001	</rayUp>
+        <size>	0.3	</size>
+        <isUVProportional>	false	</isUVProportional>
+      </slot>
+      <slot>
+        <slotType>	player	</slotType>
+        <slotId>	13001	</slotId>
+        <isMirrored>	true	</isMirrored>
+        <rayStart>	1.756907 0.599614 0.703082	</rayStart>
+        <rayEnd>	1.556918 0.599614 0.700895	</rayEnd>
+        <rayUp>	-0 1 0.000001	</rayUp>
+        <size>	0.3	</size>
+        <isUVProportional>	false	</isUVProportional>
+      </slot>
+      <slot>
+        <slotType>	inscription	</slotType>
+        <slotId>	14000	</slotId>
+        <rayStart>	2.122228 0.686157 -0.420286	</rayStart>
+        <rayEnd>	1.135684 0.552577 -0.514541	</rayEnd>
+        <rayUp>	-0.132975 0.991038 -0.012705	</rayUp>
+        <size>	0.65	</size>
+        <isUVProportional>	false	</isUVProportional>
+      </slot>
+      <slot>
+        <slotType>	inscription	</slotType>
+        <slotId>	14001	</slotId>
+        <rayStart>	-2.124158 0.686157 -0.420286	</rayStart>
+        <rayEnd>	-1.137614 0.552577 -0.514541	</rayEnd>
+        <rayUp>	0.132975 0.991038 -0.012705	</rayUp>
+        <size>	0.65	</size>
+        <isUVProportional>	false	</isUVProportional>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15000	</slotId>
+        <tags>	direction_left_to_right safe formfactor_square right	</tags>
+        <position>	1.608441 1.589746 -0.703916	</position>
+        <rotation>	1.644842 -1.453429 0.117052	</rotation>
+        <scale>	0.403185 0.205639 0.403184	</scale>
+        <hiddenForUser>	true	</hiddenForUser>
+        <showOn>	16	</showOn>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15001	</slotId>
+        <tags>	mimic front formfactor_rect1x2	</tags>
+        <position>	0.000015 1.325115 2.255396	</position>
+        <rotation>	0.228276 0.005029 3.134689	</rotation>
+        <scale>	3.299376 3.299376 3.299377	</scale>
+        <hiddenForUser>	true	</hiddenForUser>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.257262	</clipAngle>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15002	</slotId>
+        <tags>	direction_left_to_right mimic right formfactor_rect1x2	</tags>
+        <position>	0.964692 1.656621 1.034989	</position>
+        <rotation>	0.446746 0.00337 -3.11007	</rotation>
+        <scale>	1.734539 0.441899 1.734539	</scale>
+        <hiddenForUser>	true	</hiddenForUser>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.629366	</clipAngle>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15003	</slotId>
+        <tags>	mimic direction_right_to_left left formfactor_rect1x2	</tags>
+        <position>	-0.966175 1.724097 1.079051	</position>
+        <rotation>	0.511868 -0.003926 3.13388	</rotation>
+        <scale>	1.734538 0.51602 1.734539	</scale>
+        <hiddenForUser>	true	</hiddenForUser>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.629366	</clipAngle>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15004	</slotId>
+        <tags>	direction_right_to_left cover formfactor_rect1x2	</tags>
+        <position>	-0.000478 0.827194 0.025675	</position>
+        <rotation>	-0 -1.570796 3.141593	</rotation>
+        <scale>	7.01818 23.7651 7.01818	</scale>
+        <hiddenForUser>	true	</hiddenForUser>
+        <showOn>	4368	</showOn>
+        <clipAngle>	0.872665	</clipAngle>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15005	</slotId>
+        <tags>	formfactor_square	</tags>
+        <position>	-0.004083 1.381878 1.577751	</position>
+        <rotation>	0.503831 -0.00696 3.110466	</rotation>
+        <scale>	2.516804 2.523577 2.516806	</scale>
+        <showOn>	4112	</showOn>
+        <clipAngle>	0.355698	</clipAngle>
+        <anchorShift>	-0.1	</anchorShift>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15006	</slotId>
+        <tags>	formfactor_square	</tags>
+        <position>	-0.003054 1.852365 0.116162	</position>
+        <rotation>	0.103881 0.005228 3.114189	</rotation>
+        <scale>	1.120314 0.441842 1.120314	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	1.001644	</clipAngle>
+        <verticalMirror>	true	</verticalMirror>
+        <anchorShift>	0.18	</anchorShift>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15007	</slotId>
+        <tags>	direction_left_to_right safe formfactor_rect1x2 right	</tags>
+        <position>	1.611378 1.549843 -0.457266	</position>
+        <rotation>	1.644842 -1.453428 0.117052	</rotation>
+        <scale>	0.629619 0.32113 0.629619	</scale>
+        <hiddenForUser>	true	</hiddenForUser>
+        <showOn>	16	</showOn>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15008	</slotId>
+        <tags>	safe formfactor_square left direction_right_to_left	</tags>
+        <position>	-1.610371 1.589746 -0.703916	</position>
+        <rotation>	1.644843 1.453428 -0.152155	</rotation>
+        <scale>	0.403185 0.205639 0.403184	</scale>
+        <hiddenForUser>	true	</hiddenForUser>
+        <showOn>	16	</showOn>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15009	</slotId>
+        <tags>	safe formfactor_rect1x2 left direction_right_to_left	</tags>
+        <position>	-1.613129 1.549919 -0.467588	</position>
+        <rotation>	1.644842 1.453429 -0.100363	</rotation>
+        <scale>	0.629619 0.32113 0.629619	</scale>
+        <hiddenForUser>	true	</hiddenForUser>
+        <showOn>	16	</showOn>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15010	</slotId>
+        <tags>	safe formfactor_square front	</tags>
+        <position>	0.839126 1.561684 1.018314	</position>
+        <rotation>	0.726824 -0.004096 3.084856	</rotation>
+        <scale>	0.963537 0.491441 0.963538	</scale>
+        <hiddenForUser>	true	</hiddenForUser>
+        <showOn>	16	</showOn>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15011	</slotId>
+        <tags>	safe formfactor_rect1x2 front	</tags>
+        <position>	0.828771 1.535331 1.008793	</position>
+        <rotation>	0.492578 0.001171 3.121821	</rotation>
+        <scale>	0.91686 0.467633 0.916859	</scale>
+        <hiddenForUser>	true	</hiddenForUser>
+        <showOn>	16	</showOn>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15012	</slotId>
+        <tags>	direction_right_to_left formfactor_square	</tags>
+        <position>	0.983824 1.493039 0.926545	</position>
+        <rotation>	0.804344 -0.02025 3.102288	</rotation>
+        <scale>	1.076873 0.396018 1.076874	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.558331	</clipAngle>
+        <anchorShift>	0.15	</anchorShift>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15013	</slotId>
+        <tags>	formfactor_square	</tags>
+        <position>	-0.983931 1.492949 0.926531	</position>
+        <rotation>	0.490598 -0.018907 3.085706	</rotation>
+        <scale>	1.076874 0.91865 1.076874	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.558331	</clipAngle>
+        <anchorShift>	0.15	</anchorShift>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15014	</slotId>
+        <tags>	formfactor_square	</tags>
+        <position>	-0.013015 1.527859 -2.047797	</position>
+        <rotation>	3.055189 -0.006862 0.026163	</rotation>
+        <scale>	1.666723 0.300323 1.666726	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.771785	</clipAngle>
+        <verticalMirror>	true	</verticalMirror>
+        <anchorShift>	0.12	</anchorShift>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15015	</slotId>
+        <tags>	formfactor_square	</tags>
+        <position>	1.622009 1.41755 -0.444724	</position>
+        <rotation>	1.54242 -1.784151 -0.228515	</rotation>
+        <scale>	0.735199 0.270367 0.735198	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.68958	</clipAngle>
+        <anchorShift>	0.02	</anchorShift>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15016	</slotId>
+        <tags>	formfactor_square	</tags>
+        <position>	1.644704 1.371703 0.568463	</position>
+        <rotation>	1.54242 -1.784135 -0.228507	</rotation>
+        <scale>	0.652227 0.239855 0.652226	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.558331	</clipAngle>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15017	</slotId>
+        <tags>	direction_right_to_left formfactor_square	</tags>
+        <position>	-1.6315 1.417549 -0.444724	</position>
+        <rotation>	1.54242 1.784122 0.251522	</rotation>
+        <scale>	0.735198 0.270367 0.735198	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.68958	</clipAngle>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15018	</slotId>
+        <tags>	direction_right_to_left formfactor_square	</tags>
+        <position>	-1.646634 1.371703 0.568463	</position>
+        <rotation>	1.542418 1.784111 0.24367	</rotation>
+        <scale>	0.652227 0.239855 0.652226	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.558331	</clipAngle>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15019	</slotId>
+        <tags>	formfactor_rect1x2	</tags>
+        <position>	-0.004092 1.234996 2.11006	</position>
+        <rotation>	0.271621 0.001703 -3.108642	</rotation>
+        <scale>	2.902247 1.481234 2.902247	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.492532	</clipAngle>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15020	</slotId>
+        <tags>	direction_right_to_left formfactor_rect1x2	</tags>
+        <position>	-1.006389 1.421453 1.586466	</position>
+        <rotation>	-0.111045 -1.561294 2.579237	</rotation>
+        <scale>	2.248446 1.918734 2.248441	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.503527	</clipAngle>
+        <verticalMirror>	true	</verticalMirror>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15021	</slotId>
+        <tags>	formfactor_rect1x2 direction_left_to_right	</tags>
+        <position>	1.01011 1.382533 1.601387	</position>
+        <rotation>	-3.088986 -1.568445 0.519996	</rotation>
+        <scale>	2.254825 1.924176 2.254819	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.727977	</clipAngle>
+        <verticalMirror>	true	</verticalMirror>
+        <anchorShift>	-0.1	</anchorShift>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15022	</slotId>
+        <tags>	formfactor_rect1x2	</tags>
+        <position>	-0.003932 1.88462 0.219136	</position>
+        <rotation>	0.07057 -0.000001 3.141592	</rotation>
+        <scale>	1.718682 0.326992 1.718679	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	1.047198	</clipAngle>
+        <verticalMirror>	true	</verticalMirror>
+        <anchorShift>	0.15	</anchorShift>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15023	</slotId>
+        <tags>	formfactor_rect1x2	</tags>
+        <position>	-0.001205 1.517086 -2.027274	</position>
+        <rotation>	3.022549 -0.00501 -0.01746	</rotation>
+        <scale>	3.193622 0.344272 3.19361	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.656767	</clipAngle>
+        <verticalMirror>	true	</verticalMirror>
+        <anchorShift>	0.2	</anchorShift>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15024	</slotId>
+        <tags>	direction_right_to_left formfactor_rect1x2	</tags>
+        <position>	-1.660441 1.389048 -0.050225	</position>
+        <rotation>	1.601908 1.523718 -0.06327	</rotation>
+        <scale>	1.390748 0.589684 1.390747	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.837409	</clipAngle>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15025	</slotId>
+        <tags>	formfactor_rect1x2 direction_left_to_right	</tags>
+        <position>	1.658511 1.389048 -0.050225	</position>
+        <rotation>	1.601908 -1.52372 -0.063271	</rotation>
+        <scale>	1.390748 0.589684 1.390747	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.837409	</clipAngle>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15026	</slotId>
+        <tags>	direction_right_to_left formfactor_rect1x2	</tags>
+        <position>	0.027041 1.866529 1.138715	</position>
+        <rotation>	-3.088986 1.568446 -0.281259	</rotation>
+        <scale>	3.809586 3.338836 3.912568	</scale>
+        <showOn>	4112	</showOn>
+        <clipAngle>	0.782606	</clipAngle>
+        <verticalMirror>	true	</verticalMirror>
+        <anchorShift>	0.1	</anchorShift>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15027	</slotId>
+        <tags>	formfactor_rect1x3	</tags>
+        <position>	-0.003933 1.24651 2.037631	</position>
+        <rotation>	0.222383 -0 3.141593	</rotation>
+        <scale>	3.264441 0.910099 3.264431	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.793601	</clipAngle>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15028	</slotId>
+        <tags>	formfactor_rect1x3	</tags>
+        <position>	-0.003932 1.823708 0.281595	</position>
+        <rotation>	0.099291 0 3.141592	</rotation>
+        <scale>	2.690639 0.396498 2.69063	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	1.012465	</clipAngle>
+        <verticalMirror>	true	</verticalMirror>
+        <anchorShift>	0.22	</anchorShift>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15029	</slotId>
+        <tags>	direction_right_to_left formfactor_rect1x3	</tags>
+        <position>	-0.843892 1.551729 1.275469	</position>
+        <rotation>	-3.138826 1.559569 -0.027081	</rotation>
+        <scale>	2.734768 0.873679 2.734758	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.925025	</clipAngle>
+        <verticalMirror>	true	</verticalMirror>
+        <anchorShift>	0.05	</anchorShift>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15030	</slotId>
+        <tags>	formfactor_rect1x3	</tags>
+        <position>	0.841639 1.432036 1.21717	</position>
+        <rotation>	-3.140175 -1.565234 0.360409	</rotation>
+        <scale>	2.783 0.775877 2.782989	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.656767	</clipAngle>
+        <verticalMirror>	true	</verticalMirror>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15031	</slotId>
+        <tags>	formfactor_rect1x3	</tags>
+        <position>	-0.003498 1.487959 -1.78794	</position>
+        <rotation>	3.017968 -0.003862 -0.000573	</rotation>
+        <scale>	3.187678 0.341434 3.187664	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.727977	</clipAngle>
+        <verticalMirror>	true	</verticalMirror>
+        <anchorShift>	0.17	</anchorShift>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15032	</slotId>
+        <tags>	direction_right_to_left formfactor_rect1x3	</tags>
+        <position>	-1.691525 1.38326 -0.149772	</position>
+        <rotation>	1.431802 -1.55909 3.111574	</rotation>
+        <scale>	1.998911 0.265609 1.998903	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	1.061858	</clipAngle>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15033	</slotId>
+        <tags>	formfactor_rect1x3	</tags>
+        <position>	1.689595 1.38326 -0.149772	</position>
+        <rotation>	1.431802 1.559091 3.111574	</rotation>
+        <scale>	1.998911 0.265609 1.998903	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	1.061858	</clipAngle>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15034	</slotId>
+        <tags>	formfactor_rect1x4	</tags>
+        <position>	-0.003933 1.24651 2.03763	</position>
+        <rotation>	0.222383 -0 3.141593	</rotation>
+        <scale>	3.26444 0.9101 3.264428	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.793601	</clipAngle>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15035	</slotId>
+        <tags>	formfactor_rect1x4	</tags>
+        <position>	-0.003932 1.83391 0.316539	</position>
+        <rotation>	0.082486 0 3.141592	</rotation>
+        <scale>	2.745366 0.427354 2.745357	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.985238	</clipAngle>
+        <verticalMirror>	true	</verticalMirror>
+        <anchorShift>	0.22	</anchorShift>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15036	</slotId>
+        <tags>	direction_right_to_left formfactor_rect1x4	</tags>
+        <position>	-0.734313 1.483303 1.283976	</position>
+        <rotation>	-3.138826 1.559567 -0.028172	</rotation>
+        <scale>	2.770296 1.005509 2.770287	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.908618	</clipAngle>
+        <verticalMirror>	true	</verticalMirror>
+        <anchorShift>	0.13	</anchorShift>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15037	</slotId>
+        <tags>	formfactor_rect1x4	</tags>
+        <position>	0.729507 1.42427 1.237989	</position>
+        <rotation>	-3.140175 -1.565234 0.360411	</rotation>
+        <scale>	2.853811 0.795619 2.853796	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.547335	</clipAngle>
+        <verticalMirror>	true	</verticalMirror>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15038	</slotId>
+        <tags>	formfactor_rect1x4	</tags>
+        <position>	-0.003691 1.49417 -1.737961	</position>
+        <rotation>	3.017968 -0.003862 -0.000573	</rotation>
+        <scale>	3.187673 0.423569 3.187661	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.727977	</clipAngle>
+        <verticalMirror>	true	</verticalMirror>
+        <anchorShift>	0.17	</anchorShift>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15039	</slotId>
+        <tags>	direction_right_to_left formfactor_rect1x4	</tags>
+        <position>	-1.676151 1.348967 -0.12221	</position>
+        <rotation>	1.709881 1.565435 -0.046921	</rotation>
+        <scale>	2.399985 0.318903 2.399978	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	1.061858	</clipAngle>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15040	</slotId>
+        <tags>	formfactor_rect1x4	</tags>
+        <position>	1.666009 1.347816 -0.120011	</position>
+        <rotation>	1.709881 -1.565435 -0.046921	</rotation>
+        <scale>	2.399984 0.318903 2.399978	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	1.061858	</clipAngle>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15041	</slotId>
+        <tags>	formfactor_rect1x6	</tags>
+        <position>	-0.003933 1.236338 2.082617	</position>
+        <rotation>	0.222383 0 3.141593	</rotation>
+        <scale>	3.26444 0.9101 3.264428	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.793601	</clipAngle>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15042	</slotId>
+        <tags>	formfactor_rect1x6	</tags>
+        <position>	-0.003932 1.776836 0.481407	</position>
+        <rotation>	0.063239 0 3.141592	</rotation>
+        <scale>	2.745366 0.445235 2.745357	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	1.143889	</clipAngle>
+        <anchorShift>	0.24	</anchorShift>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15043	</slotId>
+        <tags>	direction_right_to_left formfactor_rect1x6	</tags>
+        <position>	-0.726105 1.412601 1.284003	</position>
+        <rotation>	-3.138826 1.559568 -0.022839	</rotation>
+        <scale>	2.733743 1.170955 2.733734	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.908618	</clipAngle>
+        <verticalMirror>	true	</verticalMirror>
+        <anchorShift>	0.2	</anchorShift>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15044	</slotId>
+        <tags>	formfactor_rect1x6 direction_left_to_right	</tags>
+        <position>	0.706234 1.41429 1.264504	</position>
+        <rotation>	0.001614 1.567404 -2.781351	</rotation>
+        <scale>	2.733746 0.762145 2.733733	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.959931	</clipAngle>
+        <verticalMirror>	true	</verticalMirror>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15045	</slotId>
+        <tags>	formfactor_rect1x6	</tags>
+        <position>	-0.004136 1.508485 -1.622755	</position>
+        <rotation>	3.017968 -0.003862 -0.000573	</rotation>
+        <scale>	3.187673 0.423569 3.187661	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.727977	</clipAngle>
+        <verticalMirror>	true	</verticalMirror>
+        <anchorShift>	0.17	</anchorShift>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15046	</slotId>
+        <tags>	direction_right_to_left formfactor_rect1x6	</tags>
+        <position>	-1.693631 1.296172 -0.362222	</position>
+        <rotation>	1.709881 1.565436 -0.046922	</rotation>
+        <scale>	3.016624 0.40084 3.016615	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	1.061858	</clipAngle>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15047	</slotId>
+        <tags>	formfactor_rect1x6 direction_left_to_right	</tags>
+        <position>	1.691701 1.296172 -0.362222	</position>
+        <rotation>	1.709881 -1.565435 -0.046922	</rotation>
+        <scale>	3.016624 0.40084 3.016615	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	1.061858	</clipAngle>
+        <anchorShift>	-0.02	</anchorShift>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15048	</slotId>
+        <tags>	direction_right_to_left formfactor_rect1x4	</tags>
+        <position>	-1.384502 1.538285 -2.24577	</position>
+        <rotation>	-0.002138 -1.560407 -2.70685	</rotation>
+        <scale>	1.892507 0.857512 1.8925	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.727977	</clipAngle>
+        <verticalMirror>	true	</verticalMirror>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15049	</slotId>
+        <tags>	formfactor_rect1x4	</tags>
+        <position>	1.382534 1.52352 -2.239105	</position>
+        <rotation>	-0.002138 1.560406 2.717566	</rotation>
+        <scale>	1.892507 0.857512 1.8925	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.727977	</clipAngle>
+        <verticalMirror>	true	</verticalMirror>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15050	</slotId>
+        <tags>	direction_right_to_left formfactor_rect1x6	</tags>
+        <position>	-1.384502 1.538285 -2.24577	</position>
+        <rotation>	-0.002138 -1.560407 -2.70685	</rotation>
+        <scale>	1.892507 0.857512 1.8925	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.727977	</clipAngle>
+        <verticalMirror>	true	</verticalMirror>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15051	</slotId>
+        <tags>	formfactor_rect1x6 direction_left_to_right	</tags>
+        <position>	1.382572 1.538285 -2.24577	</position>
+        <rotation>	-0.002138 1.560406 2.717566	</rotation>
+        <scale>	1.892507 0.857511 1.8925	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.727977	</clipAngle>
+        <verticalMirror>	true	</verticalMirror>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15052	</slotId>
+        <tags>	direction_right_to_left formfactor_rect1x4	</tags>
+        <position>	-0.540691 1.943681 -3.338981	</position>
+        <rotation>	2.449496 -0.004263 -0.000739	</rotation>
+        <scale>	0.97149 0.26553 0.971485	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.727977	</clipAngle>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15053	</slotId>
+        <tags>	formfactor_rect1x4	</tags>
+        <position>	0.538761 1.943681 -3.338981	</position>
+        <rotation>	2.449496 -0.004263 -0.000739	</rotation>
+        <scale>	0.97149 0.26553 0.971485	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.727977	</clipAngle>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15054	</slotId>
+        <tags>	direction_right_to_left formfactor_rect1x3	</tags>
+        <position>	-0.540691 1.943681 -3.338981	</position>
+        <rotation>	2.391073 -0.004322 -0.000778	</rotation>
+        <scale>	0.97149 0.26553 0.971485	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.727977	</clipAngle>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15055	</slotId>
+        <tags>	formfactor_rect1x3	</tags>
+        <position>	0.538761 1.943681 -3.338981	</position>
+        <rotation>	2.391073 -0.004322 -0.000778	</rotation>
+        <scale>	0.97149 0.26553 0.971485	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.727977	</clipAngle>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15056	</slotId>
+        <tags>	direction_right_to_left formfactor_rect1x2	</tags>
+        <position>	-0.540691 1.94368 -3.33898	</position>
+        <rotation>	2.391073 -0.004322 -0.000778	</rotation>
+        <scale>	0.83451 0.421314 0.834506	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.727977	</clipAngle>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15057	</slotId>
+        <tags>	formfactor_rect1x2 direction_left_to_right	</tags>
+        <position>	0.538761 1.94368 -3.33898	</position>
+        <rotation>	2.391073 -0.004322 -0.000778	</rotation>
+        <scale>	0.83451 0.421314 0.834506	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.727977	</clipAngle>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15058	</slotId>
+        <tags>	direction_right_to_left formfactor_square	</tags>
+        <position>	-0.29878 1.943818 -3.338063	</position>
+        <rotation>	2.335759 -0.004384 -0.000822	</rotation>
+        <scale>	0.354137 0.413152 0.354135	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.727977	</clipAngle>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15059	</slotId>
+        <tags>	direction_left_to_right formfactor_square	</tags>
+        <position>	0.29685 1.943818 -3.338063	</position>
+        <rotation>	2.335759 -0.004384 -0.000822	</rotation>
+        <scale>	0.354137 0.413152 0.354135	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.727977	</clipAngle>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15060	</slotId>
+        <tags>	direction_right_to_left formfactor_square	</tags>
+        <position>	1.362352 1.060442 3.193773	</position>
+        <rotation>	0.493205 -0.006679 3.11044	</rotation>
+        <scale>	0.591648 0.406978 0.591648	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.558331	</clipAngle>
+        <anchorShift>	0.15	</anchorShift>
+      </slot>
+      <slot>
+        <slotType>	projectionDecal	</slotType>
+        <slotId>	15061	</slotId>
+        <tags>	direction_left_to_right formfactor_square	</tags>
+        <position>	-1.364258 1.060442 3.193773	</position>
+        <rotation>	0.49321 0.004356 3.110854	</rotation>
+        <scale>	0.591648 0.406978 0.591647	</scale>
+        <showOn>	16	</showOn>
+        <clipAngle>	0.558331	</clipAngle>
+        <anchorShift>	0.15	</anchorShift>
+      </slot>
+    </customizationSlots>
+    <customization>
+      <customizableVehicleAreas>
+        <paint>	HULL	</paint>
+        <camouflage>	HULL	</camouflage>
+      </customizableVehicleAreas>
+    </customization>
+    <hangarShadowTexture>	vehicles/russian/R252_Object_430_IT/R252_Object_430_IT_HangarShadowMap.dds	</hangarShadowTexture>
+    <camouflage>
+      <density>	50.945366 50.997791	</density>
+      <aoTextureSize>	512 512	</aoTextureSize>
+    </camouflage>
+  </hull>
+  <chassis>
+    <Chassis_R252_Object_430_IT>
+      <userString>	#ussr_vehicles:Chassis_R252_Object_430_IT	</userString>
+      <tags></tags>
+      <level>	11	</level>
+      <notInShop>	true	</notInShop>
+      <price>	112500	</price>
+      <weight>	8000	</weight>
+      <terrainResistance>	1.3 1.7 2.5	</terrainResistance>
+      <brakeForce>	37500	</brakeForce>
+      <rotationIsAroundCenter>	true	</rotationIsAroundCenter>
+      <rotationSpeed>	30	</rotationSpeed>
+      <shotDispersionFactors>
+        <vehicleMovement>	0.14	</vehicleMovement>
+        <vehicleRotation>	0.14	</vehicleRotation>
+      </shotDispersionFactors>
+      <bulkHealthFactor>	3.0	</bulkHealthFactor>
+      <maxHealth>	350	</maxHealth>
+      <maxRegenHealth>	260	</maxRegenHealth>
+      <repairCost>	5.0	</repairCost>
+      <armor>
+        <leftTrack>	20	</leftTrack>
+        <rightTrack>	20	</rightTrack>
+      </armor>
+      <models>
+        <undamaged>	vehicles/russian/R252_Object_430_IT/normal/lod0/Chassis.model	</undamaged>
+        <destroyed>	vehicles/russian/R252_Object_430_IT/crash/lod0/Chassis.model	</destroyed>
+        <exploded>	vehicles/russian/R252_Object_430_IT/crash/lod0/Chassis.model	</exploded>
+      </models>
+      <traces>
+        <lodDist>	MEDIUM	</lodDist>
+        <activePostmortem>	false	</activePostmortem>
+        <tracesParams>
+          <trackPairIdx>	0	</trackPairIdx>
+          <bufferPrefs>	mediumTank	</bufferPrefs>
+          <textureSet>	ussr_01	</textureSet>
+          <size>	1.2 0.7	</size>
+          <offset>	0 0	</offset>
+          <centerOffsetFactor>	1 1	</centerOffsetFactor>
+        </tracesParams>
+      </traces>
+      <tracks>
+        <lodDist>	MEDIUM_TRACK	</lodDist>
+        <trackPair>
+          <trackPairIdx>	0	</trackPairIdx>
+          <leftMaterial>	track_mat_L_skinned	</leftMaterial>
+          <rightMaterial>	track_mat_R_skinned	</rightMaterial>
+          <textureScale>	-2	</textureScale>
+          <trackDebris>
+            <isLeft>	true	</isLeft>
+            <destructionEffect></destructionEffect>
+            <physicalParams>
+              <renderModelOffset>	-0.020165	</renderModelOffset>
+              <interpolationsCount>	1	</interpolationsCount>
+              <lengthwiseSpringLength>	0.078269	</lengthwiseSpringLength>
+              <widthwiseSpringLength>	0.549693	</widthwiseSpringLength>
+              <hingeJointStiffness>	1739.557617	</hingeJointStiffness>
+              <torsionStiffnessStep>	7	</torsionStiffnessStep>
+              <wheelGroups>
+                <wheelGroup>
+                  <wheelName>	WD_L6	</wheelName>
+                  <groupRadius>	0.283085	</groupRadius>
+                  <groupInnerOffset>	0.395011	</groupInnerOffset>
+                  <groupOuterOffset>	-0.295011	</groupOuterOffset>
+                </wheelGroup>
+                <wheelGroup>
+                  <wheelName>	W_L6	</wheelName>
+                  <wheelName>	W_L5	</wheelName>
+                  <wheelName>	W_L4	</wheelName>
+                  <wheelName>	W_L3	</wheelName>
+                  <wheelName>	W_L2	</wheelName>
+                  <wheelName>	W_L1	</wheelName>
+                  <wheelName>	W_L0	</wheelName>
+                  <groupRadius>	0.278836	</groupRadius>
+                  <groupInnerOffset>	0.395011	</groupInnerOffset>
+                  <groupOuterOffset>	-0.295011	</groupOuterOffset>
+                </wheelGroup>
+                <wheelGroup>
+                  <wheelName>	WD_L5	</wheelName>
+                  <wheelName>	WD_L4	</wheelName>
+                  <wheelName>	WD_L3	</wheelName>
+                  <wheelName>	WD_L2	</wheelName>
+                  <wheelName>	WD_L1	</wheelName>
+                  <groupRadius>	0.116564	</groupRadius>
+                  <groupInnerOffset>	0.395011	</groupInnerOffset>
+                  <groupOuterOffset>	-0.295011	</groupOuterOffset>
+                </wheelGroup>
+                <wheelGroup>
+                  <wheelName>	WD_L0	</wheelName>
+                  <groupRadius>	0.280419	</groupRadius>
+                  <groupInnerOffset>	0.395011	</groupInnerOffset>
+                  <groupOuterOffset>	-0.295011	</groupOuterOffset>
+                </wheelGroup>
+              </wheelGroups>
+              <hullCollider>
+                <boxCollider>
+                  <row0>	2.109220 0.000000 0.000000	</row0>
+                  <row1>	0.000000 1.902321 0.000000	</row1>
+                  <row2>	0.000000 0.000000 6.932212	</row2>
+                  <row3>	0.000000 1.350846 0.030227	</row3>
+                </boxCollider>
+                <boxCollider>
+                  <row0>	3.389266 0.000000 0.000000	</row0>
+                  <row1>	0.000000 0.300000 0.000000	</row1>
+                  <row2>	0.000000 0.000000 6.405797	</row2>
+                  <row3>	-0.000015 1.216310 0.043030	</row3>
+                </boxCollider>
+                <boxCollider>
+                  <row0>	0.752651 0.000000 0.000000	</row0>
+                  <row1>	0.000000 0.237254 0.183604	</row1>
+                  <row2>	0.000000 -0.382407 0.494149	</row2>
+                  <row3>	-1.327590 1.138342 3.353291	</row3>
+                </boxCollider>
+                <boxCollider>
+                  <row0>	0.752651 0.000000 0.000000	</row0>
+                  <row1>	0.000000 0.207174 -0.216976	</row1>
+                  <row2>	0.000000 0.451915 0.431499	</row2>
+                  <row3>	-1.327590 1.084738 -3.268572	</row3>
+                </boxCollider>
+                <boxCollider>
+                  <row0>	0.300000 0.000000 0.000000	</row0>
+                  <row1>	0.000000 0.645087 0.000000	</row1>
+                  <row2>	0.000000 0.000000 6.874849	</row2>
+                  <row3>	-1.844447 1.163612 -0.000014	</row3>
+                </boxCollider>
+              </hullCollider>
+            </physicalParams>
+          </trackDebris>
+          <trackDebris>
+            <isLeft>	false	</isLeft>
+            <destructionEffect></destructionEffect>
+            <physicalParams>
+              <renderModelOffset>	-0.020172	</renderModelOffset>
+              <interpolationsCount>	1	</interpolationsCount>
+              <lengthwiseSpringLength>	0.078269	</lengthwiseSpringLength>
+              <widthwiseSpringLength>	0.549679	</widthwiseSpringLength>
+              <hingeJointStiffness>	1739.559814	</hingeJointStiffness>
+              <torsionStiffnessStep>	7	</torsionStiffnessStep>
+              <wheelGroups>
+                <wheelGroup>
+                  <wheelName>	WD_R6	</wheelName>
+                  <groupRadius>	0.283085	</groupRadius>
+                  <groupInnerOffset>	-0.395011	</groupInnerOffset>
+                  <groupOuterOffset>	0.295011	</groupOuterOffset>
+                </wheelGroup>
+                <wheelGroup>
+                  <wheelName>	W_R6	</wheelName>
+                  <wheelName>	W_R5	</wheelName>
+                  <wheelName>	W_R4	</wheelName>
+                  <wheelName>	W_R3	</wheelName>
+                  <wheelName>	W_R2	</wheelName>
+                  <wheelName>	W_R1	</wheelName>
+                  <wheelName>	W_R0	</wheelName>
+                  <groupRadius>	0.278836	</groupRadius>
+                  <groupInnerOffset>	-0.395011	</groupInnerOffset>
+                  <groupOuterOffset>	0.295011	</groupOuterOffset>
+                </wheelGroup>
+                <wheelGroup>
+                  <wheelName>	WD_R5	</wheelName>
+                  <wheelName>	WD_R4	</wheelName>
+                  <wheelName>	WD_R3	</wheelName>
+                  <wheelName>	WD_R2	</wheelName>
+                  <wheelName>	WD_R1	</wheelName>
+                  <groupRadius>	0.116564	</groupRadius>
+                  <groupInnerOffset>	-0.395011	</groupInnerOffset>
+                  <groupOuterOffset>	0.295011	</groupOuterOffset>
+                </wheelGroup>
+                <wheelGroup>
+                  <wheelName>	WD_R0	</wheelName>
+                  <groupRadius>	0.280419	</groupRadius>
+                  <groupInnerOffset>	-0.395011	</groupInnerOffset>
+                  <groupOuterOffset>	0.295011	</groupOuterOffset>
+                </wheelGroup>
+              </wheelGroups>
+              <hullCollider>
+                <boxCollider>
+                  <row0>	2.109220 0.000000 0.000000	</row0>
+                  <row1>	0.000000 1.902321 0.000000	</row1>
+                  <row2>	0.000000 0.000000 6.601511	</row2>
+                  <row3>	0.000000 1.350845 0.030226	</row3>
+                </boxCollider>
+                <boxCollider>
+                  <row0>	3.389266 0.000000 0.000000	</row0>
+                  <row1>	0.000000 0.300000 0.000000	</row1>
+                  <row2>	0.000000 0.000000 5.526550	</row2>
+                  <row3>	0.000000 1.216000 0.043042	</row3>
+                </boxCollider>
+                <boxCollider>
+                  <row0>	0.752651 0.000000 0.000000	</row0>
+                  <row1>	0.000000 0.237254 0.183604	</row1>
+                  <row2>	0.000000 -0.382407 0.494149	</row2>
+                  <row3>	1.328000 1.138340 3.353290	</row3>
+                </boxCollider>
+                <boxCollider>
+                  <row0>	0.752651 0.000000 0.000000	</row0>
+                  <row1>	0.000000 0.207174 -0.216976	</row1>
+                  <row2>	0.000000 0.451915 0.431499	</row2>
+                  <row3>	1.328000 1.084740 -3.268570	</row3>
+                </boxCollider>
+                <boxCollider>
+                  <row0>	0.300000 0.000000 0.000000	</row0>
+                  <row1>	0.000000 0.645087 0.000000	</row1>
+                  <row2>	0.000000 0.000000 6.874850	</row2>
+                  <row3>	1.844000 1.163610 -0.000014	</row3>
+                </boxCollider>
+              </hullCollider>
+            </physicalParams>
+          </trackDebris>
+        </trackPair>
+      </tracks>
+      <AODecals>
+        <decal>
+          <transform>
+            <row0>	4.982920 0.000000 0.000000	</row0>
+            <row1>	0.000000 2.845416 0.000000	</row1>
+            <row2>	0.000000 0.000000 8.479034	</row2>
+            <row3>	0.000000 0.000000 0.000000	</row3>
+          </transform>
+        </decal>
+      </AODecals>
+      <hullAiming>
+        <audio>
+          <lodDist>	MEDIUM	</lodDist>
+          <angleLimitValue>	5.0	</angleLimitValue>
+          <sounds>
+            <upStart>
+              <underLimitSounds>
+                <wwsoundPC>	tangage_gidro_small_angle_up_start_PC	</wwsoundPC>
+                <wwsoundNPC>	tangage_gidro_small_angle_up_start_NPC	</wwsoundNPC>
+              </underLimitSounds>
+              <overLimitSounds>
+                <wwsoundPC>	tangage_gidro_high_angle_up_start_PC	</wwsoundPC>
+                <wwsoundNPC>	tangage_gidro_high_angle_up_start_NPC	</wwsoundNPC>
+              </overLimitSounds>
+            </upStart>
+            <upStop>
+              <underLimitSounds>
+                <wwsoundPC>	tangage_gidro_small_angle_up_stop_PC	</wwsoundPC>
+                <wwsoundNPC>	tangage_gidro_small_angle_up_stop_NPC	</wwsoundNPC>
+              </underLimitSounds>
+              <overLimitSounds>
+                <wwsoundPC>	tangage_gidro_high_angle_up_stop_PC	</wwsoundPC>
+                <wwsoundNPC>	tangage_gidro_high_angle_up_stop_NPC	</wwsoundNPC>
+              </overLimitSounds>
+            </upStop>
+            <downStart>
+              <underLimitSounds>
+                <wwsoundPC>	tangage_gidro_small_angle_down_start_PC	</wwsoundPC>
+                <wwsoundNPC>	tangage_gidro_small_angle_down_start_NPC	</wwsoundNPC>
+              </underLimitSounds>
+              <overLimitSounds>
+                <wwsoundPC>	tangage_gidro_high_angle_down_start_PC	</wwsoundPC>
+                <wwsoundNPC>	tangage_gidro_high_angle_down_start_NPC	</wwsoundNPC>
+              </overLimitSounds>
+            </downStart>
+            <downStop>
+              <underLimitSounds>
+                <wwsoundPC>	tangage_gidro_small_angle_down_stop_PC	</wwsoundPC>
+                <wwsoundNPC>	tangage_gidro_small_angle_down_stop_NPC	</wwsoundNPC>
+              </underLimitSounds>
+              <overLimitSounds>
+                <wwsoundPC>	tangage_gidro_high_angle_down_stop_PC	</wwsoundPC>
+                <wwsoundNPC>	tangage_gidro_high_angle_down_stop_NPC	</wwsoundNPC>
+              </overLimitSounds>
+            </downStop>
+          </sounds>
+        </audio>
+      </hullAiming>
+      <leveredSuspension>
+        <lodSettings>
+          <maxLodDistance>	LEVERED_SUSPENSION	</maxLodDistance>
+          <maxPriority>	15	</maxPriority>
+        </lodSettings>
+        <lever>
+          <startNode>	Lever_Start_L0	</startNode>
+          <jointNode>	Lever_Joint_L0	</jointNode>
+          <trackNode>	Track_L0	</trackNode>
+          <limits>	173.600006 140.399994	</limits>
+        </lever>
+        <lever>
+          <startNode>	Lever_Start_R0	</startNode>
+          <jointNode>	Lever_Joint_R0	</jointNode>
+          <trackNode>	Track_R0	</trackNode>
+          <limits>	173.600006 140.399994	</limits>
+        </lever>
+        <lever>
+          <startNode>	Lever_Start_L1	</startNode>
+          <jointNode>	Lever_Joint_L1	</jointNode>
+          <trackNode>	Track_L1	</trackNode>
+          <limits>	180 140.399994	</limits>
+        </lever>
+        <lever>
+          <startNode>	Lever_Start_R1	</startNode>
+          <jointNode>	Lever_Joint_R1	</jointNode>
+          <trackNode>	Track_R1	</trackNode>
+          <limits>	180 140.399994	</limits>
+        </lever>
+        <lever>
+          <startNode>	Lever_Start_L2	</startNode>
+          <jointNode>	Lever_Joint_L2	</jointNode>
+          <trackNode>	Track_L2	</trackNode>
+          <limits>	170.199997 140	</limits>
+        </lever>
+        <lever>
+          <startNode>	Lever_Start_R2	</startNode>
+          <jointNode>	Lever_Joint_R2	</jointNode>
+          <trackNode>	Track_R2	</trackNode>
+          <limits>	170.199997 140	</limits>
+        </lever>
+        <lever>
+          <startNode>	Lever_Start_L3	</startNode>
+          <jointNode>	Lever_Joint_L3	</jointNode>
+          <trackNode>	Track_L3	</trackNode>
+          <limits>	170.199997 140	</limits>
+        </lever>
+        <lever>
+          <startNode>	Lever_Start_R3	</startNode>
+          <jointNode>	Lever_Joint_R3	</jointNode>
+          <trackNode>	Track_R3	</trackNode>
+          <limits>	170.199997 140	</limits>
+        </lever>
+        <lever>
+          <startNode>	Lever_Start_L4	</startNode>
+          <jointNode>	Lever_Joint_L4	</jointNode>
+          <trackNode>	Track_L4	</trackNode>
+          <limits>	170.199997 140	</limits>
+        </lever>
+        <lever>
+          <startNode>	Lever_Start_R4	</startNode>
+          <jointNode>	Lever_Joint_R4	</jointNode>
+          <trackNode>	Track_R4	</trackNode>
+          <limits>	170.199997 140	</limits>
+        </lever>
+        <lever>
+          <startNode>	Lever_Start_L5	</startNode>
+          <jointNode>	Lever_Joint_L5	</jointNode>
+          <trackNode>	Track_L5	</trackNode>
+          <limits>	170.199997 140	</limits>
+        </lever>
+        <lever>
+          <startNode>	Lever_Start_R5	</startNode>
+          <jointNode>	Lever_Joint_R5	</jointNode>
+          <trackNode>	Track_R5	</trackNode>
+          <limits>	170.199997 140	</limits>
+        </lever>
+        <lever>
+          <startNode>	Lever_Start_L6	</startNode>
+          <jointNode>	Lever_Joint_L6	</jointNode>
+          <trackNode>	Track_L6	</trackNode>
+          <limits>	170.199997 140	</limits>
+        </lever>
+        <lever>
+          <startNode>	Lever_Start_R6	</startNode>
+          <jointNode>	Lever_Joint_R6	</jointNode>
+          <trackNode>	Track_R6	</trackNode>
+          <limits>	170.199997 140	</limits>
+        </lever>
+      </leveredSuspension>
+      <wheels>
+        <lodDist>	MEDIUM	</lodDist>
+        <wheel>
+          <isLeft>	true	</isLeft>
+          <name>	WD_L0	</name>
+          <geometry>
+            <radius>	0.278806	</radius>
+          </geometry>
+          <isLeading>	true	</isLeading>
+          <trackPairIdx>	0	</trackPairIdx>
+          <syncAngle>	30	</syncAngle>
+        </wheel>
+        <group>
+          <isLeft>	true	</isLeft>
+          <template>	WD_L	</template>
+          <geometry>
+            <radius>	0.113163	</radius>
+          </geometry>
+          <startIndex>	1	</startIndex>
+          <count>	5	</count>
+          <trackPairIdx>	0	</trackPairIdx>
+        </group>
+        <wheel>
+          <isLeft>	true	</isLeft>
+          <name>	WD_L6	</name>
+          <geometry>
+            <radius>	0.341490	</radius>
+          </geometry>
+          <isLeading>	true	</isLeading>
+          <trackPairIdx>	0	</trackPairIdx>
+          <syncAngle>	30	</syncAngle>
+        </wheel>
+        <group>
+          <isLeft>	true	</isLeft>
+          <template>	W_L	</template>
+          <geometry>
+            <radius>	0.278836	</radius>
+          </geometry>
+          <startIndex>	0	</startIndex>
+          <count>	6	</count>
+          <trackPairIdx>	0	</trackPairIdx>
+        </group>
+        <wheel>
+          <isLeft>	true	</isLeft>
+          <name>	W_L6	</name>
+          <geometry>
+            <radius>	0.278836	</radius>
+          </geometry>
+          <trackPairIdx>	0	</trackPairIdx>
+          <syncAngle>	30	</syncAngle>
+        </wheel>
+        <wheel>
+          <isLeft>	false	</isLeft>
+          <name>	WD_R0	</name>
+          <geometry>
+            <radius>	0.278806	</radius>
+          </geometry>
+          <isLeading>	true	</isLeading>
+          <trackPairIdx>	0	</trackPairIdx>
+          <syncAngle>	30	</syncAngle>
+        </wheel>
+        <group>
+          <isLeft>	false	</isLeft>
+          <template>	WD_R	</template>
+          <geometry>
+            <radius>	0.113163	</radius>
+          </geometry>
+          <startIndex>	1	</startIndex>
+          <count>	5	</count>
+          <trackPairIdx>	0	</trackPairIdx>
+        </group>
+        <wheel>
+          <isLeft>	false	</isLeft>
+          <name>	WD_R6	</name>
+          <geometry>
+            <radius>	0.341490	</radius>
+          </geometry>
+          <isLeading>	true	</isLeading>
+          <trackPairIdx>	0	</trackPairIdx>
+          <syncAngle>	30	</syncAngle>
+        </wheel>
+        <group>
+          <isLeft>	false	</isLeft>
+          <template>	W_R	</template>
+          <geometry>
+            <radius>	0.278836	</radius>
+          </geometry>
+          <startIndex>	0	</startIndex>
+          <count>	6	</count>
+          <trackPairIdx>	0	</trackPairIdx>
+        </group>
+        <wheel>
+          <isLeft>	false	</isLeft>
+          <name>	W_R6	</name>
+          <geometry>
+            <radius>	0.278836	</radius>
+          </geometry>
+          <trackPairIdx>	0	</trackPairIdx>
+          <syncAngle>	30	</syncAngle>
+        </wheel>
+      </wheels>
+      <drivingWheels>	WD_L0 WD_L6	</drivingWheels>
+      <effects>
+        <lodDist>	MEDIUM	</lodDist>
+        <mud>	largeTankMud	</mud>
+      </effects>
+      <wwsoundPC>	treads_type_pc	</wwsoundPC>
+      <wwsoundNPC>	trds_med_npc	</wwsoundNPC>
+      <hullPosition>	0.000000 0.936045 0.000000	</hullPosition>
+      <customizationSlots>
+        <slot>
+          <slotType>	paint	</slotType>
+          <slotId>	21000	</slotId>
+          <anchorPosition>	-1.564778 0.574468 0.001032	</anchorPosition>
+          <anchorDirection>	0 1 0	</anchorDirection>
+        </slot>
+        <slot>
+          <slotType>	style	</slotType>
+          <slotId>	29000	</slotId>
+          <anchorPosition>	0.000025 2.112792 -0.979366	</anchorPosition>
+          <anchorDirection>	0 1 0	</anchorDirection>
+        </slot>
+      </customizationSlots>
+      <customization>
+        <customizableVehicleAreas>
+          <paint>	CHASSIS	</paint>
+          <camouflage></camouflage>
+        </customizableVehicleAreas>
+      </customization>
+      <hitTester>
+        <trackPairIdx>	0	</trackPairIdx>
+        <collisionModelServer>	vehicles/russian/R252_Object_430_IT/collision/Chassis.model	</collisionModelServer>
+        <collisionModelClient>	vehicles/russian/R252_Object_430_IT/collision_client/Chassis.model	</collisionModelClient>
+      </hitTester>
+      <topRightCarryingPoint>	1.399565 2.296966	</topRightCarryingPoint>
+      <maxClimbAngle>	25	</maxClimbAngle>
+      <navmeshGirth>	6.0	</navmeshGirth>
+      <trackNodes>
+        <trackPair>
+          <trackPairIdx>	0	</trackPairIdx>
+          <trackThickness>	0	</trackThickness>
+          <maxAmplitude>	0.01	</maxAmplitude>
+          <maxOffset>	0.01	</maxOffset>
+          <gravity>	-9.8	</gravity>
+          <damping>	2	</damping>
+          <enable>	true	</enable>
+          <linkBones>	false	</linkBones>
+          <elasticity>	1100	</elasticity>
+          <node>
+            <isLeft>	true	</isLeft>
+            <name>	Track_VD_L0	</name>
+            <forwardElastK>	0.5	</forwardElastK>
+            <trackPairIdx>	0	</trackPairIdx>
+          </node>
+          <node>
+            <isLeft>	true	</isLeft>
+            <name>	Track_VD_L1	</name>
+            <trackPairIdx>	0	</trackPairIdx>
+          </node>
+          <node>
+            <isLeft>	false	</isLeft>
+            <name>	Track_VD_R0	</name>
+            <trackPairIdx>	0	</trackPairIdx>
+          </node>
+          <node>
+            <isLeft>	false	</isLeft>
+            <name>	Track_VD_R1	</name>
+            <trackPairIdx>	0	</trackPairIdx>
+          </node>
+          <node>
+            <isLeft>	true	</isLeft>
+            <name>	Track_VT_L0	</name>
+            <trackPairIdx>	0	</trackPairIdx>
+          </node>
+          <node>
+            <isLeft>	true	</isLeft>
+            <name>	Track_VT_L1	</name>
+            <trackPairIdx>	0	</trackPairIdx>
+          </node>
+          <node>
+            <isLeft>	true	</isLeft>
+            <name>	Track_VT_L2	</name>
+            <trackPairIdx>	0	</trackPairIdx>
+          </node>
+          <node>
+            <isLeft>	true	</isLeft>
+            <name>	Track_VT_L3	</name>
+            <trackPairIdx>	0	</trackPairIdx>
+          </node>
+          <node>
+            <isLeft>	true	</isLeft>
+            <name>	Track_VT_L4	</name>
+            <trackPairIdx>	0	</trackPairIdx>
+          </node>
+          <node>
+            <isLeft>	true	</isLeft>
+            <name>	Track_VT_L5	</name>
+            <trackPairIdx>	0	</trackPairIdx>
+          </node>
+          <node>
+            <isLeft>	false	</isLeft>
+            <name>	Track_VT_R0	</name>
+            <trackPairIdx>	0	</trackPairIdx>
+          </node>
+          <node>
+            <isLeft>	false	</isLeft>
+            <name>	Track_VT_R1	</name>
+            <trackPairIdx>	0	</trackPairIdx>
+          </node>
+          <node>
+            <isLeft>	false	</isLeft>
+            <name>	Track_VT_R2	</name>
+            <trackPairIdx>	0	</trackPairIdx>
+          </node>
+          <node>
+            <isLeft>	false	</isLeft>
+            <name>	Track_VT_R3	</name>
+            <trackPairIdx>	0	</trackPairIdx>
+          </node>
+          <node>
+            <isLeft>	false	</isLeft>
+            <name>	Track_VT_R4	</name>
+            <trackPairIdx>	0	</trackPairIdx>
+          </node>
+          <node>
+            <isLeft>	false	</isLeft>
+            <name>	Track_VT_R5	</name>
+            <trackPairIdx>	0	</trackPairIdx>
+          </node>
+        </trackPair>
+      </trackNodes>
+      <groundNodes>
+        <node>
+          <name>	Track_L0	</name>
+          <collisionSamplesCount>	1	</collisionSamplesCount>
+          <isLeft>	true	</isLeft>
+          <minOffset>	-0.05	</minOffset>
+          <maxOffset>	0.3	</maxOffset>
+          <trackPairIdx>	0	</trackPairIdx>
+        </node>
+        <node>
+          <name>	Track_L1	</name>
+          <collisionSamplesCount>	1	</collisionSamplesCount>
+          <isLeft>	true	</isLeft>
+          <minOffset>	-0.05	</minOffset>
+          <maxOffset>	0.3	</maxOffset>
+          <trackPairIdx>	0	</trackPairIdx>
+        </node>
+        <node>
+          <name>	Track_L2	</name>
+          <collisionSamplesCount>	1	</collisionSamplesCount>
+          <isLeft>	true	</isLeft>
+          <minOffset>	-0.05	</minOffset>
+          <maxOffset>	0.3	</maxOffset>
+          <trackPairIdx>	0	</trackPairIdx>
+        </node>
+        <node>
+          <name>	Track_L3	</name>
+          <collisionSamplesCount>	1	</collisionSamplesCount>
+          <isLeft>	true	</isLeft>
+          <minOffset>	-0.05	</minOffset>
+          <maxOffset>	0.3	</maxOffset>
+          <trackPairIdx>	0	</trackPairIdx>
+        </node>
+        <node>
+          <name>	Track_L4	</name>
+          <collisionSamplesCount>	1	</collisionSamplesCount>
+          <isLeft>	true	</isLeft>
+          <minOffset>	-0.05	</minOffset>
+          <maxOffset>	0.3	</maxOffset>
+          <trackPairIdx>	0	</trackPairIdx>
+        </node>
+        <node>
+          <name>	Track_L5	</name>
+          <collisionSamplesCount>	1	</collisionSamplesCount>
+          <isLeft>	true	</isLeft>
+          <minOffset>	-0.05	</minOffset>
+          <maxOffset>	0.3	</maxOffset>
+          <trackPairIdx>	0	</trackPairIdx>
+        </node>
+        <node>
+          <name>	Track_L6	</name>
+          <collisionSamplesCount>	1	</collisionSamplesCount>
+          <isLeft>	true	</isLeft>
+          <minOffset>	-0.05	</minOffset>
+          <maxOffset>	0.3	</maxOffset>
+          <trackPairIdx>	0	</trackPairIdx>
+        </node>
+        <node>
+          <name>	Track_R0	</name>
+          <collisionSamplesCount>	1	</collisionSamplesCount>
+          <isLeft>	false	</isLeft>
+          <minOffset>	-0.05	</minOffset>
+          <maxOffset>	0.3	</maxOffset>
+          <trackPairIdx>	0	</trackPairIdx>
+        </node>
+        <node>
+          <name>	Track_R1	</name>
+          <collisionSamplesCount>	1	</collisionSamplesCount>
+          <isLeft>	false	</isLeft>
+          <minOffset>	-0.05	</minOffset>
+          <maxOffset>	0.3	</maxOffset>
+          <trackPairIdx>	0	</trackPairIdx>
+        </node>
+        <node>
+          <name>	Track_R2	</name>
+          <collisionSamplesCount>	1	</collisionSamplesCount>
+          <isLeft>	false	</isLeft>
+          <minOffset>	-0.05	</minOffset>
+          <maxOffset>	0.3	</maxOffset>
+          <trackPairIdx>	0	</trackPairIdx>
+        </node>
+        <node>
+          <name>	Track_R3	</name>
+          <collisionSamplesCount>	1	</collisionSamplesCount>
+          <isLeft>	false	</isLeft>
+          <minOffset>	-0.05	</minOffset>
+          <maxOffset>	0.3	</maxOffset>
+          <trackPairIdx>	0	</trackPairIdx>
+        </node>
+        <node>
+          <name>	Track_R4	</name>
+          <collisionSamplesCount>	1	</collisionSamplesCount>
+          <isLeft>	false	</isLeft>
+          <minOffset>	-0.05	</minOffset>
+          <maxOffset>	0.3	</maxOffset>
+          <trackPairIdx>	0	</trackPairIdx>
+        </node>
+        <node>
+          <name>	Track_R5	</name>
+          <collisionSamplesCount>	1	</collisionSamplesCount>
+          <isLeft>	false	</isLeft>
+          <minOffset>	-0.05	</minOffset>
+          <maxOffset>	0.3	</maxOffset>
+          <trackPairIdx>	0	</trackPairIdx>
+        </node>
+        <node>
+          <name>	Track_R6	</name>
+          <collisionSamplesCount>	1	</collisionSamplesCount>
+          <isLeft>	false	</isLeft>
+          <minOffset>	-0.05	</minOffset>
+          <maxOffset>	0.3	</maxOffset>
+          <trackPairIdx>	0	</trackPairIdx>
+        </node>
+      </groundNodes>
+      <physicalTracks>
+        <left>
+          <trackPairIdx>	0	</trackPairIdx>
+          <segmentsCount>	176	</segmentsCount>
+          <segmentsOuterThickness>	0.04033	</segmentsOuterThickness>
+          <segmentsInnerThickness>	0	</segmentsInnerThickness>
+          <segmentsPlaneOffset>	-1.4	</segmentsPlaneOffset>
+          <mainSegment>
+            <model>	vehicles/russian/R252_Object_430_IT/track/segment1.model	</model>
+            <length>	0.069912	</length>
+          </mainSegment>
+          <secSegment>
+            <model>	vehicles/russian/R252_Object_430_IT/track/segment2.model	</model>
+            <length>	0.06985	</length>
+          </secSegment>
+          <springsLength>
+            <backwardMovement>
+              <back>	0.079384	</back>
+              <top>	0.07	</top>
+              <front>	0.075087	</front>
+              <bottom>	0.051448	</bottom>
+            </backwardMovement>
+            <forwardMovement>
+              <back>	0.075087	</back>
+              <top>	0.075	</top>
+              <front>	0.079775	</front>
+              <bottom>	0.051448	</bottom>
+            </forwardMovement>
+          </springsLength>
+          <bottomWheels>
+            <wheel>	WD_L6	</wheel>
+            <wheel>	W_L6	</wheel>
+            <wheel>	W_L5	</wheel>
+            <wheel>	W_L4	</wheel>
+            <wheel>	W_L3	</wheel>
+            <wheel>	W_L2	</wheel>
+            <wheel>	W_L1	</wheel>
+            <wheel>	W_L0	</wheel>
+            <wheel>	WD_L0	</wheel>
+          </bottomWheels>
+          <snapWheels>
+            <topFront>
+              <wheelName>	WD_L0	</wheelName>
+              <basePos>	2.991069 0.760739	</basePos>
+              <shiftVec>	0.274387 0.057845	</shiftVec>
+              <jointIdx>	16	</jointIdx>
+            </topFront>
+            <topBack>
+              <wheelName>	WD_L6	</wheelName>
+              <basePos>	-2.89893 0.75974	</basePos>
+              <shiftVec>	-0.279866 0.042569	</shiftVec>
+              <jointIdx>	101	</jointIdx>
+            </topBack>
+            <bottomBack>
+              <wheelName>	W_L6	</wheelName>
+              <basePos>	-2.299583 0.337791	</basePos>
+              <shiftVec>	0.031596 -0.296924	</shiftVec>
+              <jointIdx>	117	</jointIdx>
+            </bottomBack>
+            <bottomFront>
+              <wheelName>	W_L0	</wheelName>
+              <basePos>	2.302417 0.337791	</basePos>
+              <shiftVec>	0.054781 -0.291827	</shiftVec>
+              <jointIdx>	0	</jointIdx>
+            </bottomFront>
+          </snapWheels>
+          <radiusOverrides>
+            <wheel>
+              <name>	WD_L6	</name>
+              <radius>	0.281702	</radius>
+            </wheel>
+            <wheel>
+              <name>	WD_L0	</name>
+              <radius>	0.279022	</radius>
+            </wheel>
+          </radiusOverrides>
+          <teethSyncs>
+            <syncWithMainModel>	true	</syncWithMainModel>
+            <segmentSyncPivotOffset>	0	</segmentSyncPivotOffset>
+            <sync>
+              <name>	WD_L6	</name>
+              <startAngle>	3.035293	</startAngle>
+              <teethCount>	12	</teethCount>
+            </sync>
+            <sync>
+              <name>	WD_L0	</name>
+              <startAngle>	0.068394	</startAngle>
+              <teethCount>	12	</teethCount>
+            </sync>
+          </teethSyncs>
+          <collisionHull>
+            <top>
+              <part>
+                <xStart>	-2.714029	</xStart>
+                <xStep>	0.034956	</xStep>
+                <ySamples>	1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288	</ySamples>
+              </part>
+            </top>
+          </collisionHull>
+          <sourceCollisionHullPoints>
+            <top>
+              <range>
+                <point>	-1.53963 1.19524 -2.71172	</point>
+                <point>	-1.53963 1.19524 -2.67674	</point>
+                <point>	-1.53963 1.19524 -2.64176	</point>
+                <point>	-1.53963 1.19524 -2.60677	</point>
+                <point>	-1.53963 1.19524 -2.57179	</point>
+                <point>	-1.53963 1.19524 -2.53681	</point>
+                <point>	-1.53963 1.19524 -2.50183	</point>
+                <point>	-1.53963 1.19524 -2.46684	</point>
+                <point>	-1.53963 1.19524 -2.43186	</point>
+                <point>	-1.53963 1.19524 -2.39688	</point>
+                <point>	-1.53963 1.19524 -2.3619	</point>
+                <point>	-1.53963 1.19524 -2.32691	</point>
+                <point>	-1.53963 1.19524 -2.29193	</point>
+                <point>	-1.53963 1.19524 -2.25695	</point>
+                <point>	-1.53963 1.19524 -2.22196	</point>
+                <point>	-1.53963 1.19524 -2.18698	</point>
+                <point>	-1.53963 1.19524 -2.152	</point>
+                <point>	-1.53963 1.19524 -2.11702	</point>
+                <point>	-1.53963 1.19524 -2.08203	</point>
+                <point>	-1.53963 1.19524 -2.04705	</point>
+                <point>	-1.53963 1.19524 -2.01207	</point>
+                <point>	-1.53963 1.19524 -1.97709	</point>
+                <point>	-1.53963 1.19524 -1.9421	</point>
+                <point>	-1.53963 1.19524 -1.90712	</point>
+                <point>	-1.53963 1.19524 -1.87214	</point>
+                <point>	-1.53963 1.19524 -1.83715	</point>
+                <point>	-1.53963 1.19524 -1.80217	</point>
+                <point>	-1.53963 1.19524 -1.76719	</point>
+                <point>	-1.53963 1.19524 -1.73221	</point>
+                <point>	-1.53963 1.19524 -1.69722	</point>
+                <point>	-1.53963 1.19524 -1.66224	</point>
+                <point>	-1.53963 1.19524 -1.62726	</point>
+                <point>	-1.53963 1.19524 -1.59228	</point>
+                <point>	-1.53963 1.19524 -1.55729	</point>
+                <point>	-1.53963 1.19524 -1.52231	</point>
+                <point>	-1.53963 1.19524 -1.48733	</point>
+                <point>	-1.53963 1.19524 -1.45235	</point>
+                <point>	-1.53963 1.19524 -1.41736	</point>
+                <point>	-1.53963 1.19524 -1.38238	</point>
+                <point>	-1.53963 1.19524 -1.3474	</point>
+                <point>	-1.53963 1.19524 -1.31242	</point>
+                <point>	-1.53963 1.19524 -1.27743	</point>
+                <point>	-1.53963 1.19524 -1.24245	</point>
+                <point>	-1.53963 1.19524 -1.20747	</point>
+                <point>	-1.53963 1.19524 -1.17248	</point>
+                <point>	-1.53963 1.19524 -1.1375	</point>
+                <point>	-1.53963 1.19524 -1.10252	</point>
+                <point>	-1.53963 1.19524 -1.06754	</point>
+                <point>	-1.53963 1.19524 -1.03255	</point>
+                <point>	-1.53963 1.19524 -0.997571	</point>
+                <point>	-1.53963 1.19524 -0.962588	</point>
+                <point>	-1.53963 1.19524 -0.927605	</point>
+                <point>	-1.53963 1.19524 -0.892622	</point>
+                <point>	-1.53963 1.19524 -0.85764	</point>
+                <point>	-1.53963 1.19524 -0.822657	</point>
+                <point>	-1.53963 1.19524 -0.787674	</point>
+                <point>	-1.53963 1.19524 -0.752692	</point>
+                <point>	-1.53963 1.19524 -0.717709	</point>
+                <point>	-1.53963 1.19524 -0.682726	</point>
+                <point>	-1.53963 1.19524 -0.647744	</point>
+                <point>	-1.53963 1.19524 -0.612761	</point>
+                <point>	-1.53963 1.19524 -0.577778	</point>
+                <point>	-1.53963 1.19524 -0.542796	</point>
+                <point>	-1.53963 1.19524 -0.507813	</point>
+                <point>	-1.53963 1.19524 -0.47283	</point>
+                <point>	-1.53963 1.19524 -0.437848	</point>
+                <point>	-1.53963 1.19524 -0.402865	</point>
+                <point>	-1.53963 1.19524 -0.367882	</point>
+                <point>	-1.53963 1.19524 -0.3329	</point>
+                <point>	-1.53963 1.19524 -0.297917	</point>
+                <point>	-1.53963 1.19524 -0.262934	</point>
+                <point>	-1.53963 1.19524 -0.227952	</point>
+                <point>	-1.53963 1.19524 -0.192969	</point>
+                <point>	-1.53963 1.19524 -0.157986	</point>
+                <point>	-1.53963 1.19524 -0.123003	</point>
+                <point>	-1.53963 1.19524 -0.088021	</point>
+                <point>	-1.53963 1.19524 -0.053038	</point>
+                <point>	-1.53963 1.19524 -0.018055	</point>
+                <point>	-1.53963 1.19524 0.016927	</point>
+                <point>	-1.53963 1.19524 0.05191	</point>
+                <point>	-1.53963 1.19524 0.086893	</point>
+                <point>	-1.53963 1.19524 0.121875	</point>
+                <point>	-1.53963 1.19524 0.156858	</point>
+                <point>	-1.53963 1.19524 0.191841	</point>
+                <point>	-1.53963 1.19524 0.226823	</point>
+                <point>	-1.53963 1.19524 0.261806	</point>
+                <point>	-1.53963 1.19524 0.296789	</point>
+                <point>	-1.53963 1.19524 0.331771	</point>
+                <point>	-1.53963 1.19524 0.366754	</point>
+                <point>	-1.53963 1.19524 0.401737	</point>
+                <point>	-1.53963 1.19524 0.436719	</point>
+                <point>	-1.53963 1.19524 0.471702	</point>
+                <point>	-1.53963 1.19524 0.506685	</point>
+                <point>	-1.53963 1.19524 0.541667	</point>
+                <point>	-1.53963 1.19524 0.57665	</point>
+                <point>	-1.53963 1.19524 0.611633	</point>
+                <point>	-1.53963 1.19524 0.646616	</point>
+                <point>	-1.53963 1.19524 0.681598	</point>
+                <point>	-1.53963 1.19524 0.716581	</point>
+                <point>	-1.53963 1.19524 0.751564	</point>
+                <point>	-1.53963 1.19524 0.786546	</point>
+                <point>	-1.53963 1.19524 0.821529	</point>
+                <point>	-1.53963 1.19524 0.856512	</point>
+                <point>	-1.53963 1.19524 0.891494	</point>
+                <point>	-1.53963 1.19524 0.926477	</point>
+                <point>	-1.53963 1.19524 0.96146	</point>
+                <point>	-1.53963 1.19524 0.996443	</point>
+                <point>	-1.53963 1.19524 1.03142	</point>
+                <point>	-1.53963 1.19524 1.06641	</point>
+                <point>	-1.53963 1.19524 1.10139	</point>
+                <point>	-1.53963 1.19524 1.13637	</point>
+                <point>	-1.53963 1.19524 1.17136	</point>
+                <point>	-1.53963 1.19524 1.20634	</point>
+                <point>	-1.53963 1.19524 1.24132	</point>
+                <point>	-1.53963 1.19524 1.2763	</point>
+                <point>	-1.53963 1.19524 1.31129	</point>
+                <point>	-1.53963 1.19524 1.34627	</point>
+                <point>	-1.53963 1.19524 1.38125	</point>
+                <point>	-1.53963 1.19524 1.41623	</point>
+                <point>	-1.53963 1.19524 1.45122	</point>
+                <point>	-1.53963 1.19524 1.4862	</point>
+                <point>	-1.53963 1.19524 1.52118	</point>
+                <point>	-1.53963 1.19524 1.55617	</point>
+                <point>	-1.53963 1.19524 1.59115	</point>
+                <point>	-1.53963 1.19524 1.62613	</point>
+                <point>	-1.53963 1.19524 1.66111	</point>
+                <point>	-1.53963 1.19524 1.6961	</point>
+                <point>	-1.53963 1.19524 1.73108	</point>
+                <point>	-1.53963 1.19524 1.76606	</point>
+                <point>	-1.53963 1.19524 1.80104	</point>
+                <point>	-1.53963 1.19524 1.83603	</point>
+                <point>	-1.53963 1.19524 1.87101	</point>
+                <point>	-1.53963 1.19524 1.90599	</point>
+                <point>	-1.53963 1.19524 1.94097	</point>
+                <point>	-1.53963 1.19524 1.97596	</point>
+                <point>	-1.53963 1.19524 2.01094	</point>
+                <point>	-1.53963 1.19524 2.04592	</point>
+                <point>	-1.53963 1.19524 2.08091	</point>
+                <point>	-1.53963 1.19524 2.11589	</point>
+                <point>	-1.53963 1.19524 2.15087	</point>
+                <point>	-1.53963 1.19524 2.18585	</point>
+                <point>	-1.53963 1.19524 2.22084	</point>
+                <point>	-1.53963 1.19524 2.25582	</point>
+                <point>	-1.53963 1.19524 2.2908	</point>
+                <point>	-1.53963 1.19524 2.32578	</point>
+                <point>	-1.53963 1.19524 2.36077	</point>
+                <point>	-1.53963 1.19524 2.39575	</point>
+                <point>	-1.53963 1.19524 2.43073	</point>
+                <point>	-1.53963 1.19524 2.46571	</point>
+                <point>	-1.53963 1.19524 2.5007	</point>
+                <point>	-1.53963 1.19524 2.53568	</point>
+                <point>	-1.53963 1.19524 2.57066	</point>
+                <point>	-1.53963 1.19524 2.60565	</point>
+                <point>	-1.53963 1.19524 2.64063	</point>
+                <point>	-1.53963 1.19524 2.67561	</point>
+                <point>	-1.53963 1.19524 2.71059	</point>
+                <point>	-1.53963 1.19524 2.74558	</point>
+              </range>
+            </top>
+          </sourceCollisionHullPoints>
+        </left>
+        <right>
+          <trackPairIdx>	0	</trackPairIdx>
+          <segmentsCount>	176	</segmentsCount>
+          <segmentsOuterThickness>	0.040344	</segmentsOuterThickness>
+          <segmentsInnerThickness>	0	</segmentsInnerThickness>
+          <segmentsPlaneOffset>	1.4	</segmentsPlaneOffset>
+          <mainSegment>
+            <model>	vehicles/russian/R252_Object_430_IT/track/segment1.model	</model>
+            <length>	0.069912	</length>
+          </mainSegment>
+          <secSegment>
+            <model>	vehicles/russian/R252_Object_430_IT/track/segment2.model	</model>
+            <length>	0.06985	</length>
+          </secSegment>
+          <springsLength>
+            <backwardMovement>
+              <back>	0.079384	</back>
+              <top>	0.075	</top>
+              <front>	0.075087	</front>
+              <bottom>	0.051448	</bottom>
+            </backwardMovement>
+            <forwardMovement>
+              <back>	0.075087	</back>
+              <top>	0.07	</top>
+              <front>	0.07	</front>
+              <bottom>	0.051448	</bottom>
+            </forwardMovement>
+          </springsLength>
+          <bottomWheels>
+            <wheel>	WD_R6	</wheel>
+            <wheel>	W_R6	</wheel>
+            <wheel>	W_R5	</wheel>
+            <wheel>	W_R4	</wheel>
+            <wheel>	W_R3	</wheel>
+            <wheel>	W_R2	</wheel>
+            <wheel>	W_R1	</wheel>
+            <wheel>	W_R0	</wheel>
+            <wheel>	WD_R0	</wheel>
+          </bottomWheels>
+          <snapWheels>
+            <topFront>
+              <wheelName>	WD_R0	</wheelName>
+              <basePos>	2.991069 0.760739	</basePos>
+              <shiftVec>	0.274387 0.057846	</shiftVec>
+              <jointIdx>	16	</jointIdx>
+            </topFront>
+            <topBack>
+              <wheelName>	WD_R6	</wheelName>
+              <basePos>	-2.89893 0.75974	</basePos>
+              <shiftVec>	-0.279866 0.04257	</shiftVec>
+              <jointIdx>	101	</jointIdx>
+            </topBack>
+            <bottomBack>
+              <wheelName>	W_R6	</wheelName>
+              <basePos>	-2.299582 0.337788	</basePos>
+              <shiftVec>	0.031594 -0.296921	</shiftVec>
+              <jointIdx>	117	</jointIdx>
+            </bottomBack>
+            <bottomFront>
+              <wheelName>	W_R0	</wheelName>
+              <basePos>	2.302419 0.337788	</basePos>
+              <shiftVec>	0.05478 -0.291824	</shiftVec>
+              <jointIdx>	0	</jointIdx>
+            </bottomFront>
+          </snapWheels>
+          <radiusOverrides>
+            <wheel>
+              <name>	WD_R6	</name>
+              <radius>	0.281702	</radius>
+            </wheel>
+            <wheel>
+              <name>	WD_R0	</name>
+              <radius>	0.279022	</radius>
+            </wheel>
+          </radiusOverrides>
+          <teethSyncs>
+            <syncWithMainModel>	true	</syncWithMainModel>
+            <segmentSyncPivotOffset>	0	</segmentSyncPivotOffset>
+            <sync>
+              <name>	WD_R6	</name>
+              <startAngle>	3.035293	</startAngle>
+              <teethCount>	12	</teethCount>
+            </sync>
+            <sync>
+              <name>	WD_R0	</name>
+              <startAngle>	0.068397	</startAngle>
+              <teethCount>	12	</teethCount>
+            </sync>
+          </teethSyncs>
+          <collisionHull>
+            <top>
+              <part>
+                <xStart>	-2.714029	</xStart>
+                <xStep>	0.034956	</xStep>
+                <ySamples>	1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288 1.12288	</ySamples>
+              </part>
+            </top>
+          </collisionHull>
+          <sourceCollisionHullPoints>
+            <top>
+              <range>
+                <point>	1.53963 1.19524 -2.71169	</point>
+                <point>	1.53963 1.19524 -2.6767	</point>
+                <point>	1.53963 1.19524 -2.64172	</point>
+                <point>	1.53963 1.19524 -2.60674	</point>
+                <point>	1.53963 1.19524 -2.57176	</point>
+                <point>	1.53963 1.19524 -2.53677	</point>
+                <point>	1.53963 1.19524 -2.50179	</point>
+                <point>	1.53963 1.19524 -2.46681	</point>
+                <point>	1.53963 1.19524 -2.43182	</point>
+                <point>	1.53963 1.19524 -2.39684	</point>
+                <point>	1.53963 1.19524 -2.36186	</point>
+                <point>	1.53963 1.19524 -2.32687	</point>
+                <point>	1.53963 1.19524 -2.29189	</point>
+                <point>	1.53963 1.19524 -2.25691	</point>
+                <point>	1.53963 1.19524 -2.22193	</point>
+                <point>	1.53963 1.19524 -2.18694	</point>
+                <point>	1.53963 1.19524 -2.15196	</point>
+                <point>	1.53963 1.19524 -2.11698	</point>
+                <point>	1.53963 1.19524 -2.08199	</point>
+                <point>	1.53963 1.19524 -2.04701	</point>
+                <point>	1.53963 1.19524 -2.01203	</point>
+                <point>	1.53963 1.19524 -1.97704	</point>
+                <point>	1.53963 1.19524 -1.94206	</point>
+                <point>	1.53963 1.19524 -1.90708	</point>
+                <point>	1.53963 1.19524 -1.87209	</point>
+                <point>	1.53963 1.19524 -1.83711	</point>
+                <point>	1.53963 1.19524 -1.80213	</point>
+                <point>	1.53963 1.19524 -1.76715	</point>
+                <point>	1.53963 1.19524 -1.73216	</point>
+                <point>	1.53963 1.19524 -1.69718	</point>
+                <point>	1.53963 1.19524 -1.6622	</point>
+                <point>	1.53963 1.19524 -1.62721	</point>
+                <point>	1.53963 1.19524 -1.59223	</point>
+                <point>	1.53963 1.19524 -1.55725	</point>
+                <point>	1.53963 1.19524 -1.52226	</point>
+                <point>	1.53963 1.19524 -1.48728	</point>
+                <point>	1.53963 1.19524 -1.4523	</point>
+                <point>	1.53963 1.19524 -1.41732	</point>
+                <point>	1.53963 1.19524 -1.38233	</point>
+                <point>	1.53963 1.19524 -1.34735	</point>
+                <point>	1.53963 1.19524 -1.31237	</point>
+                <point>	1.53963 1.19524 -1.27738	</point>
+                <point>	1.53963 1.19524 -1.2424	</point>
+                <point>	1.53963 1.19524 -1.20742	</point>
+                <point>	1.53963 1.19524 -1.17243	</point>
+                <point>	1.53963 1.19524 -1.13745	</point>
+                <point>	1.53963 1.19524 -1.10247	</point>
+                <point>	1.53963 1.19524 -1.06748	</point>
+                <point>	1.53963 1.19524 -1.0325	</point>
+                <point>	1.53963 1.19524 -0.997518	</point>
+                <point>	1.53963 1.19524 -0.962534	</point>
+                <point>	1.53963 1.19524 -0.927552	</point>
+                <point>	1.53963 1.19524 -0.892569	</point>
+                <point>	1.53963 1.19524 -0.857585	</point>
+                <point>	1.53963 1.19524 -0.822602	</point>
+                <point>	1.53963 1.19524 -0.787619	</point>
+                <point>	1.53963 1.19524 -0.752636	</point>
+                <point>	1.53963 1.19524 -0.717653	</point>
+                <point>	1.53963 1.19524 -0.68267	</point>
+                <point>	1.53963 1.19524 -0.647687	</point>
+                <point>	1.53963 1.19524 -0.612704	</point>
+                <point>	1.53963 1.19524 -0.577721	</point>
+                <point>	1.53963 1.19524 -0.542737	</point>
+                <point>	1.53963 1.19524 -0.507755	</point>
+                <point>	1.53963 1.19524 -0.472772	</point>
+                <point>	1.53963 1.19524 -0.437788	</point>
+                <point>	1.53963 1.19524 -0.402805	</point>
+                <point>	1.53963 1.19524 -0.367822	</point>
+                <point>	1.53963 1.19524 -0.332839	</point>
+                <point>	1.53963 1.19524 -0.297856	</point>
+                <point>	1.53963 1.19524 -0.262873	</point>
+                <point>	1.53963 1.19524 -0.22789	</point>
+                <point>	1.53963 1.19524 -0.192907	</point>
+                <point>	1.53963 1.19524 -0.157924	</point>
+                <point>	1.53963 1.19524 -0.122941	</point>
+                <point>	1.53963 1.19524 -0.087958	</point>
+                <point>	1.53963 1.19524 -0.052975	</point>
+                <point>	1.53963 1.19524 -0.017992	</point>
+                <point>	1.53963 1.19524 0.016992	</point>
+                <point>	1.53963 1.19524 0.051975	</point>
+                <point>	1.53963 1.19524 0.086957	</point>
+                <point>	1.53963 1.19524 0.121941	</point>
+                <point>	1.53963 1.19524 0.156924	</point>
+                <point>	1.53963 1.19524 0.191907	</point>
+                <point>	1.53963 1.19524 0.22689	</point>
+                <point>	1.53963 1.19524 0.261873	</point>
+                <point>	1.53963 1.19524 0.296856	</point>
+                <point>	1.53963 1.19524 0.331839	</point>
+                <point>	1.53963 1.19524 0.366822	</point>
+                <point>	1.53963 1.19524 0.401805	</point>
+                <point>	1.53963 1.19524 0.436789	</point>
+                <point>	1.53963 1.19524 0.471772	</point>
+                <point>	1.53963 1.19524 0.506754	</point>
+                <point>	1.53963 1.19524 0.541738	</point>
+                <point>	1.53963 1.19524 0.576721	</point>
+                <point>	1.53963 1.19524 0.611704	</point>
+                <point>	1.53963 1.19524 0.646687	</point>
+                <point>	1.53963 1.19524 0.68167	</point>
+                <point>	1.53963 1.19524 0.716653	</point>
+                <point>	1.53963 1.19524 0.751636	</point>
+                <point>	1.53963 1.19524 0.786619	</point>
+                <point>	1.53963 1.19524 0.821602	</point>
+                <point>	1.53963 1.19524 0.856586	</point>
+                <point>	1.53963 1.19524 0.891569	</point>
+                <point>	1.53963 1.19524 0.926551	</point>
+                <point>	1.53963 1.19524 0.961535	</point>
+                <point>	1.53963 1.19524 0.996518	</point>
+                <point>	1.53963 1.19524 1.0315	</point>
+                <point>	1.53963 1.19524 1.06648	</point>
+                <point>	1.53963 1.19524 1.10147	</point>
+                <point>	1.53963 1.19524 1.13645	</point>
+                <point>	1.53963 1.19524 1.17143	</point>
+                <point>	1.53963 1.19524 1.20642	</point>
+                <point>	1.53963 1.19524 1.2414	</point>
+                <point>	1.53963 1.19524 1.27638	</point>
+                <point>	1.53963 1.19524 1.31137	</point>
+                <point>	1.53963 1.19524 1.34635	</point>
+                <point>	1.53963 1.19524 1.38133	</point>
+                <point>	1.53963 1.19524 1.41631	</point>
+                <point>	1.53963 1.19524 1.4513	</point>
+                <point>	1.53963 1.19524 1.48628	</point>
+                <point>	1.53963 1.19524 1.52126	</point>
+                <point>	1.53963 1.19524 1.55625	</point>
+                <point>	1.53963 1.19524 1.59123	</point>
+                <point>	1.53963 1.19524 1.62621	</point>
+                <point>	1.53963 1.19524 1.6612	</point>
+                <point>	1.53963 1.19524 1.69618	</point>
+                <point>	1.53963 1.19524 1.73116	</point>
+                <point>	1.53963 1.19524 1.76614	</point>
+                <point>	1.53963 1.19524 1.80113	</point>
+                <point>	1.53963 1.19524 1.83611	</point>
+                <point>	1.53963 1.19524 1.87109	</point>
+                <point>	1.53963 1.19524 1.90608	</point>
+                <point>	1.53963 1.19524 1.94106	</point>
+                <point>	1.53963 1.19524 1.97604	</point>
+                <point>	1.53963 1.19524 2.01103	</point>
+                <point>	1.53963 1.19524 2.04601	</point>
+                <point>	1.53963 1.19524 2.08099	</point>
+                <point>	1.53963 1.19524 2.11598	</point>
+                <point>	1.53963 1.19524 2.15096	</point>
+                <point>	1.53963 1.19524 2.18594	</point>
+                <point>	1.53963 1.19524 2.22093	</point>
+                <point>	1.53963 1.19524 2.25591	</point>
+                <point>	1.53963 1.19524 2.29089	</point>
+                <point>	1.53963 1.19524 2.32587	</point>
+                <point>	1.53963 1.19524 2.36086	</point>
+                <point>	1.53963 1.19524 2.39584	</point>
+                <point>	1.53963 1.19524 2.43082	</point>
+                <point>	1.53963 1.19524 2.46581	</point>
+                <point>	1.53963 1.19524 2.50079	</point>
+                <point>	1.53963 1.19524 2.53577	</point>
+                <point>	1.53963 1.19524 2.57076	</point>
+                <point>	1.53963 1.19524 2.60574	</point>
+                <point>	1.53963 1.19524 2.64072	</point>
+                <point>	1.53963 1.19524 2.6757	</point>
+                <point>	1.53963 1.19524 2.71069	</point>
+                <point>	1.53963 1.19524 2.74567	</point>
+              </range>
+            </top>
+          </sourceCollisionHullPoints>
+        </right>
+      </physicalTracks>
+      <camouflage>
+        <density>	50.945366 50.997791	</density>
+        <aoTextureSize>	512 512	</aoTextureSize>
+      </camouflage>
+      <repairTime>	6.85892439	</repairTime>
+    </Chassis_R252_Object_430_IT>
+  </chassis>
+  <turrets0>
+    <Turret_1_R252_Object_430_IT>
+      <userString>	#ussr_vehicles:Turret_1_R252_Object_430_IT	</userString>
+      <tags>	cannotDetach	</tags>
+      <level>	11	</level>
+      <notInShop>	true	</notInShop>
+      <price>	100	</price>
+      <armor>
+        <armor_1>	0	</armor_1>
+      </armor>
+      <weight>	100	</weight>
+      <maxHealth>	500	</maxHealth>
+      <rotationSpeed>	24	</rotationSpeed>
+      <turretRotatorHealth>
+        <maxHealth>	220	</maxHealth>
+        <maxRegenHealth>	110	</maxRegenHealth>
+        <repairCost>	1.0	</repairCost>
+      </turretRotatorHealth>
+      <circularVisionRadius>	410	</circularVisionRadius>
+      <surveyingDeviceHealth>
+        <maxHealth>	160	</maxHealth>
+        <maxRegenHealth>	80	</maxRegenHealth>
+        <repairCost>	1.0	</repairCost>
+      </surveyingDeviceHealth>
+      <guns>
+        <_125mm_D_79_R252>	shared	  <maxAmmo>	50	</maxAmmo>
+          <pitchLimits>
+            <minPitch>	0 -15 1 -15	</minPitch>
+            <maxPitch>	0 7 1 7	</maxPitch>
+          </pitchLimits>
+          <shotDispersionRadius>	0.38	</shotDispersionRadius>
+          <reloadTime>	9.2	</reloadTime>
+          <shotDispersionFactors>
+            <turretRotation>	0.14	</turretRotation>
+            <afterShot>	4	</afterShot>
+            <whileGunDamaged>	2.0	</whileGunDamaged>
+          </shotDispersionFactors>
+          <aimingTime>	2.2	</aimingTime>
+          <invisibilityFactorAtShot>	0.19	</invisibilityFactorAtShot>
+          <turretYawLimits>	-7 7	</turretYawLimits>
+          <armor>
+            <armor_1>	300	  <vehicleDamageFactor>	0	</vehicleDamageFactor>
+            </armor_1>
+            <armor_2>	120	  <vehicleDamageFactor>	0	</vehicleDamageFactor>
+            </armor_2>
+            <armor_3>	120	  <vehicleDamageFactor>	0	</vehicleDamageFactor>
+            </armor_3>
+            <armor_4>	0	  <vehicleDamageFactor>	0	</vehicleDamageFactor>
+            </armor_4>
+            <gun>	60	</gun>
+          </armor>
+          <customizationSlots>
+            <slot>
+              <slotType>	paint	</slotType>
+              <slotId>	41000	</slotId>
+              <anchorPosition>	-0.000001 0 3.049242	</anchorPosition>
+              <anchorDirection>	0 1 0	</anchorDirection>
+              <applyTo>	4096	</applyTo>
+            </slot>
+            <slot>
+              <slotType>	paint	</slotType>
+              <slotId>	41001	</slotId>
+              <anchorPosition>	0.000004 0.330659 0.558866	</anchorPosition>
+              <anchorDirection>	0 1 0	</anchorDirection>
+              <applyTo>	16384	</applyTo>
+            </slot>
+            <slot>
+              <slotType>	camouflage	</slotType>
+              <slotId>	42000	</slotId>
+              <anchorPosition>	-0.000001 0 3.04924	</anchorPosition>
+              <anchorDirection>	0 1 0	</anchorDirection>
+              <applyTo>	4096	</applyTo>
+            </slot>
+            <slot>
+              <slotType>	insigniaOnGun	</slotType>
+              <slotId>	49000	</slotId>
+              <rayStart>	0 0 1.89	</rayStart>
+              <rayEnd>	0 0 2.39	</rayEnd>
+              <rayUp>	0.11 0 0	</rayUp>
+              <applyToFabric>	false	</applyToFabric>
+              <size>	0.5	</size>
+            </slot>
+          </customizationSlots>
+          <customization>
+            <customizableVehicleAreas>
+              <paint>	GUN GUN_2	</paint>
+              <camouflage>	GUN	</camouflage>
+            </customizableVehicleAreas>
+          </customization>
+          <models>
+            <undamaged>	vehicles/russian/R252_Object_430_IT/normal/lod0/Gun_01.model	</undamaged>
+            <destroyed>	vehicles/russian/R252_Object_430_IT/crash/lod0/Gun_01.model	</destroyed>
+            <exploded>	vehicles/russian/R252_Object_430_IT/crash/lod0/Gun_01.model	</exploded>
+          </models>
+          <hitTester>
+            <collisionModelServer>	vehicles/russian/R252_Object_430_IT/collision/Gun_01.model	</collisionModelServer>
+            <collisionModelClient>	vehicles/russian/R252_Object_430_IT/collision_client/Gun_01.model	</collisionModelClient>
+          </hitTester>
+          <edgeByVisualModel>	false	</edgeByVisualModel>
+          <effects>	shot_large	</effects>
+          <drivenJoints>
+            <master>
+              <node>	turret	</node>
+              <pitch>
+                <row>	0	</row>
+              </pitch>
+              <yaw>
+                <row>	-50	</row>
+                <row>	0	</row>
+                <row>	50	</row>
+              </yaw>
+              <slaves>
+                <slave>
+                  <node>	static_joint	</node>
+                  <pitch>
+                    <row>	0	</row>
+                  </pitch>
+                  <yaw>
+                    <row>	50	</row>
+                    <row>	0	</row>
+                    <row>	-50	</row>
+                  </yaw>
+                </slave>
+              </slaves>
+            </master>
+          </drivenJoints>
+          <camouflage>
+            <density>	104.137108 104.493507	</density>
+            <aoTextureSize>	512 512	</aoTextureSize>
+          </camouflage>
+        </_125mm_D_79_R252>
+      </guns>
+      <models>
+        <undamaged>	vehicles/russian/R252_Object_430_IT/normal/lod0/Turret_01.model	</undamaged>
+        <destroyed>	vehicles/russian/R252_Object_430_IT/crash/lod0/Turret_01.model	</destroyed>
+        <exploded>	vehicles/russian/R252_Object_430_IT/crash/lod0/Turret_01.model	</exploded>
+      </models>
+      <hitTester>
+        <collisionModelServer>	vehicles/russian/R252_Object_430_IT/collision/Turret_01.model	</collisionModelServer>
+        <collisionModelClient>	vehicles/russian/R252_Object_430_IT/collision_client/Turret_01.model	</collisionModelClient>
+      </hitTester>
+      <gunPosition>	0.000000 0.000000 0.000000	</gunPosition>
+      <customization>
+        <customizableVehicleAreas>
+          <paint></paint>
+          <camouflage></camouflage>
+        </customizableVehicleAreas>
+      </customization>
+      <wwturretRotatorSoundManual>	tur_man_trav_04	</wwturretRotatorSoundManual>
+      <physicsShape>	1 0 1 0 1 0 0.5 0.1 0.5 0.5 0.5 0.5 0.6 0.1 0.5	</physicsShape>
+      <camouflage>
+        <density>	50.945366 50.997791	</density>
+        <aoTextureSize>	512 512	</aoTextureSize>
+      </camouflage>
+    </Turret_1_R252_Object_430_IT>
+  </turrets0>
+  <engines>
+    <_5TDF_R252>	shared	</_5TDF_R252>
+  </engines>
+  <fuelTanks>
+    <Large>	shared	</Large>
+  </fuelTanks>
+  <radios>
+    <R123_R252>	shared	</R123_R252>
+  </radios>
+  <clientAdjustmentFactors></clientAdjustmentFactors>
+  <physics>
+    <detailed>
+      <engines>
+        <_5TDF_R252>
+          <smplEnginePower>	700	</smplEnginePower>
+          <smplFwMaxSpeed>	46	</smplFwMaxSpeed>
+        </_5TDF_R252>
+      </engines>
+      <chassis>
+        <Chassis_R252_Object_430_IT>
+          <grounds>
+            <soft>
+              <rollingFriction>	0.20125	</rollingFriction>
+            </soft>
+            <medium>
+              <rollingFriction>	0.08685	</rollingFriction>
+            </medium>
+            <firm>
+              <rollingFriction>	0.04465	</rollingFriction>
+            </firm>
+          </grounds>
+          <axleCount>	5	</axleCount>
+        </Chassis_R252_Object_430_IT>
+      </chassis>
+    </detailed>
+  </physics>
+  <siege_mode>
+    <switchOnTime>	0	</switchOnTime>
+    <switchOffTime>	0	</switchOffTime>
+    <engineDamageCoeff>	2	</engineDamageCoeff>
+    <soundStateChange>
+      <on>	strv_siege_mode_on_PC	</on>
+      <off>	strv_siege_mode_off_PC	</off>
+    </soundStateChange>
+    <autoSwitchOffRequiredVehicleSpeed>	30	</autoSwitchOffRequiredVehicleSpeed>
+    <autoSwitchOnRequiredVehicleSpeed>	30	</autoSwitchOnRequiredVehicleSpeed>
+  </siege_mode>
+  <hull_aiming>
+    <pitch>
+      <isFlexible>	True	</isFlexible>
+      <wheelCorrectionCenterZ>	0	</wheelCorrectionCenterZ>
+      <wheelsCorrectionSpeed>	10	</wheelsCorrectionSpeed>
+      <wheelsCorrectionAngles>
+        <pitchMin>	-4	</pitchMin>
+        <pitchMax>	4	</pitchMax>
+      </wheelsCorrectionAngles>
+      <isEnabled>	True	</isEnabled>
+    </pitch>
+    <yawDisabled></yawDisabled>
+  </hull_aiming>
+  <useHullZSize>	True	</useHullZSize>
+  <effects>
+    <collision></collision>
+    <damagedStateGroup>	large	</damagedStateGroup>
+  </effects>
+  <emblems>
+    <default>	15501	</default>
+    <lodDist>	MEDIUM	</lodDist>
+    <alpha>	1.0	</alpha>
+  </emblems>
+  <prefabAttachments>
+    <commSleeve>
+      <attachmentId>	31154	</attachmentId>
+    </commSleeve>
+    <R252_Object_430_IT_Ability>
+      <attachmentId>	31159	</attachmentId>
+    </R252_Object_430_IT_Ability>
+  </prefabAttachments>
+</R252_Object_430_IT_siege_mode.xml>

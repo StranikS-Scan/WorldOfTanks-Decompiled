@@ -23,6 +23,7 @@ from gui.shared.gui_items import GUI_ITEM_TYPE
 from gui.shared.gui_items.Vehicle import VEHICLE_TYPES_ORDER, VEHICLE_ROLES_LABELS, VEHICLE_ROLES_LABELS_BY_CLASS
 from gui.shared.utils.functions import makeTooltip
 from gui.shared.utils.requesters.ItemsRequester import REQ_CRITERIA
+from gui.shared.utils.vehicle_difficulty_helper import isVehicleDifficultyEnabled
 from helpers import dependency
 from helpers.i18n import makeString as _ms
 from shared_utils import CONST_CONTAINER
@@ -35,17 +36,21 @@ if typing.TYPE_CHECKING:
 _logger = logging.getLogger(__name__)
 
 class FILTER_SECTION(CONST_CONTAINER):
-    NATIONS, VEHICLE_TYPES, LEVELS, SPECIALS, HIDDEN, PROGRESSIONS, TEXT_SEARCH, ROLES, ROLES_WITH_EXTRA = range(0, 9)
+    NATIONS, VEHICLE_TYPES, LEVELS, SPECIALS, HIDDEN, PROGRESSIONS, TEXT_SEARCH, ROLES, ROLES_WITH_EXTRA, DIFFICULTIES = range(0, 10)
 
 
 _VEHICLE_LEVEL_FILTERS = [ 'level_{}'.format(level) for level in VEHICLE_LEVELS ]
+_DIFFICULTY_FILTER_ICON = '../maps/icons/vehicle/difficulty/12x12/filled.png'
+_DIFFICULTY_FILTERS = ((FILTER_KEYS.DIFFICULTY_EASY, '1'), (FILTER_KEYS.DIFFICULTY_MEDIUM, '2'), (FILTER_KEYS.DIFFICULTY_HIGH, '3'))
 
 class VehiclesFilterPopover(TankCarouselFilterPopoverMeta):
     itemsCache = dependency.descriptor(IItemsCache)
+    lobbyContext = dependency.descriptor(ILobbyContext)
 
     def __init__(self, ctx):
         super(VehiclesFilterPopover, self).__init__()
         self._carousel = None
+        self.__isVehicleDifficultyEnabled = False
         self._isFrontline = False
         self._isRanked = False
         self._isComp7 = False
@@ -60,11 +65,8 @@ class VehiclesFilterPopover(TankCarouselFilterPopoverMeta):
         return
 
     def setTankCarousel(self, carousel):
-        customParams = carousel.getCustomParams()
-        customParams['isRanked'] = self._isRanked
-        customParams['isComp7'] = self._isComp7
-        self.__mapping = self._generateMapping((carousel.hasRentedVehicles() or not carousel.filter.isDefault((FILTER_KEYS.RENTED,))), (carousel.hasEventVehicles() or not carousel.filter.isDefault((FILTER_KEYS.EVENT,))), carousel.hasRoles(), **customParams)
-        self.__usedFilters = list(itertools.chain.from_iterable(self.__mapping.itervalues()))
+        self.__isVehicleDifficultyEnabled = isVehicleDifficultyEnabled()
+        self.__updateMapping(carousel)
         self._carousel = carousel
         self._carousel.setPopoverCallback(self.__onCarouselSwitched)
         self._update(isInitial=True)
@@ -76,6 +78,8 @@ class VehiclesFilterPopover(TankCarouselFilterPopoverMeta):
                 target = self.__mapping[FILTER_SECTION.ROLES][self.__getSelectedVehType(filters)][itemId]
             else:
                 target = self.__mapping[sectionId][itemId]
+            if target not in self._carousel.filter.getFilters():
+                return
             self._carousel.filter.switch(target, save=False)
             self._update()
         return
@@ -94,6 +98,7 @@ class VehiclesFilterPopover(TankCarouselFilterPopoverMeta):
          'hidden': [ filters[key] for key in mapping[FILTER_SECTION.HIDDEN] ],
          'progressions': [ filters[key] for key in mapping[FILTER_SECTION.PROGRESSIONS] ],
          'roles': {vType:[ filters[role] for role in mapping[FILTER_SECTION.ROLES].get(vType, []) ] for vType in mapping[FILTER_SECTION.VEHICLE_TYPES]},
+         'difficulties': [ filters.get(key, False) for key, _ in _DIFFICULTY_FILTERS if key in mapping.get(FILTER_SECTION.DIFFICULTIES, ()) ],
          'rolesLabel': self.__getRolesLabel(vehType),
          'rolesSectionVisible': self._withRoles and vehType is not None}
 
@@ -107,10 +112,12 @@ class VehiclesFilterPopover(TankCarouselFilterPopoverMeta):
          'hiddenSectionId': FILTER_SECTION.HIDDEN,
          'progressionsSectionId': FILTER_SECTION.PROGRESSIONS,
          'rolesSectionId': FILTER_SECTION.ROLES_WITH_EXTRA,
+         'difficultiesSectionId': FILTER_SECTION.DIFFICULTIES,
          'titleLabel': text_styles.highTitle('#tank_carousel_filter:popover/title'),
          'nationsLabel': text_styles.standard('#tank_carousel_filter:popover/label/nations'),
          'vehicleTypesLabel': text_styles.standard('#tank_carousel_filter:popover/label/vehicleTypes'),
          'levelsLabel': text_styles.standard('#tank_carousel_filter:popover/label/levels'),
+         'difficultiesLabel': text_styles.standard('#tank_carousel_filter:popover/label/difficulties'),
          'specialsLabel': text_styles.standard('#tank_carousel_filter:popover/label/specials'),
          'hiddenLabel': text_styles.standard('#tank_carousel_filter:popover/label/hidden'),
          'progressionsLabel': text_styles.standard('#tank_carousel_filter:popover/label/progressions'),
@@ -126,9 +133,11 @@ class VehiclesFilterPopover(TankCarouselFilterPopoverMeta):
          'hidden': [],
          'progressions': [],
          'roles': {},
+         'difficulties': [],
          'hiddenSectionVisible': True,
          'specialSectionVisible': True,
          'tankTierSectionVisible': True,
+         'difficultiesSectionVisible': False,
          'searchSectionVisible': True,
          'progressionsSectionVisible': False,
          'rolesSectionVisible': False,
@@ -146,6 +155,18 @@ class VehiclesFilterPopover(TankCarouselFilterPopoverMeta):
             dataVO['levels'].append({'value': getLevelsAssetPath(entry),
              'selected': isSelected(entry)})
 
+        difficultyKeys = mapping.get(FILTER_SECTION.DIFFICULTIES, ())
+        difficultyTooltip = makeTooltip('#tank_carousel_filter:tooltip/difficulty/header', '#tank_carousel_filter:tooltip/difficulty/body')
+        for entry, label in _DIFFICULTY_FILTERS:
+            if entry not in difficultyKeys or entry not in filters:
+                continue
+            dataVO['difficulties'].append({'value': _DIFFICULTY_FILTER_ICON,
+             'label': label,
+             'tooltip': difficultyTooltip,
+             'selected': isSelected(entry)})
+
+        if dataVO['difficulties']:
+            dataVO['difficultiesSectionVisible'] = True
         for entry in mapping[FILTER_SECTION.VEHICLE_TYPES]:
             dataVO['vehicleTypes'].append({'value': getVehicleTypeAssetPath(entry),
              'tooltip': makeTooltip('#menu:carousel_tank_filter/{}'.format(entry), '#tank_carousel_filter:tooltip/vehicleTypes/body'),
@@ -188,7 +209,12 @@ class VehiclesFilterPopover(TankCarouselFilterPopoverMeta):
          'selected': isSelected,
          'enabled': enabled}
 
+    def _populate(self):
+        super(VehiclesFilterPopover, self)._populate()
+        self.lobbyContext.getServerSettings().onServerSettingsChange += self.__onServerSettingsChanged
+
     def _dispose(self):
+        self.lobbyContext.getServerSettings().onServerSettingsChange -= self.__onServerSettingsChanged
         if self._carousel is not None and self._carousel.filter is not None:
             self._carousel.filter.save()
             self._carousel.blinkCounter()
@@ -221,7 +247,8 @@ class VehiclesFilterPopover(TankCarouselFilterPopoverMeta):
          FILTER_SECTION.PROGRESSIONS: [],
          FILTER_SECTION.ROLES: VEHICLE_ROLES_LABELS_BY_CLASS if hasRoles else {},
          FILTER_SECTION.ROLES_WITH_EXTRA: VEHICLE_ROLES_LABELS + [constants.ROLES_COLLAPSE] if hasRoles else [],
-         FILTER_SECTION.TEXT_SEARCH: [FILTER_KEYS.SEARCH_NAME_VEHICLE]}
+         FILTER_SECTION.TEXT_SEARCH: [FILTER_KEYS.SEARCH_NAME_VEHICLE],
+         FILTER_SECTION.DIFFICULTIES: []}
         isBattleRoyaleEnabled = kwargs.get('hasBattleRoyleVehicles', False)
         if isBattleRoyaleEnabled:
             mapping[FILTER_SECTION.HIDDEN].append(FILTER_KEYS.BATTLE_ROYALE)
@@ -243,6 +270,28 @@ class VehiclesFilterPopover(TankCarouselFilterPopoverMeta):
                         break
 
         return vehType
+
+    def __updateMapping(self, carousel):
+        customParams = carousel.getCustomParams()
+        customParams['isRanked'] = self._isRanked
+        customParams['isComp7'] = self._isComp7
+        self.__mapping = self._generateMapping((carousel.hasRentedVehicles() or not carousel.filter.isDefault((FILTER_KEYS.RENTED,))), (carousel.hasEventVehicles() or not carousel.filter.isDefault((FILTER_KEYS.EVENT,))), carousel.hasRoles(), **customParams)
+        self.__usedFilters = list(itertools.chain.from_iterable(self.__mapping.itervalues()))
+
+    def __onServerSettingsChanged(self, diff):
+        if constants.Configs.VEHICLE_DIFFICULTY_CONFIG.value not in diff:
+            return
+        else:
+            isEnabled = isVehicleDifficultyEnabled()
+            if isEnabled == self.__isVehicleDifficultyEnabled:
+                return
+            self.__isVehicleDifficultyEnabled = isEnabled
+            if self._carousel is None or self._carousel.filter is None:
+                return
+            self._carousel.filter.resetDisabledDifficultyFilters(save=False)
+            self.__updateMapping(self._carousel)
+            self._update(isInitial=True)
+            return
 
     def __onCarouselSwitched(self):
         self.destroy()
@@ -299,6 +348,8 @@ class TankCarouselFilterPopover(VehiclesFilterPopover):
     def _generateMapping(cls, hasRented, hasEvent, hasRoles, **kwargs):
         mapping = super(TankCarouselFilterPopover, cls)._generateMapping(hasRented, hasEvent, hasRoles, **kwargs)
         mapping[FILTER_SECTION.SPECIALS].extend(cls._getBaseSpecialSection())
+        if isVehicleDifficultyEnabled():
+            mapping[FILTER_SECTION.DIFFICULTIES] = [ entry for entry, _ in _DIFFICULTY_FILTERS ]
         if hasRented:
             mapping[FILTER_SECTION.SPECIALS].append(FILTER_KEYS.RENTED)
         if hasEvent:

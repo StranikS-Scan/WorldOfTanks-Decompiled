@@ -2,9 +2,11 @@
 # Embedded file name: scripts/client/gui/techtree/dumpers.py
 import gui
 from account_helpers.AccountSettings import AccountSettings, EarlyAccess
+from account_helpers.settings_core.settings_constants import GAME
 from gui.techtree.techtree_dp import g_techTreeDP
 from gui.techtree.settings import VehicleClassInfo, NODE_STATE
-from helpers import i18n
+from helpers import dependency, i18n
+from skeletons.account_helpers.settings_core import ISettingsCore
 __all__ = ('ResearchItemsObjDumper', 'StubDumper')
 
 class _BaseDumper(object):
@@ -72,6 +74,7 @@ class ResearchBaseDumper(_BaseDumper):
 
 
 class ResearchItemsObjDumper(ResearchBaseDumper):
+    __settingsCore = dependency.descriptor(ISettingsCore)
 
     def clear(self, full=False):
         nodes = self._cache['top']
@@ -120,6 +123,10 @@ class ResearchItemsObjDumper(ResearchBaseDumper):
          'buyPrice': node.getBuyPrices(),
          'paragonsPoints': '+{}'.format(paragonsPoints) if paragonsPoints else '',
          'paragonsType': node.getParagonsType()})
+        if node.isVehicle():
+            item = node.getItem()
+            if item is not None:
+                data['difficulty'] = item.difficulty or 0 if self.__settingsCore.getSetting(GAME.SHOW_VEHICLE_DIFFICULTY_IN_RESEARCH) else 0
         if NODE_STATE.isEarlyAccess(node.getState()):
             data.update(_getEarlyAccessVehicleData(node))
         return data

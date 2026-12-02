@@ -17,6 +17,7 @@
         <inactivate>	BuyModuleDialogCancelButtonOnScene	</inactivate>
         <inactivate>	SimpleDialogSecondButtonOnScene	</inactivate>
         <inactivate>	HangarPanelShellsOnScene	</inactivate>
+        <run-trigger>	MissionsTabValidationTrigger	</run-trigger>
       </post-effects>
       <runtime-effects>
         <show-hint>	MenuHangarHint	</show-hint>
@@ -395,6 +396,12 @@
         <scaleform>	lobby	</scaleform>
         <scaleform>	hangar	</scaleform>
       </excluded-views>
+      <on-effects>
+        <refuse-training></refuse-training>
+      </on-effects>
+    </trigger>
+    <trigger>	MissionsTabValidationTrigger	  <type>	missions-tab-changed	</type>
+      <alias>	BattleMattersMissionView	</alias>
       <on-effects>
         <refuse-training></refuse-training>
       </on-effects>

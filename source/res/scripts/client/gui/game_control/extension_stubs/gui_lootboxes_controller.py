@@ -40,6 +40,9 @@ class GuiLootBoxesControllerStub(IGuiLootBoxesController):
     def getDayLimit(self):
         pass
 
+    def getOpenByDefaultId(self):
+        pass
+
     def openShop(self, lootboxID=None):
         pass
 
@@ -90,3 +93,6 @@ class GuiLootBoxesControllerStub(IGuiLootBoxesController):
 
     def getGuiLootBoxByTokenID(self, tokenID):
         return None
+
+    def getInfoPageURL(self, lootboxType):
+        pass

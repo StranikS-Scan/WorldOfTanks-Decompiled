@@ -52,11 +52,11 @@ class SettingsWindowMeta(AbstractWindowView):
     def openColorSettings(self):
         self._printOverrideError('openColorSettings')
 
-    def showSystemMixerVolumeDisabledPage(self):
-        self._printOverrideError('showSystemMixerVolumeDisabledPage')
-
     def isSystemMixerVolumeDisabled(self):
         self._printOverrideError('isSystemMixerVolumeDisabled')
+
+    def fixSystemMixerVolume(self):
+        self._printOverrideError('fixSystemMixerVolume')
 
     def as_setDataS(self, settingsData):
         return self.flashObject.as_setData(settingsData) if self._isDAAPIInited() else None
@@ -72,6 +72,9 @@ class SettingsWindowMeta(AbstractWindowView):
 
     def as_showLimitedUISettingS(self, isVisible):
         return self.flashObject.as_showLimitedUISetting(isVisible) if self._isDAAPIInited() else None
+
+    def as_showVehicleDifficultySettingsS(self, isVisible):
+        return self.flashObject.as_showVehicleDifficultySettings(isVisible) if self._isDAAPIInited() else None
 
     def as_ConfirmationOfApplicationS(self, isApplied):
         return self.flashObject.as_ConfirmationOfApplication(isApplied) if self._isDAAPIInited() else None

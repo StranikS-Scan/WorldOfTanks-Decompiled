@@ -1412,6 +1412,34 @@
       <devices>	165	</devices>
     </damage>
   </_120mm_APDS_DM14>
+  <_120mm_APDS_DT13_G195>
+    <id>	31051	</id>
+    <userString>	#germany_vehicles:_120mm_APDS_DT13_G195	</userString>
+    <icon>	ap_cr	</icon>
+    <price>	1110	</price>
+    <kind>	ARMOR_PIERCING_CR	</kind>
+    <caliber>	120	</caliber>
+    <isTracer>	true	</isTracer>
+    <effects>	largeAPCR	</effects>
+    <damage>
+      <armor>	440	</armor>
+      <devices>	165	</devices>
+    </damage>
+  </_120mm_APDS_DT13_G195>
+  <_120mm_APDS_DT13_G203>
+    <id>	31048	</id>
+    <userString>	#germany_vehicles:_120mm_APDS_DT13_G203	</userString>
+    <icon>	ap_cr	</icon>
+    <price>	1110	</price>
+    <kind>	ARMOR_PIERCING_CR	</kind>
+    <caliber>	120	</caliber>
+    <isTracer>	true	</isTracer>
+    <effects>	largeAPCR	</effects>
+    <damage>
+      <armor>	560	</armor>
+      <devices>	170	</devices>
+    </damage>
+  </_120mm_APDS_DT13_G203>
   <_120mm_DT11_G180>
     <id>	31056	</id>
     <userString>	#germany_vehicles:_120mm_DT11_G180	</userString>
@@ -1482,6 +1510,38 @@
     </damage>
     <piercingPowerLossFactorByDistance>	0.05	</piercingPowerLossFactorByDistance>
   </_120mm_HEAT_DM12_MZ>
+  <_120mm_HEAT_DT12_G195>
+    <id>	31052	</id>
+    <userString>	#germany_vehicles:_120mm_HEAT_DT12_G195	</userString>
+    <icon>	hc_premium	</icon>
+    <price>	4800	</price>
+    <improved>	true	</improved>
+    <kind>	HOLLOW_CHARGE	</kind>
+    <caliber>	120	</caliber>
+    <isTracer>	true	</isTracer>
+    <effects>	largeHollowCharge	</effects>
+    <damage>
+      <armor>	440	</armor>
+      <devices>	165	</devices>
+    </damage>
+    <piercingPowerLossFactorByDistance>	0.05	</piercingPowerLossFactorByDistance>
+  </_120mm_HEAT_DT12_G195>
+  <_120mm_HEAT_DT12_G203>
+    <id>	31049	</id>
+    <userString>	#germany_vehicles:_120mm_HEAT_DT12_G203	</userString>
+    <icon>	hc_premium	</icon>
+    <price>	5200	</price>
+    <improved>	true	</improved>
+    <kind>	HOLLOW_CHARGE	</kind>
+    <caliber>	120	</caliber>
+    <isTracer>	true	</isTracer>
+    <effects>	largeHollowCharge	</effects>
+    <damage>
+      <armor>	560	</armor>
+      <devices>	170	</devices>
+    </damage>
+    <piercingPowerLossFactorByDistance>	0.05	</piercingPowerLossFactorByDistance>
+  </_120mm_HEAT_DT12_G203>
   <_120mm_HE_DM10>
     <id>	362	</id>
     <userString>	#germany_vehicles:_120mm_HE_DM10	</userString>
@@ -1506,6 +1566,54 @@
       </damage>
     </armorSpalls>
   </_120mm_HE_DM10>
+  <_120mm_HE_DT11_G195>
+    <id>	31053	</id>
+    <userString>	#germany_vehicles:_120mm_HE_DT11_G195	</userString>
+    <icon>	he_modern	</icon>
+    <price>	1155	</price>
+    <kind>	HIGH_EXPLOSIVE	</kind>
+    <mechanics>	MODERN	</mechanics>
+    <caliber>	120	</caliber>
+    <explosionRadius>	2.42	</explosionRadius>
+    <isTracer>	true	</isTracer>
+    <effects>	largeHighExplosive	</effects>
+    <damage>
+      <armor>	540	</armor>
+      <devices>	165	</devices>
+    </damage>
+    <armorSpalls>
+      <impactRadius>	2.42	</impactRadius>
+      <coneAngle>	90	</coneAngle>
+      <damage>
+        <armor>	270	</armor>
+        <devices>	85	</devices>
+      </damage>
+    </armorSpalls>
+  </_120mm_HE_DT11_G195>
+  <_120mm_HE_DT11_G203>
+    <id>	31050	</id>
+    <userString>	#germany_vehicles:_120mm_HE_DT11_G203	</userString>
+    <icon>	he_modern	</icon>
+    <price>	1155	</price>
+    <kind>	HIGH_EXPLOSIVE	</kind>
+    <mechanics>	MODERN	</mechanics>
+    <caliber>	120	</caliber>
+    <explosionRadius>	2.42	</explosionRadius>
+    <isTracer>	true	</isTracer>
+    <effects>	largeHighExplosive	</effects>
+    <damage>
+      <armor>	700	</armor>
+      <devices>	170	</devices>
+    </damage>
+    <armorSpalls>
+      <impactRadius>	2.42	</impactRadius>
+      <coneAngle>	90	</coneAngle>
+      <damage>
+        <armor>	350	</armor>
+        <devices>	85	</devices>
+      </damage>
+    </armorSpalls>
+  </_120mm_HE_DT11_G203>
   <_120mm_HlGr57>
     <id>	31037	</id>
     <userString>	#germany_vehicles:_120mm_HlGr57	</userString>
@@ -1795,20 +1903,6 @@
       <devices>	180	</devices>
     </damage>
   </_128mm_PzGr39D>
-  <_128mm_PzGr39D_V01>
-    <id>	41012	</id>
-    <userString>	#germany_vehicles:_128mm_PzGr39D_V01	</userString>
-    <icon>	ap	</icon>
-    <price>	1070	</price>
-    <kind>	ARMOR_PIERCING	</kind>
-    <caliber>	128	</caliber>
-    <isTracer>	true	</isTracer>
-    <effects>	largeArmorPiercing	</effects>
-    <damage>
-      <armor>	490	</armor>
-      <devices>	180	</devices>
-    </damage>
-  </_128mm_PzGr39D_V01>
   <_128mm_PzGr39E>
     <id>	31009	</id>
     <userString>	#germany_vehicles:_128mm_PzGr39E	</userString>
@@ -1866,21 +1960,6 @@
       <devices>	180	</devices>
     </damage>
   </_128mm_PzGr39_E>
-  <_128mm_PzGr39_G00>
-    <id>	40011	</id>
-    <userString>	#germany_vehicles:_128mm_PzGr39_G00	</userString>
-    <icon>	ap	</icon>
-    <price>	1070	</price>
-    <notInShop>	true	</notInShop>
-    <kind>	ARMOR_PIERCING	</kind>
-    <caliber>	128	</caliber>
-    <isTracer>	true	</isTracer>
-    <effects>	largeArmorPiercing	</effects>
-    <damage>
-      <armor>	500	</armor>
-      <devices>	180	</devices>
-    </damage>
-  </_128mm_PzGr39_G00>
   <_128mm_PzGr39_GW>
     <id>	31003	</id>
     <userString>	#germany_vehicles:_128mm_PzGr39	</userString>
@@ -3254,21 +3333,6 @@
       <protectFromIndirectHits>	internal tankmen	</protectFromIndirectHits>
     </deviceDamagePossibility>
   </_210mm_Sprg18_Ausf_G>
-  <_283mm_PzGr_L44>
-    <id>	41010	</id>
-    <userString>	#germany_vehicles:_283mm_PzGr_L44	</userString>
-    <icon>	ap	</icon>
-    <price>	4000	</price>
-    <notInShop>	true	</notInShop>
-    <kind>	ARMOR_PIERCING	</kind>
-    <caliber>	283	</caliber>
-    <isTracer>	true	</isTracer>
-    <effects>	superhugePortal_Ratte	</effects>
-    <damage>
-      <armor>	2000	</armor>
-      <devices>	300	</devices>
-    </damage>
-  </_283mm_PzGr_L44>
   <_30mm_M>
     <id>	99	</id>
     <userString>	#germany_vehicles:_30mm_M	</userString>
@@ -3845,13 +3909,13 @@
     <id>	31057	</id>
     <userString>	#germany_vehicles:_55mm_PzGr39_G201	</userString>
     <icon>	ap_cr	</icon>
-    <price>	175	</price>
+    <price>	140	</price>
     <kind>	ARMOR_PIERCING_CR	</kind>
     <caliber>	55	</caliber>
     <isTracer>	true	</isTracer>
     <effects>	mediumAPCR_autoshoot	</effects>
     <damage>
-      <armor>	65	</armor>
+      <armor>	75	</armor>
       <devices>	35	</devices>
     </damage>
     <hitDeviceChanceMultiplier>	0.3	</hitDeviceChanceMultiplier>
@@ -3862,14 +3926,14 @@
     <id>	31058	</id>
     <userString>	#germany_vehicles:_55mm_PzGr40_G201	</userString>
     <icon>	ap_cr_premium	</icon>
-    <price>	330	</price>
+    <price>	2800	</price>
     <improved>	true	</improved>
     <kind>	ARMOR_PIERCING_CR	</kind>
     <caliber>	55	</caliber>
     <isTracer>	true	</isTracer>
     <effects>	mediumAPCR_autoshoot	</effects>
     <damage>
-      <armor>	40	</armor>
+      <armor>	65	</armor>
       <devices>	35	</devices>
     </damage>
     <hitDeviceChanceMultiplier>	0.3	</hitDeviceChanceMultiplier>
@@ -4346,21 +4410,6 @@
       <devices>	119	</devices>
     </damage>
   </_88mm_Pzgr39_43>
-  <_88mm_Pzgr39_43_G00>
-    <id>	40012	</id>
-    <userString>	#germany_vehicles:_88mm_Pzgr39_43_G00	</userString>
-    <icon>	ap	</icon>
-    <price>	252	</price>
-    <notInShop>	true	</notInShop>
-    <kind>	ARMOR_PIERCING	</kind>
-    <caliber>	88	</caliber>
-    <isTracer>	true	</isTracer>
-    <effects>	mainArmorPiercing	</effects>
-    <damage>
-      <armor>	200	</armor>
-      <devices>	119	</devices>
-    </damage>
-  </_88mm_Pzgr39_43_G00>
   <_88mm_Pzgr39_43_MapsTraining_Dummy_ATSPG_2>
     <id>	81	</id>
     <userString>	#germany_vehicles:_88mm_Pzgr39_43	</userString>
@@ -5446,12 +5495,12 @@
     <caliber>	200	</caliber>
     <explosionRadius>	7.0	</explosionRadius>
     <hasStun>	true	</hasStun>
-    <stunDuration>	5	</stunDuration>
+    <stunDuration>	7	</stunDuration>
     <isTracer>	true	</isTracer>
     <effects>	comp7AirbombStrike	</effects>
     <damage>
       <armor>	250	</armor>
-      <devices>	200	</devices>
+      <devices>	100	</devices>
     </damage>
     <explosionDamageFactor>	1.0	</explosionDamageFactor>
     <explosionEdgeDamageFactor>	1.0	</explosionEdgeDamageFactor>

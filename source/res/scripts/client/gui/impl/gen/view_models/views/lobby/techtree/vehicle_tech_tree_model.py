@@ -19,7 +19,7 @@ class VehicleTechTreeModel(ViewModel):
     BLUEPRINT_FRAGMENT_INFO = 'blueprintFragmentInfo'
     TECHTREE_NATION_TOOLTIP = 'techtreeNationTooltip'
 
-    def __init__(self, properties=23, commands=16):
+    def __init__(self, properties=25, commands=16):
         super(VehicleTechTreeModel, self).__init__(properties=properties, commands=commands)
 
     @property
@@ -134,61 +134,73 @@ class VehicleTechTreeModel(ViewModel):
     def setEarlyAccessCurrentTokens(self, value):
         self._setNumber(16, value)
 
+    def getMaxDifficulty(self):
+        return self._getNumber(17)
+
+    def setMaxDifficulty(self, value):
+        self._setNumber(17, value)
+
     def getClosePremiumPanelTrigger(self):
-        return self._getReal(17)
+        return self._getReal(18)
 
     def setClosePremiumPanelTrigger(self, value):
-        self._setReal(17, value)
+        self._setReal(18, value)
 
     def getNodes(self):
-        return self._getArray(18)
+        return self._getArray(19)
 
     def setNodes(self, value):
-        self._setArray(18, value)
+        self._setArray(19, value)
 
     @staticmethod
     def getNodesType():
         return NodeTechTreeModel
 
     def getNodesRelation(self):
-        return self._getArray(19)
+        return self._getArray(20)
 
     def setNodesRelation(self, value):
-        self._setArray(19, value)
+        self._setArray(20, value)
 
     @staticmethod
     def getNodesRelationType():
         return NodeRelation
 
     def getVehiclesData(self):
-        return self._getArray(20)
+        return self._getArray(21)
 
     def setVehiclesData(self, value):
-        self._setArray(20, value)
+        self._setArray(21, value)
 
     @staticmethod
     def getVehiclesDataType():
         return VehicleNodeData
 
     def getParagonsUnlockedBranchesToShow(self):
-        return self._getArray(21)
+        return self._getArray(22)
 
     def setParagonsUnlockedBranchesToShow(self, value):
-        self._setArray(21, value)
+        self._setArray(22, value)
 
     @staticmethod
     def getParagonsUnlockedBranchesToShowType():
         return ParagonsUnlockedBranch
 
     def getTechTreeButtons(self):
-        return self._getArray(22)
+        return self._getArray(23)
 
     def setTechTreeButtons(self, value):
-        self._setArray(22, value)
+        self._setArray(23, value)
 
     @staticmethod
     def getTechTreeButtonsType():
         return TechTreeButtons
+
+    def getShowDifficulty(self):
+        return self._getBool(24)
+
+    def setShowDifficulty(self, value):
+        self._setBool(24, value)
 
     def _initialize(self):
         super(VehicleTechTreeModel, self)._initialize()
@@ -209,12 +221,14 @@ class VehicleTechTreeModel(ViewModel):
         self._addBoolProperty('isParagonsResetBranchNeedToShow', False)
         self._addBoolProperty('isParagonsEnabled', False)
         self._addNumberProperty('earlyAccessCurrentTokens', 0)
+        self._addNumberProperty('maxDifficulty', 3)
         self._addRealProperty('closePremiumPanelTrigger', 0.0)
         self._addArrayProperty('nodes', Array())
         self._addArrayProperty('nodesRelation', Array())
         self._addArrayProperty('vehiclesData', Array())
         self._addArrayProperty('paragonsUnlockedBranchesToShow', Array())
         self._addArrayProperty('techTreeButtons', Array())
+        self._addBoolProperty('showDifficulty', False)
         self.onNationChange = self._addCommand('onNationChange')
         self.goToCollectionVehicle = self._addCommand('goToCollectionVehicle')
         self.goToBlueprintView = self._addCommand('goToBlueprintView')

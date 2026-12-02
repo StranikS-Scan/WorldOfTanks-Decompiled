@@ -1,9 +1,9 @@
 # Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/common/items/components/tankmen_components.py
-from debug_utils import LOG_ERROR
 import typing
 import weakref
 import itertools
+from debug_utils import LOG_ERROR
 from constants import IS_CLIENT
 from items.components import component_constants
 from items.components import legacy_stuff
@@ -29,6 +29,7 @@ class SPECIAL_VOICE_TAG(object):
     WITCHES_CREW = 'witchesSpecialVoice'
     HW_CREW = 'crewHWvoice'
     ARIA_CREW = 'ariaCrew'
+    NY_2027_CREW = 'ny27Crew'
     A157F = 'a157FSpecialVoice'
     BP_18_5_STALCRAFT = 'bp18_5_stalcraft_specialVoice'
     DR26_TIMURKA = 'DR26_Timurka_specialVoice'
@@ -48,6 +49,7 @@ class SPECIAL_VOICE_TAG(object):
     WT_2026 = ('wt26_Tapok_specialVoice', 'wt26_Krieger_specialVoice')
     PORTAL_2026 = ('portal26_1_specialVoice', 'portal26_2_specialVoice', 'portal26_3_specialVoice', 'portal26_4_specialVoice')
     WDR_2026 = ('wdr2026_1_specialVoice', 'wdr2026_2_specialVoice', 'wdr2026_3_specialVoice')
+    NY_2027 = ('ny27_girl_specialVoice', 'ny27_boy_specialVoice', 'ny27_cat_specialVoice', 'ny27_dog_specialVoice')
     ALL = (ARIA_2023,
      BUFFON,
      SABATON,
@@ -65,7 +67,8 @@ class SPECIAL_VOICE_TAG(object):
      CELEBRITY_2023,
      A157F,
      BP_18_5_STALCRAFT,
-     DR26_TIMURKA) + BATTLE_OF_BLOGGERS + BATTLE_OF_BLOGGERS_2021 + G_I_JOE_TWITCH_2021 + WHITE_TIGER_EVENT_2021 + WHITE_TIGER_EVENT_2022 + BPH_MT_2022 + MOSFILM_2023 + HW_2023 + KIN_DZA_DZA_2024 + BATTLE_OF_BLOGGERS_2025 + PORTAL_2025 + NY_2026 + WT_2026 + PORTAL_2026 + WDR_2026
+     DR26_TIMURKA,
+     NY_2027_CREW) + BATTLE_OF_BLOGGERS + BATTLE_OF_BLOGGERS_2021 + G_I_JOE_TWITCH_2021 + WHITE_TIGER_EVENT_2021 + WHITE_TIGER_EVENT_2022 + BPH_MT_2022 + MOSFILM_2023 + HW_2023 + KIN_DZA_DZA_2024 + BATTLE_OF_BLOGGERS_2025 + PORTAL_2025 + NY_2026 + WT_2026 + PORTAL_2026 + WDR_2026 + NY_2027
 
 
 class SPECIAL_CREW_TAG(object):
@@ -76,13 +79,15 @@ class SPECIAL_CREW_TAG(object):
     WITCHES_CREW = 'witchesCrew'
     HW_CREW = 'hwCrew'
     ARIA_CREW = 'ariaCrew'
+    NY_2027_CREW = 'ny27Crew'
     ALL = (SABATON,
      OFFSPRING,
      MIHO,
      YHA,
      WITCHES_CREW,
      HW_CREW,
-     ARIA_CREW)
+     ARIA_CREW,
+     NY_2027_CREW)
 
 
 class GROUP_TAG(object):

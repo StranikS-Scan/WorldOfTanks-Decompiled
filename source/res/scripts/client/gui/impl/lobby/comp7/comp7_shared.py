@@ -1,6 +1,7 @@
 # Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/client/gui/impl/lobby/comp7/comp7_shared.py
 import typing
+from comp7_common import COMP7_RANK_IDS_IN_LEADERBOARD
 from gui.impl.gen.view_models.views.lobby.comp7.division_info_model import Division
 from gui.impl.gen.view_models.views.lobby.comp7.main_widget_model import Rank
 from gui.impl.gen.view_models.views.lobby.comp7.season_model import SeasonState
@@ -58,6 +59,14 @@ def getPlayerDivision(rating=None):
         return getPlayerEliteDivision()
     rating = rating if rating else getRating()
     return getPlayerDivisionByRating(rating)
+
+
+def getPlayerRank():
+    return getRankByDivisionId(getPlayerDivision().dvsnID)
+
+
+def playerInLeaderboard():
+    return getPlayerRank().value in COMP7_RANK_IDS_IN_LEADERBOARD
 
 
 @dependency.replace_none_kwargs(lobbyCtx=ILobbyContext)

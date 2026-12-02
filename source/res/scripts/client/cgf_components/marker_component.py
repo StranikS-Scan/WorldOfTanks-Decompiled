@@ -2,23 +2,24 @@
 # Embedded file name: scripts/client/cgf_components/marker_component.py
 import logging
 import typing
-from collections import defaultdict
 import CGF
 import GUI
 import GenericComponents
 import Math
-from GenericComponents import TransformComponent
 import math_utils
+from collections import defaultdict
+from GenericComponents import TransformComponent
 from arena_bonus_type_caps import ARENA_BONUS_TYPE_CAPS
 from cgf_script.bonus_caps_rules import bonusCapsManager
 from cgf_script.component_meta_class import ComponentProperty, CGFMetaTypes, registerComponent
 from cgf_script.managers_registrator import onAddedQuery, onRemovedQuery, autoregister
 from constants import IS_CLIENT
 from frameworks.wulf import ViewStatus
+from gui.impl import backport
 from gui.impl.gen import R
 from helpers import dependency
-from helpers.i18n import makeString
 from gui.shared import events, EVENT_BUS_SCOPE, g_eventBus
+from helpers.i18n import makeString
 from skeletons.gui.impl import IGuiLoader
 if IS_CLIENT:
     from skeletons.gui.battle_session import IBattleSessionProvider
@@ -39,13 +40,31 @@ _logger = logging.getLogger(__name__)
 class MarkerType(object):
     CUSTOM = 'custom'
     MUSEUM_OF_GLORY = 'MuseumOfGlory'
+    RACCOON = 'Raccoon'
+    MACHINE = 'Machine'
+    QUESTS = 'Quests'
 
 
 def _createCustomMarker(lobbyView, markerId, component):
     return lobbyView.as_createCustomMarkerS(markerId, component.icon.replace('gui', '..'), makeString(component.textKey), component.iconPosition)
 
 
-MARKER_CREATORS = {MarkerType.CUSTOM: _createCustomMarker}
+def _createRaccoonMarker(lobbyView, markerId, _):
+    return lobbyView.as_createNewYearObjectMarkerS(markerId, MarkerType.RACCOON, backport.text(R.strings.ny.raccoon.marker.label()))
+
+
+def _createMachineMarker(lobbyView, markerId, _):
+    return lobbyView.as_createNewYearObjectMarkerS(markerId, MarkerType.MACHINE, backport.text(R.strings.ny.machine.marker.label()))
+
+
+def _createQuestsMarker(lobbyView, markerId, _):
+    return lobbyView.as_createNewYearObjectMarkerS(markerId, MarkerType.QUESTS, backport.text(R.strings.ny.quests.marker.label()))
+
+
+MARKER_CREATORS = {MarkerType.CUSTOM: _createCustomMarker,
+ MarkerType.RACCOON: _createRaccoonMarker,
+ MarkerType.MACHINE: _createMachineMarker,
+ MarkerType.QUESTS: _createQuestsMarker}
 
 @registerComponent
 class LobbyFlashMarker(object):
@@ -54,7 +73,10 @@ class LobbyFlashMarker(object):
     textKey = ComponentProperty(type=CGFMetaTypes.STRING, editorName='marker text key', value='#marathon:3dObject/showVideo')
     iconPosition = ComponentProperty(type=CGFMetaTypes.STRING, editorName='icon position', value='')
     createType = ComponentProperty(type=CGFMetaTypes.STRING, editorName='creation method type', value=MarkerType.CUSTOM, annotations={'comboBox': {MarkerType.CUSTOM: MarkerType.CUSTOM,
-                  MarkerType.MUSEUM_OF_GLORY: MarkerType.MUSEUM_OF_GLORY}})
+                  MarkerType.MUSEUM_OF_GLORY: MarkerType.MUSEUM_OF_GLORY,
+                  MarkerType.RACCOON: MarkerType.RACCOON,
+                  MarkerType.MACHINE: MarkerType.MACHINE,
+                  MarkerType.QUESTS: MarkerType.QUESTS}})
 
     def __init__(self, icon=None, textKey=None, iconPosition=None):
         super(LobbyFlashMarker, self).__init__()

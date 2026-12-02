@@ -11,6 +11,7 @@ from chat_commands_consts import BATTLE_CHAT_COMMAND_NAMES
 from chat_commands_consts import getBaseTeamAndIDFromUniqueID
 from chat_commands_consts import MarkerType
 from chat_commands_consts import getUniqueTeamOrControlPointID
+from chat_commands_consts import BASE_CMD_NAMES
 from constants import IS_DEVELOPMENT
 from debug_utils import LOG_DEBUG
 from gui import GUI_SETTINGS
@@ -29,7 +30,6 @@ from gui.shared import g_eventBus
 from gui.shared import events
 from gui.shared import EVENT_BUS_SCOPE
 from messenger import MessengerEntry
-from messenger.proto.bw_chat2.battle_chat_cmd import BASE_CMD_NAMES
 from messenger_common_chat2 import MESSENGER_ACTION_IDS as _ACTIONS
 _C_NAME = settings.CONTAINER_NAME
 _S_NAME = settings.ENTRY_SYMBOL_NAME

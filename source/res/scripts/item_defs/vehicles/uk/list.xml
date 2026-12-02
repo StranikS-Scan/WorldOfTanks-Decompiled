@@ -178,16 +178,6 @@
     <tags>	mediumTank HD mediumTank1 improvedVentilation_class2_user tankRammer_class2_user extraHealthReserve_class3_user antifragmentationLining_medium_user	</tags>
     <level>	5	</level>
   </GB107_Cavalier>
-  <GB107_Cavalier_H>
-    <id>	20001	</id>
-    <userString>	#gb_vehicles:Cavalier_H	</userString>
-    <shortUserString>	#gb_vehicles:Cavalier_H_short	</shortUserString>
-    <description>	#gb_vehicles:Cavalier_H_descr	</description>
-    <price>	1	</price>
-    <notInShop>	true	</notInShop>
-    <tags>	mediumTank private HD lockOutfit lockCrew lockCrewSkills cannot_be_sold lockEquipment lockShells secret portal event_battles mode_hidden builtinStyle restoreWithStyle	</tags>
-    <level>	1	</level>
-  </GB107_Cavalier_H>
   <GB107_Cavalier_SH>
     <id>	162	</id>
     <userString>	#gb_vehicles:Cavalier_SH	</userString>
@@ -442,6 +432,19 @@
     <price>	3400000	</price>
     <tags>	mediumTank role_MT_sniper HD wheeledVehicle wheeledVehicleWithoutFeatures improvedVentilation_class2_user tankRammer_class2_user aimingStabilizer_class1_user extraHealthReserve_class2_user antifragmentationLining_medium_user	</tags>
   </GB123_GSOR_1006_v7>
+  <GB123_GSOR_1006_v7_02>
+    <id>	31021	</id>
+    <userString>	#gb_vehicles:GB123_GSOR_1006_v7_02	</userString>
+    <shortUserString>	#gb_vehicles:GB123_GSOR_1006_v7_02_short	</shortUserString>
+    <description>	#gb_vehicles:GB123_GSOR_1006_v7_02_descr	</description>
+    <shortDescriptionSpecial>	#gb_vehicles:GB123_GSOR_1006_v7_02_short_special	</shortDescriptionSpecial>
+    <longDescriptionSpecial>	#gb_vehicles:GB123_GSOR_1006_v7_02_long_special	</longDescriptionSpecial>
+    <price>	17500	  <gold></gold>
+    </price>
+    <notInShop>	true	</notInShop>
+    <tags>	mediumTank role_MT_sniper HD wheeledVehicle speedometer wheeledVehicleWithoutFeatures improvedVentilation_class2_user aimingStabilizer_class1_user extraHealthReserve_class2_user antifragmentationLining_medium_user secret testTank lockOutfit earn_crystals	</tags>
+    <level>	9	</level>
+  </GB123_GSOR_1006_v7_02>
   <GB124_AEC_Armoured_Car>
     <id>	78	</id>
     <userString>	#gb_vehicles:GB124_AEC_Armoured_Car	</userString>
@@ -676,19 +679,6 @@
     <tags>	heavyTank role_HT_universal HD improvedVentilation_class1_user tankRammer_class1_user aimingStabilizer_class1_user extraHealthReserve_class1_user antifragmentationLining_heavy_user earn_crystals special	</tags>
     <level>	11	</level>
   </GB140_Champion>
-  <GB140_Champion_T>
-    <id>	35003	</id>
-    <userString>	#gb_vehicles:GB140_Champion_T	</userString>
-    <shortUserString>	#gb_vehicles:GB140_Champion_T_short	</shortUserString>
-    <description>	#gb_vehicles:GB140_Champion_T_descr	</description>
-    <shortDescriptionSpecial>	#gb_vehicles:GB140_Champion_T_short_special	</shortDescriptionSpecial>
-    <longDescriptionSpecial>	#gb_vehicles:GB140_Champion_T_long_special	</longDescriptionSpecial>
-    <price>	100	  <gold></gold>
-    </price>
-    <notInShop>	true	</notInShop>
-    <tags>	heavyTank role_HT_universal HD improvedVentilation_class1_user tankRammer_class1_user aimingStabilizer_class1_user extraHealthReserve_class1_user antifragmentationLining_heavy_user earn_crystals special secret testTank lockOutfit	</tags>
-    <level>	11	</level>
-  </GB140_Champion_T>
   <GB141_Celestial_2_51>
     <id>	31013	</id>
     <userString>	#gb_vehicles:GB141_Celestial_2_51	</userString>
@@ -728,6 +718,32 @@
     <tags>	heavyTank role_HT_universal HD siegeMode dualgun charger improvedVentilation_class1_user aimingStabilizer_class1_user extraHealthReserve_class1_user antifragmentationLining_superheavy_user	</tags>
     <level>	8	</level>
   </GB143_Captain>
+  <GB146_Albion>
+    <id>	31016	</id>
+    <userString>	#gb_vehicles:GB146_Albion	</userString>
+    <description>	#gb_vehicles:GB146_Albion_descr	</description>
+    <shortUserString>	#gb_vehicles:GB146_Albion_short	</shortUserString>
+    <shortDescriptionSpecial>	#gb_vehicles:GB146_Albion_short_special	</shortDescriptionSpecial>
+    <longDescriptionSpecial>	#gb_vehicles:GB146_Albion_long_special	</longDescriptionSpecial>
+    <price>	50000	  <gold></gold>
+    </price>
+    <notInShop>	true	</notInShop>
+    <tags>	AT-SPG role_ATSPG_assault HD heavyAT-SPG special improvedVentilation_class1_user tankRammer_class1_user extraHealthReserve_class1_user antifragmentationLining_heavy_user earn_crystals secret testTank lockOutfit private secretExtended	</tags>
+    <level>	11	</level>
+  </GB146_Albion>
+  <GB147_Avalon_Mk_II_76>
+    <id>	31020	</id>
+    <userString>	#gb_vehicles:GB147_Avalon_Mk_II_76	</userString>
+    <description>	#gb_vehicles:GB147_Avalon_Mk_II_76_descr	</description>
+    <shortUserString>	#gb_vehicles:GB147_Avalon_Mk_II_76_short	</shortUserString>
+    <shortDescriptionSpecial>	#gb_vehicles:GB147_Avalon_Mk_II_76_short_special	</shortDescriptionSpecial>
+    <longDescriptionSpecial>	#gb_vehicles:GB147_Avalon_Mk_II_76_long_special	</longDescriptionSpecial>
+    <price>	11000	  <gold></gold>
+    </price>
+    <notInShop>	true	</notInShop>
+    <tags>	lightTank role_LT_universal HD scout dualgun charger improvedVentilation_class3_user aimingStabilizer_class1_user extraHealthReserve_class2_user antifragmentationLining_light_user secret testTank lockOutfit	</tags>
+    <level>	8	</level>
+  </GB147_Avalon_Mk_II_76>
   <GB14_M2>
     <id>	2	</id>
     <userString>	#gb_vehicles:GB14_M2	</userString>

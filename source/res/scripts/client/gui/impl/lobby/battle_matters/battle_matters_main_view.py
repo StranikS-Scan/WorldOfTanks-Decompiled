@@ -105,7 +105,7 @@ class BattleMattersMissionComponent(InjectComponentAdaptor, BattleMattersViewMet
         if self.__tankAcademyController.isEnabled():
             if openVehicleSelection:
                 from tank_academy.gui.impl.lobby.tank_academy.tank_academy_vehicles_selection_view import TankAcademyVehiclesSelectionView
-                return (TankAcademyVehiclesSelectionView, [kwargs.get('tokenID')])
+                return (TankAcademyVehiclesSelectionView, [kwargs.get('tokenID'), kwargs.get('initialTab')])
             from tank_academy.gui.impl.lobby.tank_academy.tank_academy_main_view import TankAcademyMainView
             return (TankAcademyMainView, [])
         if self.__battleMattersController.isPaused():

@@ -31,6 +31,10 @@ from .py_object_wrappers import getDateFormat
 from .py_object_wrappers import caseMap
 from .py_object_wrappers import ResourceType
 from .py_object_wrappers import ResourceDescriptor
+from .py_object_wrappers import MouseEventType
+from .py_object_wrappers import MouseButton
+from .py_object_wrappers import ModifiersEvent
+from .py_object_wrappers import MouseEvent
 from .view.array import Array
 from .view.command import Command
 from .view.view import ViewSettings
@@ -40,4 +44,4 @@ from .windows_system.windows_area import WindowsArea
 from .windows_system.window import WindowSettings
 from .windows_system.window import Window
 from .view.view_model import ViewModel
-__all__ = ('GuiApplication', 'PropertyType', 'PositionAnchor', 'ViewFlags', 'ViewStatus', 'ViewEventType', 'WindowFlags', 'WindowLayer', 'WindowStatus', 'NumberFormatType', 'RealFormatType', 'TimeFormatType', 'DateFormatType', 'CaseType', 'Array', 'Command', 'ViewSettings', 'View', 'ViewEvent', 'WindowsArea', 'WindowSettings', 'Window', 'ViewModel', 'isTranslatedKeyValid', 'isTranslatedTextExisted', 'getTranslatedText', 'getTranslatedPluralText', 'getImagePath', 'getSoundEffectId', 'getLayoutPath', 'getTranslatedTextByResId', 'getTranslatedPluralTextByResId', 'getTranslatedKey', 'getNumberFormat', 'getRealFormat', 'getTimeFormat', 'getDateFormat', 'caseMap', 'ResourceType', 'ResourceDescriptor')
+__all__ = ('GuiApplication', 'PropertyType', 'PositionAnchor', 'ViewFlags', 'ViewStatus', 'ViewEventType', 'WindowFlags', 'WindowLayer', 'WindowStatus', 'NumberFormatType', 'RealFormatType', 'TimeFormatType', 'DateFormatType', 'CaseType', 'Array', 'Command', 'ViewSettings', 'View', 'ViewEvent', 'WindowsArea', 'WindowSettings', 'Window', 'ViewModel', 'isTranslatedKeyValid', 'isTranslatedTextExisted', 'getTranslatedText', 'getTranslatedPluralText', 'getImagePath', 'getSoundEffectId', 'getLayoutPath', 'getTranslatedTextByResId', 'getTranslatedPluralTextByResId', 'getTranslatedKey', 'getNumberFormat', 'getRealFormat', 'getTimeFormat', 'getDateFormat', 'caseMap', 'ResourceType', 'ResourceDescriptor', 'MouseEventType', 'MouseButton', 'ModifiersEvent', 'MouseEvent')

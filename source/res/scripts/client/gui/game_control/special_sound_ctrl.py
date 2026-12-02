@@ -1,9 +1,9 @@
 # Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/client/gui/game_control/special_sound_ctrl.py
-from collections import namedtuple
 import logging
 import ResMgr
 import nations
+from collections import namedtuple
 from account_helpers.settings_core import settings_constants
 from account_helpers.settings_core.options import AltVoicesSetting
 from helpers import dependency
@@ -11,7 +11,7 @@ from SoundGroups import CREW_GENDER_SWITCHES, g_instance as soundGroupInst
 from items import tankmen
 from items.components.tankmen_components import SPECIAL_VOICE_TAG
 from items.components.crew_skins_constants import NO_CREW_SKIN_ID, NO_CREW_SKIN_SOUND_SET
-from items.special_crew import isMihoCrewCompleted, isYhaCrewCompleted, isWitchesCrewCompleted, isHWCrewCompleted, isAriaCrewCompleted
+from items.special_crew import isMihoCrewCompleted, isYhaCrewCompleted, isWitchesCrewCompleted, isHWCrewCompleted, isAriaCrewCompleted, isNY27CrewCompleted
 from items.vehicles import VehicleDescr
 from constants import ITEM_DEFS_PATH, CURRENT_REALM
 from skeletons.account_helpers.settings_core import ISettingsCore
@@ -31,7 +31,8 @@ _isFullCrewCheckers = {SPECIAL_VOICE_TAG.MIHO: isMihoCrewCompleted,
  SPECIAL_VOICE_TAG.YHA: isYhaCrewCompleted,
  SPECIAL_VOICE_TAG.WITCHES_CREW: isWitchesCrewCompleted,
  SPECIAL_VOICE_TAG.HW_CREW: isHWCrewCompleted,
- SPECIAL_VOICE_TAG.ARIA_CREW: isAriaCrewCompleted}
+ SPECIAL_VOICE_TAG.ARIA_CREW: isAriaCrewCompleted,
+ SPECIAL_VOICE_TAG.NY_2027_CREW: isNY27CrewCompleted}
 
 class SpecialSoundCtrl(ISpecialSoundCtrl):
     __lobbyContext = dependency.descriptor(ILobbyContext)

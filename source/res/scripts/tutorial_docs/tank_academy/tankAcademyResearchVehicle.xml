@@ -14,6 +14,7 @@
         <inactivate>	ResearchVehicleDialogOpening	</inactivate>
         <inactivate>	VehicleResearched	</inactivate>
         <inactivate>	BuyVehicleClicked	</inactivate>
+        <run-trigger>	MissionsTabValidationTrigger	</run-trigger>
       </post-effects>
       <runtime-effects>
         <show-hint>	MenuHangarHint	  <condition>
@@ -315,6 +316,12 @@
       <on-effects>
         <close-hint>	ResearchVehicleHint	</close-hint>
         <close-hint>	BuyVehicleHint	</close-hint>
+        <refuse-training></refuse-training>
+      </on-effects>
+    </trigger>
+    <trigger>	MissionsTabValidationTrigger	  <type>	missions-tab-changed	</type>
+      <alias>	BattleMattersMissionView	</alias>
+      <on-effects>
         <refuse-training></refuse-training>
       </on-effects>
     </trigger>

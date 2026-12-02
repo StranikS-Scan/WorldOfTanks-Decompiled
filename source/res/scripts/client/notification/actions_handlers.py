@@ -1308,88 +1308,64 @@ class _OpenTradingCaravanRefill(_OpenShopSalesEventMainView):
         pass
 
 
-class _OpenArmoryYardMain(NavigationDisabledActionHandler):
-    __ctrl = dependency.descriptor(IArmoryYardController)
-    __rerollCtrl = dependency.descriptor(IArmoryYardRerollController)
+class _ArmoryYardBaseActionHandler(NavigationDisabledActionHandler):
+    _ctrl = dependency.descriptor(IArmoryYardController)
+    _rerollCtrl = dependency.descriptor(IArmoryYardRerollController)
 
     @classmethod
     def getNotType(cls):
         return NOTIFICATION_TYPE.MESSAGE
 
-    @classmethod
-    def getActions(cls):
-        pass
-
     def doAction(self, model, entityID, action):
-        rerollContext = self.__rerollCtrl.getRerollContext()
+        rerollContext = self._rerollCtrl.getRerollContext()
         if rerollContext is not None:
-            self.__ctrl.goToArmoryYard(tabId=ArmoryTabId.QUESTS, ctx=rerollContext)
+            self._ctrl.goToArmoryYard(tabId=ArmoryTabId.QUESTS, ctx=rerollContext)
         else:
-            self.__ctrl.goToArmoryYard()
+            self._goToArmoryYard()
         return
 
+    def _goToArmoryYard(self):
+        raise NotImplementedError()
 
-class _OpenArmoryYardBuyView(NavigationDisabledActionHandler):
-    __ctrl = dependency.descriptor(IArmoryYardController)
-    __rerollCtrl = dependency.descriptor(IArmoryYardRerollController)
 
-    @classmethod
-    def getNotType(cls):
-        return NOTIFICATION_TYPE.MESSAGE
+class _OpenArmoryYardMain(_ArmoryYardBaseActionHandler):
 
     @classmethod
     def getActions(cls):
         pass
 
-    def doAction(self, model, entityID, action):
-        rerollContext = self.__rerollCtrl.getRerollContext()
-        if rerollContext is not None:
-            self.__ctrl.goToArmoryYard(tabId=ArmoryTabId.QUESTS, ctx=rerollContext)
-        else:
-            self.__ctrl.goToArmoryYard(ctx={'loadBuyView': True})
-        return
+    def _goToArmoryYard(self):
+        self._ctrl.goToArmoryYard()
 
 
-class _OpenArmoryYardQuest(NavigationDisabledActionHandler):
-    __ctrl = dependency.descriptor(IArmoryYardController)
-    __rerollCtrl = dependency.descriptor(IArmoryYardRerollController)
-
-    @classmethod
-    def getNotType(cls):
-        return NOTIFICATION_TYPE.MESSAGE
+class _OpenArmoryYardBuyView(_ArmoryYardBaseActionHandler):
 
     @classmethod
     def getActions(cls):
         pass
 
-    def doAction(self, model, entityID, action):
-        rerollContext = self.__rerollCtrl.getRerollContext()
-        if rerollContext is not None:
-            self.__ctrl.goToArmoryYard(tabId=ArmoryTabId.QUESTS, ctx=rerollContext)
-        else:
-            self.__ctrl.goToArmoryYardQuests()
-        return
+    def _goToArmoryYard(self):
+        self._ctrl.goToArmoryYard(ctx={'loadBuyView': True})
 
 
-class _OpenArmoryYardRerollQuest(NavigationDisabledActionHandler):
-    __ctrl = dependency.descriptor(IArmoryYardController)
-    __rerollCtrl = dependency.descriptor(IArmoryYardRerollController)
-
-    @classmethod
-    def getNotType(cls):
-        return NOTIFICATION_TYPE.MESSAGE
+class _OpenArmoryYardQuest(_ArmoryYardBaseActionHandler):
 
     @classmethod
     def getActions(cls):
         pass
 
-    def doAction(self, model, entityID, action):
-        rerollContext = self.__rerollCtrl.getRerollContext()
-        if rerollContext is not None:
-            self.__ctrl.goToArmoryYard(tabId=ArmoryTabId.QUESTS, ctx=rerollContext)
-        else:
-            self.__ctrl.goToArmoryYard(tabId=ArmoryTabId.PROGRESS)
-        return
+    def _goToArmoryYard(self):
+        self._ctrl.goToArmoryYardQuests()
+
+
+class _OpenArmoryYardRerollQuest(_ArmoryYardBaseActionHandler):
+
+    @classmethod
+    def getActions(cls):
+        pass
+
+    def _goToArmoryYard(self):
+        self._ctrl.goToArmoryYard(tabId=ArmoryTabId.PROGRESS)
 
 
 class _OpenWotPlusIntroView(ActionHandler):
@@ -1607,6 +1583,22 @@ class _OpenSystemMixerVolumeDisabledPageHandler(ActionHandler):
         showSystemMixerVolumeDisabledPage()
 
 
+class _FixSystemMixerVolumeHandler(ActionHandler):
+    from skeletons.gui.sounds import ISoundsController
+    __soundsCtrl = dependency.descriptor(ISoundsController)
+
+    @classmethod
+    def getNotType(cls):
+        return NOTIFICATION_TYPE.MESSAGE
+
+    @classmethod
+    def getActions(cls):
+        pass
+
+    def handleAction(self, model, entityID, action):
+        self.__soundsCtrl.fixSystemMixerVolume()
+
+
 _AVAILABLE_HANDLERS = (ShowBattleResultsHandler,
  ShowFortBattleResultsHandler,
  OpenPollHandler,
@@ -1687,7 +1679,8 @@ _AVAILABLE_HANDLERS = (ShowBattleResultsHandler,
  ParagonsSelectRewardViewHandler,
  _OpenBattleMattersHandler,
  _BattleMattersTaskReminder,
- _OpenSystemMixerVolumeDisabledPageHandler)
+ _OpenSystemMixerVolumeDisabledPageHandler,
+ _FixSystemMixerVolumeHandler)
 registerNotificationsActionsHandlers(_AVAILABLE_HANDLERS)
 
 class NotificationsActionsHandlers(object):

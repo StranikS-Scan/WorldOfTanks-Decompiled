@@ -1,8 +1,7 @@
 <engine_config.xml>
-  <xmlns:xmlref>	http://bwt/xmlref	</xmlns:xmlref>
   <personality>	game	</personality>
   <appTitle>	Мир танков	</appTitle>
-  <preferences>	preferences_ct.xml	</preferences>
+  <preferences>	preferences.xml	</preferences>
   <enableBalanceCPU>	true	</enableBalanceCPU>
   <enableServerTimeSync>	true	</enableServerTimeSync>
   <lod>
@@ -208,8 +207,8 @@
     <dumpTimeout>	600000	</dumpTimeout>
     <reportArchiveSizeThresholdKb>	1024	</reportArchiveSizeThresholdKb>
     <reportTimeoutDisconnections>	false	</reportTimeoutDisconnections>
-    <reportCriticalMessages>	true	</reportCriticalMessages>
-    <reportScriptExceptions>	true	</reportScriptExceptions>
+    <reportCriticalMessages>	false	</reportCriticalMessages>
+    <reportScriptExceptions>	false	</reportScriptExceptions>
   </cat_config>
   <debug>
     <framesCount>	0	</framesCount>
@@ -346,6 +345,9 @@
           <name>	music_interactive.bnk	</name>
         </bank>
         <bank>
+          <name>	music_interactive_alternative.bnk	</name>
+        </bank>
+        <bank>
           <name>	music_interactive_part_01.pck	</name>
         </bank>
         <bank>
@@ -394,6 +396,9 @@
           <name>	music_interactive_part_16.pck	</name>
         </bank>
         <bank>
+          <name>	music_interactive_alternative_part_01.pck	</name>
+        </bank>
+        <bank>
           <name>	wheel_vehicle_GUI.pck	</name>
         </bank>
         <bank>
@@ -415,10 +420,19 @@
           <name>	vo_context_hints.bnk	</name>
         </bank>
         <bank>
-          <name>	ev_portal_music.bnk	</name>
+          <name>	hangar_h03_mt_ny_voiceover.bnk	</name>
         </bank>
         <bank>
-          <name>	ev_portal_music.pck	</name>
+          <name>	hangar_h03_mt_ny_voiceover.pck	</name>
+        </bank>
+        <bank>
+          <name>	hangar_h03_mt_ny_celeb_vo.bnk	</name>
+        </bank>
+        <bank>
+          <name>	hangar_h03_mt_ny_celeb_vo.pck	</name>
+        </bank>
+        <bank>
+          <name>	newyear_rewards_gui.bnk	</name>
         </bank>
       </SFX_soundbanks_loadonce>
       <SFX_soundbanks_hangar>
@@ -639,6 +653,9 @@
           <name>	style_3D_R169_ST_II_3Dst_Oberon.bnk	</name>
         </bank>
         <bank>
+          <name>	style_3D_A97_M41_Bulldog_02_3Dst_01.bnk	</name>
+        </bank>
+        <bank>
           <name>	style_3D_R87_T62A_3dst_02.bnk	</name>
         </bank>
         <bank>
@@ -646,6 +663,9 @@
         </bank>
         <bank>
           <name>	style_3D_G194_E_50_GT_Alkett_Prod_02_3Dst_Hertz.bnk	</name>
+        </bank>
+        <bank>
+          <name>	style_3D_R250_NST_130_03_3Dst_01.bnk	</name>
         </bank>
       </SFX_soundbanks_hangar>
       <SFX_soundbanks_login>
@@ -844,6 +864,9 @@
           <name>	style_3D_R169_ST_II_3Dst_Oberon.bnk	</name>
         </bank>
         <bank>
+          <name>	style_3D_A97_M41_Bulldog_02_3Dst_01.bnk	</name>
+        </bank>
+        <bank>
           <name>	style_3D_R87_T62A_3dst_02.bnk	</name>
         </bank>
         <bank>
@@ -851,6 +874,9 @@
         </bank>
         <bank>
           <name>	style_3D_G194_E_50_GT_Alkett_Prod_02_3Dst_Hertz.bnk	</name>
+        </bank>
+        <bank>
+          <name>	style_3D_R250_NST_130_03_3Dst_01.bnk	</name>
         </bank>
       </SFX_soundbanks_arena>
       <SFX_soundbanks_editor>
@@ -1055,6 +1081,17 @@
     </suppress>
     <logToMessageLogger>	false	</logToMessageLogger>
     <loggerID>	111	</loggerID>
+    <webRTCLogLevel>	4	</webRTCLogLevel>
+    <file>	voip.log	  <enabled>	true	</enabled>
+      <category>	Voip	</category>
+      <source>	CPP	</source>
+      <openMode>	a	</openMode>
+      <maxSizeKB>	2048	</maxSizeKB>
+      <trimToKB>	512	</trimToKB>
+      <showTime>	true	</showTime>
+      <disableBuffering>	false	</disableBuffering>
+      <messageLength>	8192	</messageLength>
+    </file>
     <file>	game.log	  <enabled>	true	</enabled>
       <openMode>	a	</openMode>
       <maxSizeKB>	2048	</maxSizeKB>
@@ -1117,5 +1154,4 @@
       <cpuCoresThreshold>	5	</cpuCoresThreshold>
     </taskSystem>
   </gameface>
-  <merge>	append	</merge>
 </engine_config.xml>

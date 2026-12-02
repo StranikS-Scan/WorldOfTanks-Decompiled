@@ -302,12 +302,15 @@ class LobbySimpleEvent(HasCtxEvent):
     WAITING_SHOWN = 'waitingShown'
     WAITING_HIDDEN = 'waitingHidden'
     BATTLE_RESULTS_POSTED = 'battleResultsPosted'
+    TURN_LOBBY_DRAGGING_OFF = 'turnLobbyDraggingOff'
     BATTLE_RESULTS_SHOW_QUEST = 'battleResultsWindowShowQuest'
     CHANGE_SOUND_ENVIRONMENT = 'changeSoundEnvironment'
     VEHICLE_PREVIEW_HIDDEN = 'vehiclePreviewHidden'
     ENTITY_TOOLTIP_SHOW = 'entityTooltipShow'
     ENTITY_TOOLTIP_HIDE = 'entityTooltipHide'
     HANGAR_STATUS_CHANGED = 'hangarStatusChanged'
+    SWITCH_NEW_YEAR_VIEW = 'switchNewYearView'
+    SHOW_LOOT_BOX_VIEW = 'showLootBoxView'
 
 
 class MissionsEvent(HasCtxEvent):
@@ -636,6 +639,7 @@ class VehicleBuyEvent(HasCtxEvent):
 
 
 class HangarVehicleEvent(HasCtxEvent):
+    ON_HERO_TANK_LABEL_UPDATE_REQUIRED = 'hangarVehicle/onHeroTankLabelUpdateRequired'
     ON_HERO_TANK_LOADED = 'hangarVehicle/onHeroTankLoaded'
     ON_HERO_TANK_DESTROY = 'hangarVehicle/onHeroTankDestroy'
     ON_PLATOON_TANK_LOADED = 'hangarVehicle/onPlatoonTankLoaded'
@@ -663,6 +667,30 @@ class HangarCustomizationEvent(HasCtxEvent):
 class SeniorityAwardsEvent(HasCtxEvent):
     ON_REWARD_VIEW_CLOSED = 'seniorityAwards/onRewardViewClosed'
     ON_ENTRY_VIEW_LOADED = 'seniorityAwards/onEntryViewLoaded'
+
+
+class LootboxesEvent(HasCtxEvent):
+    ON_REWARD_VIEW_CLOSED = 'lootboxes/onRewardViewClosed'
+    ON_MULTI_OPEN_VIEW_CLOSED = 'lootboxes/onMultiOpenViewClosed'
+    ON_SHOW_SPECIAL_REWARDS_CLOSED = 'lootboxes/onShowSpecialRewardsClosed'
+    ON_ENTRY_VIEW_LOADED = 'lootboxes/onEntryViewLoaded'
+    ON_MAIN_VIEW_CLOSED = 'lootboxes/onMainViewClosed'
+    ON_OPENING_START = 'lootboxes/onOpeningStart'
+    ON_OPENING_END = 'lootboxes/onOpeningEnd'
+    ON_OPEN_LOOTBOX = 'lootboxes/onOpenNext'
+    NEED_SHOW_REWARDS = 'lootboxes/needShowRewards'
+    NEED_STOP_ENTRY_VIDEO = 'lootboxes/needStopEntryVideo'
+    REMOVE_HIDE_VIEW = 'lootboxes/removeHideView'
+    HIDE_COMPLETE = 'lootboxes/hideComplete'
+    ON_VIDEO_OFF_MOVIE_LOADED = 'lootboxes/onVideoOffMovieLoaded'
+    ON_VIDEO_LOAD_ERROR = 'lootboxes/onVideoLoadError'
+    ON_TAB_SELECTED = 'lootboxes/onTabSelected'
+    NEED_DELIVERY_VIDEO_START = 'lootboxes/needDeliveryVideoStart'
+    NEED_DELIVERY_VIDEO_STOP = 'lootboxes/needDeliveryVideoStop'
+    ON_DELIVERY_VIDEO_END = 'lootboxes/onDeliveryVideoEnd'
+    ON_BOX_TRANSITION_END = 'lootboxes/onBoxTransitionEnd'
+    ON_STATISTICS_RESET = 'lootboxes/onStatisticsReset'
+    SWITCH_BOX_HOVER = 'lootboxes/switchBoxHover'
 
 
 class ReferralProgramEvent(HasCtxEvent):
@@ -879,3 +907,9 @@ class RespawnViewEvent(SharedEvent):
 
 class SummerSaleViewEvent(SharedEvent):
     ON_CLOSE_REWARD_VIEW = 'ON_CLOSE_REWARD_VIEW'
+    ON_REWARD_VIEW_SHOWN = 'ON_REWARD_VIEW_SHOWN'
+
+
+class GiftSystemOperationEvent(HasCtxEvent):
+    GIFT_SENT = 'GiftSentEvent'
+    GIFT_OPENED = 'GiftOpenedEvent'

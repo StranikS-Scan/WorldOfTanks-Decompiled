@@ -21,6 +21,7 @@ class RES_COMMON(object):
     MAPS_ICONS_CUSTOMIZATION_CART_BG = '../maps/icons/customization/cart/bg.png'
     MAPS_ICONS_CUSTOMIZATION_PROGRESSION_STYLES_STAGE_SWITCHER_BG = '../maps/icons/customization/progression_styles/stage_switcher/bg.png'
     MAPS_ICONS_CUSTOMIZATION_TOOLBAR_EXTENDED_BG = '../maps/icons/customization/toolbar/extended/bg.png'
+    MAPS_ICONS_DAILY_NEWYEAR_BG = '../maps/icons/daily/newYear/bg.png'
     MAPS_ICONS_DEDICATION_BG = '../maps/icons/dedication/bg.png'
     MAPS_ICONS_DEMOUNTKIT_BG = '../maps/icons/demountKit/bg.png'
     MAPS_ICONS_EARLY_ACCESS_BUY_TOKENS_CARD_BIG_BG = '../maps/icons/early_access/buy_tokens/card_big/bg.png'

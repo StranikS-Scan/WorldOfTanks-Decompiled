@@ -88,7 +88,7 @@ class _ItemsData(object):
         return self._nodes[nodeIdx] if self._nodes is not None and nodeIdx is not None else None
 
     def getNodeIndex(self, nodeId):
-        return self._nodesIdx[nodeId] if self._nodesIdx is not None else None
+        return self._nodesIdx.get(nodeId) if self._nodesIdx is not None else None
 
     def getNodeByIndex(self, idx):
         return self._nodes[idx] if self._nodes is not None and idx is not None else None

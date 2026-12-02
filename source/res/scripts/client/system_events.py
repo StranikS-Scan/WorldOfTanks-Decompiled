@@ -7,6 +7,7 @@ class SystemEvents(EntityEvents):
     def __init__(self):
         super(SystemEvents, self).__init__()
         self.onDependencyConfigReady = self._createEvent()
+        self.onDependencyManagerCreated = self._createEvent()
 
 
 g_systemEvents = SystemEvents()

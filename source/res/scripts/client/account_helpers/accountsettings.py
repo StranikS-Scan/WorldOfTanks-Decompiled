@@ -81,7 +81,6 @@ ORDERS_FILTER = 'ORDERS_FILTER'
 CURRENT_VEHICLE = 'current'
 ROYALE_VEHICLE = 'ROYALE_VEHICLE'
 BOOTCAMP_VEHICLE = 'BOOTCAMP_VEHICLE'
-PORTAL_VEHICLE = 'PORTAL_VEHICLE'
 LOBBY_MENU_MANUAL_TRIGGER_SHOWN = 'lobby_menu_manual_trigger_shown'
 LOBBY_MENU_BOOTCAMP_TRIGGER_SHOWN = 'lobby_menu_bootcamp_trigger_shown'
 MANUAL_NEW_CONTENT = 'manual_new_content'
@@ -292,30 +291,18 @@ ACHIEVEMENTS_EDITING_ENABLED_STATUS = 'achievementsEditingEnabledStatus'
 ACHIEVEMENTS_MEDAL_ADDED_STATUS = 'achievementsMedalAddedStatus'
 ACHIEVEMENTS_RATING_CHANGED_STATUS = 'achievementsRatingChangedStatus'
 ACHIEVEMENTS_MEDAL_COUNT_INFO = 'achievementsMedalCountInfo'
-NEW_YEAR = 'newYear'
-NY_DAILY_QUESTS_VISITED = 'NYDailyQuestsVisited'
-NY_BONUS_DAILY_QUEST_VISITED = 'NYBonusDailyQuestVisited'
-NY_OLD_COLLECTIONS_BY_YEAR_VISITED = 'NYOldCollectionsByYearVisited'
-NY_OLD_REWARDS_BY_YEAR_VISITED = 'NYOldRewardsByYearVisited'
-NY_LAST_SEEN_LEVEL_INFO = 'NYLastSeenLevelInfo'
-NY_LAST_SEEN_TOTAL_BONUS = 'NYLastSeenTotalBonus'
-NY_INTRO_SEEN = 'NYIntroSeen'
-NY_DAILY_QUESTS_HOVERED = 'NYDailyQuestsHovered'
-NY_WEEKLY_QUESTS_HOVERED = 'NYWeeklyQuestsHovered'
-NY_DAILY_MEDIA = 'NYDailyMedia'
-NY_GENERATION_TIME = 'NYGenerationTime'
-NY_DAILY_VIDEO_DAY_VISITED = 'NYFirstVideoDayVisited'
-NY_DAILY_VIDEO_VISITED_AT = 'NYFirstVideoVisitedAt'
-NY_FIRST_VIDEO_SHUFFLE = 'NYFirstVideoShuffle'
-NY_ACTIVE_WIDGET_TRANSITION_SHOWN = 'NyActiveWidgetTransitionShown'
-NY_PET_SLOT_VISITED = 'NyPetSlotVisited'
-NY_GREETINGS_SEEN = 'NYGreetingsSeen'
 PREMIUM_QUESTS_NOTIFICATION = 'PremiumPurchased'
 DEFERRED_LOG_PLAYER_SETTINGS_ACTIONS = 'DeferredLogPlayerSettingsActions'
 DYNAMIC_SETTINGS_REPOSITORY = 'dynamicSettingsRepository'
 SHOWN_SUMMER_SALE_INTRO = 'shownSummerSaleIntro'
 SESSION_PROGRESS_REWARDS_LAST_SEEN_STEP = 'sessionProgressLastSeenStep'
 SESSION_PROGRESS_REWARDS_WIDGET_LAST_SEEN_STEP = 'sessionProgressWidgetSeenStep'
+SHOWN_CUSTOMIZATION_RESOURCE_INTRO = 'shownCustomizationResourceIntro'
+CUSTOMIZATION_RESOURCE_LIMIT_UPDATED = 'customizationResourceLimitUpdated'
+CUSTOMIZATION_RESOURCE_LAST_CLICK_WEEK = 'customizationResourceLastClickWeek'
+CUSTOMIZATION_RESOURCE_EXCHANGE_PENDING = 'customizationResourceExchangePending'
+CUSTOMIZATION_RESOURCE_EVENT_DISABLED_MSG_SEEN = 'customizationResourceEventDisabledMsgSeen'
+CUSTOMIZATION_RESOURCE_EXCHANGE_DISABLED_MSG_SEEN = 'customizationResourceExchangeDisabledMsgSeen'
 
 class BattleMatters(object):
     BATTLE_MATTERS_SETTINGS = 'battleMattersSettings'
@@ -558,7 +545,10 @@ DEFAULT_VALUES = {KEY_FILTERS: {STORE_TAB: 0,
                                    'role_SPG_flame': False,
                                    'role_SPG_assault': False},
                CAROUSEL_FILTER_CLIENT_1: {'searchNameVehicle': '',
-                                          'clanRented': False},
+                                          'clanRented': False,
+                                          'difficulty_1': False,
+                                          'difficulty_2': False,
+                                          'difficulty_3': False},
                BATTLEPASS_CAROUSEL_FILTER_CLIENT_1: {'battlePassSeason': 0},
                RANKED_CAROUSEL_FILTER_1: {'ussr': False,
                                           'germany': False,
@@ -1040,7 +1030,6 @@ DEFAULT_VALUES = {KEY_FILTERS: {STORE_TAB: 0,
  KEY_FAVORITES: {BOOTCAMP_VEHICLE: 0,
                  CURRENT_VEHICLE: 0,
                  ROYALE_VEHICLE: 0,
-                 PORTAL_VEHICLE: 0,
                  FALLOUT_VEHICLES: {}},
  KEY_MANUAL: {LOBBY_MENU_MANUAL_TRIGGER_SHOWN: False,
               LOBBY_MENU_BOOTCAMP_TRIGGER_SHOWN: False,
@@ -1307,8 +1296,7 @@ DEFAULT_VALUES = {KEY_FILTERS: {STORE_TAB: 0,
                                                                                        'progressViewType': True,
                                                                                        'progressViewConditions': True},
                                                             'feedbackDamageIndicator': {'damageIndicatorAllies': True},
-                                                            'feedbackSixthSense': {'indicatorSize': 0,
-                                                                                   'indicatorAlpha': 100}},
+                                                            'feedbackSixthSense': {'indicatorAlpha': True}},
                                        'ControlsSettings': {'highlightLocation': True,
                                                             'showQuestProgress': True,
                                                             'chargeFire': True,
@@ -1464,40 +1452,14 @@ DEFAULT_VALUES = {KEY_FILTERS: {STORE_TAB: 0,
                                  LOOT_BOXES_STATS_HINT_STATE: 0,
                                  LOOT_BOXES_STATS_NO_BOX_HINT_STATE: 0,
                                  KEY_LOOTBOX_TRIGGER_HINT_SHOWN: False},
-                NEW_YEAR: {NY_DAILY_QUESTS_VISITED: False,
-                           NY_BONUS_DAILY_QUEST_VISITED: False,
-                           NY_OLD_COLLECTIONS_BY_YEAR_VISITED: {18: False,
-                                                                19: False,
-                                                                20: False,
-                                                                21: False,
-                                                                22: False,
-                                                                23: False,
-                                                                24: False},
-                           NY_OLD_REWARDS_BY_YEAR_VISITED: {18: False,
-                                                            19: False,
-                                                            20: False,
-                                                            21: False,
-                                                            22: False,
-                                                            23: False,
-                                                            24: False},
-                           NY_LAST_SEEN_LEVEL_INFO: {'level': 1,
-                                                     'points': 0},
-                           NY_INTRO_SEEN: False,
-                           NY_LAST_SEEN_TOTAL_BONUS: 0,
-                           NY_DAILY_QUESTS_HOVERED: {},
-                           NY_WEEKLY_QUESTS_HOVERED: {},
-                           NY_DAILY_MEDIA: [],
-                           NY_GENERATION_TIME: 0,
-                           NY_DAILY_VIDEO_VISITED_AT: 0,
-                           NY_DAILY_VIDEO_DAY_VISITED: False,
-                           NY_FIRST_VIDEO_SHUFFLE: False,
-                           NY_ACTIVE_WIDGET_TRANSITION_SHOWN: False,
-                           NY_PET_SLOT_VISITED: False,
-                           NY_GREETINGS_SEEN: False},
                 DEFERRED_LOG_PLAYER_SETTINGS_ACTIONS: {SettingsLogActions.SETTINGS_INITED},
                 SHOWN_SUMMER_SALE_INTRO: False,
                 SESSION_PROGRESS_REWARDS_LAST_SEEN_STEP: 0,
-                SESSION_PROGRESS_REWARDS_WIDGET_LAST_SEEN_STEP: -1},
+                SESSION_PROGRESS_REWARDS_WIDGET_LAST_SEEN_STEP: -1,
+                SHOWN_CUSTOMIZATION_RESOURCE_INTRO: False,
+                CUSTOMIZATION_RESOURCE_LIMIT_UPDATED: True,
+                CUSTOMIZATION_RESOURCE_LAST_CLICK_WEEK: 0,
+                CUSTOMIZATION_RESOURCE_EXCHANGE_PENDING: False},
  KEY_COUNTERS: {NEW_HOF_COUNTER: {PROFILE_CONSTANTS.HOF_ACHIEVEMENTS_BUTTON: True,
                                   PROFILE_CONSTANTS.HOF_VEHICLES_BUTTON: True,
                                   PROFILE_CONSTANTS.HOF_VIEW_RATING_BUTTON: True},
@@ -1522,6 +1484,8 @@ DEFAULT_VALUES = {KEY_FILTERS: {STORE_TAB: 0,
                      PROGRESSIVE_REWARD_VISITED: False,
                      VIEWED_OFFERS: set(),
                      OFFERS_DISABLED_MSG_SEEN: False,
+                     CUSTOMIZATION_RESOURCE_EVENT_DISABLED_MSG_SEEN: False,
+                     CUSTOMIZATION_RESOURCE_EXCHANGE_DISABLED_MSG_SEEN: False,
                      BLUEPRINTS_CONVERT_SALE_STARTED_SEEN: False,
                      CLAN_NEWS_SEEN: False,
                      SENIORITY_AWARDS_COINS_REMINDER_SHOWN_TIMESTAMP: None,
@@ -1745,7 +1709,7 @@ def _recursiveStep(defaultDict, savedDict, finalDict):
                 _recursiveStep(defaultElement, savedElement, finalDict[key])
             else:
                 finalDict[key] = deepcopy(defaultElement)
-        if savedElement is not None:
+        if savedElement is not None and isinstance(savedElement, type(defaultElement)):
             finalDict[key] = savedElement
         finalDict[key] = defaultElement
 
@@ -2360,19 +2324,6 @@ class AccountSettings(object):
             if currVersion < 67:
                 for key, section in _filterAccountSection(ads):
                     accSettings = AccountSettings._readSection(section, KEY_SETTINGS)
-                    if NEW_YEAR in accSettings.keys():
-                        accSettings.deleteSection(NEW_YEAR)
-                    accUiFlags = AccountSettings._readSection(section, KEY_UI_FLAGS)
-                    for uiKey in {NY_DAILY_QUESTS_VISITED,
-                     NY_BONUS_DAILY_QUEST_VISITED,
-                     NY_OLD_COLLECTIONS_BY_YEAR_VISITED,
-                     NY_OLD_REWARDS_BY_YEAR_VISITED,
-                     NY_LAST_SEEN_LEVEL_INFO,
-                     'NYCelebrityQuestsCompletedMask',
-                     'NYCelebrityQuestsVisitedMask',
-                     'NYCelebrityCompletedQuestsAnimationShownMask'}.intersection(accUiFlags.keys()):
-                        accUiFlags.deleteSection(uiKey)
-
                     if GUI_LOOT_BOXES in accSettings.keys():
                         lootBoxesSettings = _unpack(accSettings[GUI_LOOT_BOXES].asString)
                         lootBoxesSettings[LOOT_BOXES_INTRO_SHOWN] = False
@@ -2570,8 +2521,8 @@ class AccountSettings(object):
         return cls._getValue(name, KEY_SETTINGS)
 
     @classmethod
-    def setSettings(cls, name, value):
-        cls._setValue(name, value, KEY_SETTINGS)
+    def setSettings(cls, name, value, force=False):
+        cls._setValue(name, value, KEY_SETTINGS, force)
 
     @staticmethod
     def getManualData(name):

@@ -1489,7 +1489,7 @@
         <item>	blue	  <name>	highlight	</name>
           <type>	string	</type>
         </item>
-        <item>	True	  <name>	achievable	</name>
+        <item>	False	  <name>	achievable	</name>
           <type>	bool	</type>
         </item>
       </value>
@@ -5826,6 +5826,225 @@
           <type>	int	</type>
         </item>
         <item>	4.2	  <name>	weight	</name>
+          <type>	float	</type>
+        </item>
+        <item>	gold	  <name>	highlight	</name>
+          <type>	string	</type>
+        </item>
+        <item>	False	  <name>	achievable	</name>
+          <type>	bool	</type>
+        </item>
+      </value>
+    </badge>
+    <badge>
+      <name>	comp7_6_2_master	</name>
+      <type>	dict	</type>
+      <value>
+        <item>	31079	  <name>	id	</name>
+          <type>	int	</type>
+        </item>
+        <item>	4.271	  <name>	weight	</name>
+          <type>	float	</type>
+        </item>
+        <item>	14	  <name>	group	</name>
+          <type>	int	</type>
+        </item>
+        <item>	1	  <name>	class	</name>
+          <type>	int	</type>
+        </item>
+        <item>	blue	  <name>	highlight	</name>
+          <type>	string	</type>
+        </item>
+        <item>	False	  <name>	achievable	</name>
+          <type>	bool	</type>
+        </item>
+      </value>
+    </badge>
+    <badge>
+      <name>	comp7_6_2_elite	</name>
+      <type>	dict	</type>
+      <value>
+        <item>	31080	  <name>	id	</name>
+          <type>	int	</type>
+        </item>
+        <item>	4.272	  <name>	weight	</name>
+          <type>	float	</type>
+        </item>
+        <item>	14	  <name>	group	</name>
+          <type>	int	</type>
+        </item>
+        <item>	1	  <name>	class	</name>
+          <type>	int	</type>
+        </item>
+        <item>	blue	  <name>	highlight	</name>
+          <type>	string	</type>
+        </item>
+        <item>	False	  <name>	achievable	</name>
+          <type>	bool	</type>
+        </item>
+      </value>
+    </badge>
+    <badge>
+      <name>	comp7_6_2_elite_suffix	</name>
+      <type>	dict	</type>
+      <value>
+        <item>	31081	  <name>	id	</name>
+          <type>	int	</type>
+        </item>
+        <item>	20.0	  <name>	weight	</name>
+          <type>	float	</type>
+        </item>
+        <item>	19	  <name>	group	</name>
+          <type>	int	</type>
+        </item>
+        <item>	3	  <name>	class	</name>
+          <type>	int	</type>
+        </item>
+        <item>	2	  <name>	layout	</name>
+          <type>	int	</type>
+        </item>
+        <item>	1	  <name>	type	</name>
+          <type>	int	</type>
+        </item>
+        <item>	False	  <name>	achievable	</name>
+          <type>	bool	</type>
+        </item>
+      </value>
+    </badge>
+    <badge>
+      <name>	cumulative_leaderboard_27_top_25	</name>
+      <type>	dict	</type>
+      <value>
+        <item>	31082	  <name>	id	</name>
+          <type>	int	</type>
+        </item>
+        <item>	0.999	  <name>	weight	</name>
+          <type>	float	</type>
+        </item>
+        <item>	gold	  <name>	highlight	</name>
+          <type>	string	</type>
+        </item>
+        <item>	False	  <name>	achievable	</name>
+          <type>	bool	</type>
+        </item>
+      </value>
+    </badge>
+    <badge>
+      <name>	cumulative_leaderboard_27_top_100	</name>
+      <type>	dict	</type>
+      <value>
+        <item>	31083	  <name>	id	</name>
+          <type>	int	</type>
+        </item>
+        <item>	0.999	  <name>	weight	</name>
+          <type>	float	</type>
+        </item>
+        <item>	gold	  <name>	highlight	</name>
+          <type>	string	</type>
+        </item>
+        <item>	False	  <name>	achievable	</name>
+          <type>	bool	</type>
+        </item>
+      </value>
+    </badge>
+    <badge>
+      <name>	cumulative_leaderboard_27_top_500	</name>
+      <type>	dict	</type>
+      <value>
+        <item>	31084	  <name>	id	</name>
+          <type>	int	</type>
+        </item>
+        <item>	0.999	  <name>	weight	</name>
+          <type>	float	</type>
+        </item>
+        <item>	gold	  <name>	highlight	</name>
+          <type>	string	</type>
+        </item>
+        <item>	False	  <name>	achievable	</name>
+          <type>	bool	</type>
+        </item>
+      </value>
+    </badge>
+    <badge>
+      <name>	cumulative_leaderboard_27_top_2500	</name>
+      <type>	dict	</type>
+      <value>
+        <item>	31085	  <name>	id	</name>
+          <type>	int	</type>
+        </item>
+        <item>	0.999	  <name>	weight	</name>
+          <type>	float	</type>
+        </item>
+        <item>	gold	  <name>	highlight	</name>
+          <type>	string	</type>
+        </item>
+        <item>	False	  <name>	achievable	</name>
+          <type>	bool	</type>
+        </item>
+      </value>
+    </badge>
+    <badge>
+      <name>	cumulative_leaderboard_27_top_10000	</name>
+      <type>	dict	</type>
+      <value>
+        <item>	31086	  <name>	id	</name>
+          <type>	int	</type>
+        </item>
+        <item>	0.999	  <name>	weight	</name>
+          <type>	float	</type>
+        </item>
+        <item>	gold	  <name>	highlight	</name>
+          <type>	string	</type>
+        </item>
+        <item>	False	  <name>	achievable	</name>
+          <type>	bool	</type>
+        </item>
+      </value>
+    </badge>
+    <badge>
+      <name>	cumulative_leaderboard_27_top_20000	</name>
+      <type>	dict	</type>
+      <value>
+        <item>	31087	  <name>	id	</name>
+          <type>	int	</type>
+        </item>
+        <item>	0.999	  <name>	weight	</name>
+          <type>	float	</type>
+        </item>
+        <item>	gold	  <name>	highlight	</name>
+          <type>	string	</type>
+        </item>
+        <item>	False	  <name>	achievable	</name>
+          <type>	bool	</type>
+        </item>
+      </value>
+    </badge>
+    <badge>
+      <name>	cumulative_leaderboard_27_top_40000	</name>
+      <type>	dict	</type>
+      <value>
+        <item>	31088	  <name>	id	</name>
+          <type>	int	</type>
+        </item>
+        <item>	0.999	  <name>	weight	</name>
+          <type>	float	</type>
+        </item>
+        <item>	gold	  <name>	highlight	</name>
+          <type>	string	</type>
+        </item>
+        <item>	False	  <name>	achievable	</name>
+          <type>	bool	</type>
+        </item>
+      </value>
+    </badge>
+    <badge>
+      <name>	preorder_ny_27	</name>
+      <type>	dict	</type>
+      <value>
+        <item>	31089	  <name>	id	</name>
+          <type>	int	</type>
+        </item>
+        <item>	0.999	  <name>	weight	</name>
           <type>	float	</type>
         </item>
         <item>	gold	  <name>	highlight	</name>

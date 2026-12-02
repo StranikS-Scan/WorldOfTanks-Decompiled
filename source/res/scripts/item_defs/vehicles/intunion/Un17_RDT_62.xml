@@ -70,6 +70,13 @@
       <undamaged>	vehicles/intunion/Un17_RDT_62/normal/lod0/Hull.model	</undamaged>
       <destroyed>	vehicles/intunion/Un17_RDT_62/crash/lod0/Hull.model	</destroyed>
       <exploded>	vehicles/intunion/Un17_RDT_62/crash/lod0/Hull.model	</exploded>
+      <sets>
+        <Un17_RDT_62_3Dst_01>
+          <undamaged>	vehicles/intunion/Un17_RDT_62/_skins/Un17_RDT_62_3Dst_01/normal/lod0/Hull.model	</undamaged>
+          <destroyed>	vehicles/intunion/Un17_RDT_62/_skins/Un17_RDT_62_3Dst_01/crash/lod0/Hull.model	</destroyed>
+          <exploded>	vehicles/intunion/Un17_RDT_62/_skins/Un17_RDT_62_3Dst_01/crash/lod0/Hull.model	</exploded>
+        </Un17_RDT_62_3Dst_01>
+      </sets>
     </models>
     <swinging>
       <lodDist>	FAR	</lodDist>
@@ -938,6 +945,12 @@
         <verticalMirror>	true	</verticalMirror>
         <anchorShift>	0.13	</anchorShift>
       </slot>
+      <slot>
+        <slotType>	attachment	</slotType>
+        <slotId>	18000	</slotId>
+        <position>	0 0 0	</position>
+        <rotation>	0 0 0	</rotation>
+      </slot>
     </customizationSlots>
     <customization>
       <customizableVehicleAreas>
@@ -978,6 +991,13 @@
         <undamaged>	vehicles/intunion/Un17_RDT_62/normal/lod0/Chassis.model	</undamaged>
         <destroyed>	vehicles/intunion/Un17_RDT_62/crash/lod0/Chassis.model	</destroyed>
         <exploded>	vehicles/intunion/Un17_RDT_62/crash/lod0/Chassis.model	</exploded>
+        <sets>
+          <Un17_RDT_62_3Dst_01>
+            <undamaged>	vehicles/intunion/Un17_RDT_62/_skins/Un17_RDT_62_3Dst_01/normal/lod0/Chassis.model	</undamaged>
+            <destroyed>	vehicles/intunion/Un17_RDT_62/_skins/Un17_RDT_62_3Dst_01/crash/lod0/Chassis.model	</destroyed>
+            <exploded>	vehicles/intunion/Un17_RDT_62/_skins/Un17_RDT_62_3Dst_01/crash/lod0/Chassis.model	</exploded>
+          </Un17_RDT_62_3Dst_01>
+        </sets>
       </models>
       <traces>
         <lodDist>	MEDIUM	</lodDist>
@@ -1923,7 +1943,7 @@
         <repairCost>	1.0	</repairCost>
       </surveyingDeviceHealth>
       <guns>
-        <_57mm_RShR_57>	shared	  <maxAmmo>	560	</maxAmmo>
+        <_57mm_RShR_57>	shared	  <maxAmmo>	260	</maxAmmo>
           <armor>
             <armor_1>	200	</armor_1>
             <armor_2>	80	</armor_2>
@@ -2114,6 +2134,13 @@
             <undamaged>	vehicles/intunion/Un17_RDT_62/normal/lod0/Gun_01.model	</undamaged>
             <destroyed>	vehicles/intunion/Un17_RDT_62/crash/lod0/Gun_01.model	</destroyed>
             <exploded>	vehicles/intunion/Un17_RDT_62/crash/lod0/Gun_01.model	</exploded>
+            <sets>
+              <Un17_RDT_62_3Dst_01>
+                <undamaged>	vehicles/intunion/Un17_RDT_62/_skins/Un17_RDT_62_3Dst_01/normal/lod0/Gun_01.model	</undamaged>
+                <destroyed>	vehicles/intunion/Un17_RDT_62/_skins/Un17_RDT_62_3Dst_01/crash/lod0/Gun_01.model	</destroyed>
+                <exploded>	vehicles/intunion/Un17_RDT_62/_skins/Un17_RDT_62_3Dst_01/crash/lod0/Gun_01.model	</exploded>
+              </Un17_RDT_62_3Dst_01>
+            </sets>
           </models>
           <hitTester>
             <collisionModelServer>	vehicles/intunion/Un17_RDT_62/collision/Gun_01.model	</collisionModelServer>
@@ -2121,7 +2148,6 @@
           </hitTester>
           <edgeByVisualModel>	false	</edgeByVisualModel>
           <effects>	shot_autoshoot_medium_shell_ground	</effects>
-          <animateEmblemSlots>	true	</animateEmblemSlots>
           <shotOffset>	-0.000009 0.100496 0.879968	</shotOffset>
           <camouflage>
             <density>	146.136719 146.207474	</density>
@@ -2133,6 +2159,13 @@
         <undamaged>	vehicles/intunion/Un17_RDT_62/normal/lod0/Turret_01.model	</undamaged>
         <destroyed>	vehicles/intunion/Un17_RDT_62/crash/lod0/Turret_01.model	</destroyed>
         <exploded>	vehicles/intunion/Un17_RDT_62/crash/lod0/Turret_01.model	</exploded>
+        <sets>
+          <Un17_RDT_62_3Dst_01>
+            <undamaged>	vehicles/intunion/Un17_RDT_62/_skins/Un17_RDT_62_3Dst_01/normal/lod0/Turret_01.model	</undamaged>
+            <destroyed>	vehicles/intunion/Un17_RDT_62/_skins/Un17_RDT_62_3Dst_01/crash/lod0/Turret_01.model	</destroyed>
+            <exploded>	vehicles/intunion/Un17_RDT_62/_skins/Un17_RDT_62_3Dst_01/crash/lod0/Turret_01.model	</exploded>
+          </Un17_RDT_62_3Dst_01>
+        </sets>
       </models>
       <hitTester>
         <collisionModelServer>	vehicles/intunion/Un17_RDT_62/collision/Turret_01.model	</collisionModelServer>

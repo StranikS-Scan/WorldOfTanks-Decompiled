@@ -2,11 +2,12 @@
 # Embedded file name: scripts/common/comp7_common.py
 import enum
 ROLE_EQUIPMENT_TAG = 'roleEquipment'
-COMP7_CURRENT_SEASON = 1
+COMP7_CURRENT_SEASON = 2
 COMP7_MASKOT_ID = '6'
 SEASONS_IN_YEAR = 4
 COMP7_SEASON_NUMBERS = tuple(range(1, COMP7_CURRENT_SEASON + 1))
 COMP7_ARCHIVE_NAMES = ('Griffin',)
+COMP7_EVENT_ID = 'comp7'
 COMP7_QUEST_PREFIX = 'comp7_{maskot}_{season}'.format(maskot=COMP7_MASKOT_ID, season=COMP7_CURRENT_SEASON)
 COMP7_TOKEN_PREFIX = 'comp7_{maskot}_{season}'.format(maskot=COMP7_MASKOT_ID, season=COMP7_CURRENT_SEASON)
 COMP7_QUEST_DELIMITER = '_'
@@ -17,6 +18,9 @@ COMP7_TOKEN_COUPON_REWARD_NAME = 'comp7TokenCouponReward'
 COMP7_CUSTOMIZATION_PROGRESS_PREFIX = 'comp7_cust_progress_'
 COMP7_QUALIFICATION_QUEST_ID = 'comp7_{maskot}_{season}_ranks_65'.format(maskot=COMP7_MASKOT_ID, season=COMP7_CURRENT_SEASON)
 COMP7_SEASON_POINTS_ENTITLEMENT_TMPL = 'comp7_season_points'
+COMP7_LEADERBOARD_ID = 0
+COMP7_LEADERBOARD_RECALCULATION_TIME = 900
+COMP7_RANK_IDS_IN_LEADERBOARD = (1, 2)
 
 def seasonPointsCodeBySeasonNumber(seasonNumber):
     return ':'.join((COMP7_SEASON_POINTS_ENTITLEMENT_TMPL, COMP7_MASKOT_ID, str(seasonNumber)))

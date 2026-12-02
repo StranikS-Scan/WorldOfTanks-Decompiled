@@ -68,7 +68,7 @@ class IBattleCommandFactory(object):
     def createByObjectiveIndex(self, idx, isAtk, actionName):
         return None
 
-    def createByBaseIndexAndName(self, pointID, commandName, baseName):
+    def createByBaseIndex(self, pointID, commandName):
         return None
 
     def createReloadingCommand(self, isCassetteClip, timeLeft, quantity, hasAutoShoot):

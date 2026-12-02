@@ -346,6 +346,9 @@ class _QuestRecruitInfo(_BaseRecruitInfo):
     def getHowToGetInfo(self):
         pass
 
+    def getAdditionalAlert(self):
+        pass
+
     def getNewSkillCount(self, onlyFull=False):
         return (1, 0) if self._hasNewSkill else (0, 0)
 
@@ -390,6 +393,10 @@ class _TokenRecruitInfo(_BaseRecruitInfo):
     def getHowToGetInfo(self):
         dynAccessor = R.strings.tooltips.notrecruitedtankman.dyn(self._sourceID)
         return backport.text(dynAccessor.howToGetInfo()) if dynAccessor.isValid() and dynAccessor.dyn('howToGetInfo').isValid() else backport.text(R.strings.tooltips.notrecruitedtankman.tankman.howToGetInfo())
+
+    def getAdditionalAlert(self):
+        dynAccessor = R.strings.tooltips.notrecruitedtankman.dyn(self._sourceID)
+        return backport.text(dynAccessor.additionalAlert()) if dynAccessor.isValid() and dynAccessor.dyn('additionalAlert').isValid() else EMPTY_STRING
 
     def getFullUserNameByNation(self, nationID=None):
         if nationID is None:

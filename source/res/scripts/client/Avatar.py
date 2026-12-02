@@ -103,7 +103,6 @@ from messenger import MessengerEntry
 from battle_modifiers_common import BattleModifiers, BattleParams
 import VOIP
 from helpers.thermal_vision.constants import RTPC_EVENT_WARNING
-from messenger.proto.bw_chat2.battle_chat_cmd import BASE_CMD_NAMES, EPIC_GLOBAL_CMD_NAMES
 _logger = logging.getLogger(__name__)
 
 class _CRUISE_CONTROL_MODE(object):
@@ -323,7 +322,6 @@ class PlayerAvatar(BigWorld.Entity, ClientChat, CombatEquipmentManager, AvatarOb
             self.invRotationOnBackMovement = False
             self.onSwitchingViewPoint = Event.Event()
             self.onGoodiesSnapshotUpdated = Event.Event()
-            self.onVehicleChangeFinished = Event.Event()
             self.__isVehicleAlive = True
             self.__firstHealthUpdate = True
             self.__deadOnLoading = False
@@ -599,7 +597,6 @@ class PlayerAvatar(BigWorld.Entity, ClientChat, CombatEquipmentManager, AvatarOb
             if ctrl is not None:
                 ctrl.updateAttachedVehicle(self.vehicle.id)
             self.__aimingBooster = None
-            self.onVehicleChangeFinished(self.vehicle.id)
         return
 
     def onSpaceLoaded(self):
@@ -1089,9 +1086,6 @@ class PlayerAvatar(BigWorld.Entity, ClientChat, CombatEquipmentManager, AvatarOb
                 if self.vehicle:
                     self.vehicle.ownVehicle.initialUpdate(force=True)
             if not isAlive and wasAlive:
-                dynamicVehicleChangeComponent = self.components.get('DynamicVehicleChangeComponent')
-                if dynamicVehicleChangeComponent and dynamicVehicleChangeComponent.isActive():
-                    dynamicVehicleChangeComponent.onOriginalVehicleDeath()
                 if self.gunRotator:
                     self.gunRotator.stop()
                 if health > 0 and not isCrewActive:
@@ -2315,11 +2309,7 @@ class PlayerAvatar(BigWorld.Entity, ClientChat, CombatEquipmentManager, AvatarOb
 
     def messenger_onActionByServer_chat2(self, actionID, reqID, args):
         from messenger_common_chat2 import MESSENGER_ACTION_IDS as actions
-        actionName = actions.getActionName(actionID)
-        if actionName in ('command:DEFENDING_BASE', 'command:DEFEND_BASE', 'command:ATTACKING_BASE', 'command:ATTACK_BASE'):
-            if args.has_key('strArg1'):
-                args['strArg1'] = ''
-        LOG_DEBUG('messenger_onActionByServer', actionName, reqID, args)
+        LOG_DEBUG('messenger_onActionByServer', actions.getActionName(actionID), reqID, args)
         MessengerEntry.g_instance.protos.BW_CHAT2.onActionReceived(actionID, reqID, args)
 
     def processInvitations(self, invitations):

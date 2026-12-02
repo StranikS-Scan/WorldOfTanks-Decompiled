@@ -7,27 +7,27 @@ class DynamicIds(DynAccessor):
 
     class _dialog_window(DynAccessor):
         __slots__ = ()
-        bottom_content = DynAccessor(113930)
-        balance_content = DynAccessor(113931)
+        bottom_content = DynAccessor(117908)
+        balance_content = DynAccessor(117909)
 
     dialog_window = _dialog_window()
 
     class _tooltip(DynAccessor):
         __slots__ = ()
-        normal_content = DynAccessor(113932)
-        advanced_content = DynAccessor(113933)
+        normal_content = DynAccessor(117910)
+        advanced_content = DynAccessor(117911)
 
     tooltip = _tooltip()
 
     class _blueprint_screen(DynAccessor):
         __slots__ = ()
-        balance_content = DynAccessor(113934)
+        balance_content = DynAccessor(117912)
 
     blueprint_screen = _blueprint_screen()
 
     class _demo_window(DynAccessor):
         __slots__ = ()
-        image_props = DynAccessor(113935)
-        bottom_panel = DynAccessor(113936)
+        image_props = DynAccessor(117913)
+        bottom_panel = DynAccessor(117914)
 
     demo_window = _demo_window()

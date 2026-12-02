@@ -1,0 +1,30 @@
+<extension.xml>
+  <FeatureName>	new_year	</FeatureName>
+  <IsEnabled>	True	</IsEnabled>
+  <Personality>	new_year_personality	</Personality>
+  <EditorPersonality></EditorPersonality>
+  <Components>
+    <StaticComponents>
+      <AccountNewYearComponent></AccountNewYearComponent>
+    </StaticComponents>
+    <DynamicComponents></DynamicComponents>
+  </Components>
+  <Entities></Entities>
+  <ExternalComponents></ExternalComponents>
+  <cgf>
+    <script>
+      <module>	client.new_year.cgf.lobby_customization_components	</module>
+      <module>	client.new_year.cgf.ny_rules	</module>
+      <module>	client.new_year.cgf.new_year_components	</module>
+      <module>	client.new_year.cgf.ny_animations	</module>
+      <module>	client.new_year.cgf.ny_env_switch_rule	</module>
+      <module>	client.new_year.cgf.ny_events_listener_component	</module>
+      <module>	client.new_year.cgf.ny_surprice_machine_components	</module>
+      <module>	client.new_year.cgf.ny_click_bonus_video_component	</module>
+      <module>	client.new_year.cgf.raccoon_customization_components	</module>
+      <module>	client.new_year.cgf.ny_lobby_markers_components	</module>
+      <module>	client.new_year.cgf.interactive_state_machine_components	</module>
+      <module>	client.new_year.cgf.environment_dependent_component	</module>
+    </script>
+  </cgf>
+</extension.xml>

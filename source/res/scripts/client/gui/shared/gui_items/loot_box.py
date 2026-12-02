@@ -28,7 +28,7 @@ class NewYearLootBoxes(CONST_CONTAINER):
     SPECIAL = 'newYear_special'
     SPECIAL_AUTO = 'newYear_special_auto'
     COMMON = 'newYear_usual'
-    SURPRISE_COIN = 'ny_2025_surprise'
+    SURPRISE_COIN = 'ny_2027_surprise'
 
 
 class NewYearCategories(CONST_CONTAINER):
@@ -123,7 +123,7 @@ def addBonusesToGroup(bonusGroup, bonuses):
 
 
 class LootBox(GUIItem):
-    __slots__ = ('__id', '__invCount', '__type', '__category', '__historyName', '__guaranteedFrequency', '__slotBonuses', '__guaranteedFrequencyName', '__tier', '__isEnabled', '__userNameKey', '__iconName', '__description', '__videoKey', '__weight', '__bonusGroups', '__autoOpenTime', '__rotationLists', '__config', '__rotationStage', '__tags', '__unlockKeys', '__manualMaxOpenCount', '__lootBoxInfoPageURL', '__lootBoxShopURL', '__isStatCollected', '__immediatelyOpen')
+    __slots__ = ('__id', '__invCount', '__type', '__category', '__historyName', '__guaranteedFrequency', '__slotBonuses', '__guaranteedFrequencyName', '__tier', '__isEnabled', '__userNameKey', '__iconName', '__description', '__videoKey', '__weight', '__bonusGroups', '__autoOpenTime', '__rotationLists', '__config', '__rotationStage', '__tags', '__unlockKeys', '__manualMaxOpenCount', '__lootBoxInfoPageURL', '__lootBoxShopURL', '__isStatCollected', '__immediatelyOpen', '__selectionCardsCount')
 
     def __init__(self, lootBoxID, lootBoxConfig, invCount):
         super(LootBox, self).__init__()
@@ -228,6 +228,20 @@ class LootBox(GUIItem):
     def isImmediatelyOpen(self):
         return self.__immediatelyOpen
 
+    def getSelectionCardsCount(self):
+        return self.__selectionCardsCount
+
+    def getSelectionBonusLeft(self):
+        count = 0
+        for _, slotDict in self.__slotBonuses.iteritems():
+            bonuses = slotDict.get('bonuses', [])
+            for bonus in bonuses:
+                for vehicle, _ in bonus.getVehicles():
+                    isOwned = vehicle.isInInventory and not vehicle.isRented or vehicle.restoreInfo is not None
+                    count += int(not isOwned)
+
+        return count
+
     def getManualMaxOpenCount(self):
         return self.__manualMaxOpenCount if self.__manualMaxOpenCount else 0
 
@@ -247,7 +261,7 @@ class LootBox(GUIItem):
         return self.__weight
 
     def isFree(self):
-        return self.__type == NewYearLootBoxes.COMMON
+        return self.__type in ('newYear_usual', 'ny_2024_VI')
 
     def isEnabled(self):
         return self.__isEnabled
@@ -357,6 +371,7 @@ class LootBox(GUIItem):
         self.__unlockKeys = lootBoxConfig.get('unlockKeys', set())
         self.__manualMaxOpenCount = lootBoxConfig.get('manualMaxOpenCount')
         self.__immediatelyOpen = lootBoxConfig.get('immediatelyOpen')
+        self.__selectionCardsCount = lootBoxConfig.get('selectionCardsCount')
         return
 
     def __iterateAllSlots(self):

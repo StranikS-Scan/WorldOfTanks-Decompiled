@@ -47,6 +47,10 @@ def isAriaCrewCompleted(vehicleType, tankmenGroup):
     return _isHW23CrewCompleted(vehicleType, tankmenGroup, SPECIAL_CREW_TAG.ARIA_CREW)
 
 
+def isNY27CrewCompleted(vehicleType, tankmenGroups):
+    return _isHW23CrewCompleted(vehicleType, tankmenGroups, SPECIAL_CREW_TAG.NY_2027_CREW)
+
+
 def _hasTagInTankmenGroup(tankmanDescr, tag):
     return tankmen.hasTagInTankmenGroup(tankmanDescr.nationID, tankmanDescr.gid, tankmanDescr.isPremium, tag)
 

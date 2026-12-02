@@ -2187,6 +2187,77 @@
           <edgeByVisualModel>	false	</edgeByVisualModel>
           <effects>	shot_large_mb	</effects>
           <shotOffset>	0 0.008336 0	</shotOffset>
+          <drivenJoints>
+            <master>
+              <node>	Gun	</node>
+              <pitch>
+                <row>	-20	</row>
+                <row>	0	</row>
+                <row>	8	</row>
+              </pitch>
+              <yaw>
+                <row>	0	</row>
+              </yaw>
+              <slaves>
+                <slave>
+                  <node>	Joint_01	</node>
+                  <pitch>
+                    <row>	20	</row>
+                    <row>	0	</row>
+                    <row>	-8	</row>
+                  </pitch>
+                  <yaw>
+                    <row>	0	</row>
+                  </yaw>
+                </slave>
+              </slaves>
+            </master>
+            <master>
+              <node>	turret	</node>
+              <pitch>
+                <row>	0	</row>
+              </pitch>
+              <yaw>
+                <row>	-11	</row>
+                <row>	11	</row>
+              </yaw>
+              <slaves>
+                <slave>
+                  <node>	Joint_03	</node>
+                  <pitch>
+                    <row>	0	</row>
+                  </pitch>
+                  <yaw>
+                    <row>	11	</row>
+                    <row>	-11	</row>
+                  </yaw>
+                </slave>
+              </slaves>
+            </master>
+            <master>
+              <node>	Gun	</node>
+              <pitch>
+                <row>	-20	</row>
+                <row>	8	</row>
+              </pitch>
+              <yaw>
+                <row>	0	</row>
+              </yaw>
+              <slaves>
+                <slave>
+                  <node>	Joint_02	</node>
+                  <pitch>
+                    <row>	10	</row>
+                    <row>	20	</row>
+                  </pitch>
+                  <yaw>
+                    <row>	0	</row>
+                    <row>	0	</row>
+                  </yaw>
+                </slave>
+              </slaves>
+            </master>
+          </drivenJoints>
           <camouflage>
             <density>	92.43119 91.832298	</density>
             <aoTextureSize>	512 256	</aoTextureSize>

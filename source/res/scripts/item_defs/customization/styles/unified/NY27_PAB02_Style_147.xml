@@ -1,0 +1,74 @@
+<NY27_PAB02_Style_147.xml>
+  <itemGroup>
+    <userString>	#vehicle_customization:styles/special_styles	</userString>
+    <season>	ALL	</season>
+    <historical>	1	</historical>
+    <priceGroup>	MT 2D styles universal 1000g notInShop	</priceGroup>
+    <vehicleFilter>
+      <exclude>
+        <vehicles>	china:Ch01_Type59_Gold germany:G114_Rheinmetall_Skorpian germany:G119_Panzer58_BF usa:A13_T34_hvy_BF ussr:R61_Object252_BF	</vehicles>
+      </exclude>
+    </vehicleFilter>
+    <style>
+      <id>	31664	</id>
+      <texture>	gui/maps/vehicles/styles/NY27_PAB02_Style_147.png	</texture>
+      <userString>	#vehicle_customization:NY27_PAB02_Style_147/name	</userString>
+      <description>	#vehicle_customization:NY27_PAB02_Style_147/description	</description>
+      <longDescriptionSpecial>	#vehicle_customization:NY27_PAB02_Style_147/longDescription	</longDescriptionSpecial>
+      <outfits>
+        <outfit>
+          <season>	all	</season>
+          <modifications>
+            <item>	4	</item>
+          </modifications>
+          <paints>
+            <item>
+              <id>	31603	</id>
+              <appliedTo>	16640	</appliedTo>
+            </item>
+            <item>
+              <id>	31604	</id>
+              <appliedTo>	4113	</appliedTo>
+            </item>
+          </paints>
+          <camouflages>
+            <item>
+              <id>	31646	</id>
+              <patternSize>	1	</patternSize>
+              <appliedTo>	16	</appliedTo>
+              <palette>	0	</palette>
+            </item>
+            <item>
+              <id>	31647	</id>
+              <patternSize>	1	</patternSize>
+              <appliedTo>	256	</appliedTo>
+              <palette>	0	</palette>
+            </item>
+          </camouflages>
+          <projection_decals>
+            <item>
+              <id>	31544	</id>
+              <tags>	formfactor_rect1x2 cover	</tags>
+            </item>
+            <item>
+              <id>	31545	</id>
+              <tags>	left formfactor_rect1x2 mimic	</tags>
+              <scaleFactorId>	2	</scaleFactorId>
+            </item>
+            <item>
+              <id>	31546	</id>
+              <tags>	right formfactor_rect1x2 mimic	</tags>
+              <scaleFactorId>	2	</scaleFactorId>
+            </item>
+          </projection_decals>
+          <insignias>
+            <item>
+              <id>	31070	</id>
+              <appliedTo>	4096	</appliedTo>
+            </item>
+          </insignias>
+        </outfit>
+      </outfits>
+    </style>
+  </itemGroup>
+</NY27_PAB02_Style_147.xml>

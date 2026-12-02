@@ -43,13 +43,13 @@
   </camouflage>
   <hull>
     <armor>
-      <armor_1>	90	</armor_1>
+      <armor_1>	150	</armor_1>
       <armor_2>	60	</armor_2>
-      <armor_3>	40	</armor_3>
+      <armor_3>	70	</armor_3>
       <armor_4>	40	</armor_4>
       <armor_5>	26	</armor_5>
       <armor_6>	80	</armor_6>
-      <armor_7>	40	</armor_7>
+      <armor_7>	80	</armor_7>
       <armor_8>	0	</armor_8>
       <armor_9>	16	</armor_9>
       <armor_10>	16	</armor_10>
@@ -1891,17 +1891,17 @@
       <price>	30000	</price>
       <notInShop>	true	</notInShop>
       <armor>
-        <armor_1>	100	</armor_1>
+        <armor_1>	170	</armor_1>
         <armor_2>	100	</armor_2>
-        <armor_3>	45	</armor_3>
+        <armor_3>	70	</armor_3>
         <armor_4>	40	</armor_4>
         <armor_5>	20	</armor_5>
         <armor_6>	80	</armor_6>
-        <armor_7>	100	</armor_7>
+        <armor_7>	170	</armor_7>
         <armor_8>	0	</armor_8>
         <armor_9>	30	</armor_9>
         <armor_10>	20	</armor_10>
-        <armor_11>	40	</armor_11>
+        <armor_11>	70	</armor_11>
         <armor_12>	65	</armor_12>
         <armor_13>	35	</armor_13>
         <armor_14>	35	</armor_14>
@@ -1917,14 +1917,14 @@
         <maxRegenHealth>	70	</maxRegenHealth>
         <repairCost>	1.0	</repairCost>
       </turretRotatorHealth>
-      <circularVisionRadius>	390	</circularVisionRadius>
+      <circularVisionRadius>	380	</circularVisionRadius>
       <surveyingDeviceHealth>
         <maxHealth>	100	</maxHealth>
         <maxRegenHealth>	50	</maxRegenHealth>
         <repairCost>	1.0	</repairCost>
       </surveyingDeviceHealth>
       <guns>
-        <_55mm_Geraet_58_G201>	shared	  <maxAmmo>	320	</maxAmmo>
+        <_55mm_Geraet_58_G201>	shared	  <maxAmmo>	220	</maxAmmo>
           <armor>
             <armor_1>	80	  <vehicleDamageFactor>	0	</vehicleDamageFactor>
             </armor_1>
@@ -1946,9 +1946,9 @@
             <minPitch>	0 -62 1 -62	</minPitch>
             <maxPitch>	0 8 0.38 8 0.42 5 0.58 5 0.62 8 1 8	</maxPitch>
           </pitchLimits>
-          <shotDispersionRadius>	0.15	</shotDispersionRadius>
-          <reloadTime>	7	</reloadTime>
-          <aimingTime>	1.3	</aimingTime>
+          <shotDispersionRadius>	0.24	</shotDispersionRadius>
+          <reloadTime>	16	</reloadTime>
+          <aimingTime>	1.6	</aimingTime>
           <invisibilityFactorAtShot>	0.266	</invisibilityFactorAtShot>
           <shotDispersionFactors>
             <turretRotation>	0.1	</turretRotation>
@@ -1957,13 +1957,13 @@
           </shotDispersionFactors>
           <clip>
             <count>	10	</count>
-            <rate>	120	</rate>
+            <rate>	170	</rate>
           </clip>
           <autoShoot>
             <shotDispersionPerSec>	1.0	</shotDispersionPerSec>
-            <maxShotDispersion>	2	</maxShotDispersion>
-            <rate>	2	</rate>
-            <rebuildShotDispersionDelay>	0.3	</rebuildShotDispersionDelay>
+            <maxShotDispersion>	1	</maxShotDispersion>
+            <rate>	2.833	</rate>
+            <rebuildShotDispersionDelay>	0.35	</rebuildShotDispersionDelay>
           </autoShoot>
           <customizationSlots>
             <slot>
@@ -2617,7 +2617,7 @@
     <detailed>
       <engines>
         <Maybach_HL_230_G201>
-          <smplEnginePower>	700	</smplEnginePower>
+          <smplEnginePower>	810	</smplEnginePower>
           <smplFwMaxSpeed>	50	</smplFwMaxSpeed>
         </Maybach_HL_230_G201>
       </engines>

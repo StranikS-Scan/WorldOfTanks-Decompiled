@@ -46,9 +46,7 @@ class ArmoryYardTokenBonusUIPacker(TokenBonusUIPacker):
 
     @classmethod
     def _getTokenBonusType(cls, tokenID, complexToken):
-        if isArmoryYardBattleToken(tokenID):
-            return FEATURE_NAME_BASE
-        return '' if tokenID == 'ny24_yaga' else super(ArmoryYardTokenBonusUIPacker, cls)._getTokenBonusType(tokenID, complexToken)
+        return FEATURE_NAME_BASE if isArmoryYardBattleToken(tokenID) else super(ArmoryYardTokenBonusUIPacker, cls)._getTokenBonusType(tokenID, complexToken)
 
     @classmethod
     def __packArmoryYardToken(cls, model, _, *args):

@@ -24,79 +24,81 @@ class ArmoryYardBuyViewModel(ViewModel):
         super(ArmoryYardBuyViewModel, self).__init__(properties=properties, commands=commands)
 
     @property
-    def finalReward(self):
+    def finalRewardMain(self):
         return self._getViewModel(0)
 
     @staticmethod
-    def getFinalRewardType():
+    def getFinalRewardMainType():
+        return ArmoryYardRewardsVehicleModel
+
+    @property
+    def finalRewardPostProgression(self):
+        return self._getViewModel(1)
+
+    @staticmethod
+    def getFinalRewardPostProgressionType():
         return ArmoryYardRewardsVehicleModel
 
     def getStartStep(self):
-        return self._getNumber(1)
-
-    def setStartStep(self, value):
-        self._setNumber(1, value)
-
-    def getFinishStep(self):
         return self._getNumber(2)
 
-    def setFinishStep(self, value):
+    def setStartStep(self, value):
         self._setNumber(2, value)
 
-    def getStepSelected(self):
+    def getFinishStep(self):
         return self._getNumber(3)
 
-    def setStepSelected(self, value):
+    def setFinishStep(self, value):
         self._setNumber(3, value)
 
-    def getStepsPassed(self):
+    def getStepSelected(self):
         return self._getNumber(4)
 
-    def setStepsPassed(self, value):
+    def setStepSelected(self, value):
         self._setNumber(4, value)
 
+    def getStepsPassed(self):
+        return self._getNumber(5)
+
+    def setStepsPassed(self, value):
+        self._setNumber(5, value)
+
     def getParentAlias(self):
-        return ParentAlias(self._getString(5))
+        return ParentAlias(self._getString(6))
 
     def setParentAlias(self, value):
-        self._setString(5, value.value)
+        self._setString(6, value.value)
 
     def getRewards(self):
-        return self._getArray(6)
+        return self._getArray(7)
 
     def setRewards(self, value):
-        self._setArray(6, value)
+        self._setArray(7, value)
 
     @staticmethod
     def getRewardsType():
         return ItemBonusModel
 
     def getSteps(self):
-        return self._getArray(7)
+        return self._getArray(8)
 
     def setSteps(self, value):
-        self._setArray(7, value)
+        self._setArray(8, value)
 
     @staticmethod
     def getStepsType():
         return ArmoryYardBuyStepConfig
 
     def getIsWalletAvailable(self):
-        return self._getBool(8)
-
-    def setIsWalletAvailable(self, value):
-        self._setBool(8, value)
-
-    def getIsBlurEnabled(self):
         return self._getBool(9)
 
-    def setIsBlurEnabled(self, value):
+    def setIsWalletAvailable(self, value):
         self._setBool(9, value)
 
-    def getIsPostProgressionState(self):
+    def getIsBlurEnabled(self):
         return self._getBool(10)
 
-    def setIsPostProgressionState(self, value):
+    def setIsBlurEnabled(self, value):
         self._setBool(10, value)
 
     def getPrices(self):
@@ -111,7 +113,8 @@ class ArmoryYardBuyViewModel(ViewModel):
 
     def _initialize(self):
         super(ArmoryYardBuyViewModel, self)._initialize()
-        self._addViewModelProperty('finalReward', ArmoryYardRewardsVehicleModel())
+        self._addViewModelProperty('finalRewardMain', ArmoryYardRewardsVehicleModel())
+        self._addViewModelProperty('finalRewardPostProgression', ArmoryYardRewardsVehicleModel())
         self._addNumberProperty('startStep', 0)
         self._addNumberProperty('finishStep', 0)
         self._addNumberProperty('stepSelected', 0)
@@ -121,7 +124,6 @@ class ArmoryYardBuyViewModel(ViewModel):
         self._addArrayProperty('steps', Array())
         self._addBoolProperty('isWalletAvailable', True)
         self._addBoolProperty('isBlurEnabled', False)
-        self._addBoolProperty('isPostProgressionState', False)
         self._addArrayProperty('prices', Array())
         self.onChangeSelectedStep = self._addCommand('onChangeSelectedStep')
         self.onBuySteps = self._addCommand('onBuySteps')

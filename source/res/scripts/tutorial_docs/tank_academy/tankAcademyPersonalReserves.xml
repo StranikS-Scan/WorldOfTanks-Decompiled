@@ -5,6 +5,8 @@
     <scene>	MissionsPage	  <post-effects>
         <inactivate>	ReservesButtonOnScene	</inactivate>
         <inactivate>	PersonalReservesGroupOnScene	</inactivate>
+        <run-trigger>	MissionsTabValidationTrigger	</run-trigger>
+        <inactivate>	ReservesIntroViewOnScene	</inactivate>
       </post-effects>
       <runtime-effects>
         <show-hint>	PersonalReservesHint	  <condition>
@@ -22,10 +24,13 @@
         </gui-item>
       </gui-items>
     </scene>
-    <scene>	DefaultScene	  <post-effects></post-effects>
+    <scene>	DefaultScene	  <post-effects>
+        <run-trigger>	UnexpectedViewLoadedTrigger	</run-trigger>
+      </post-effects>
       <runtime-effects>
         <show-hint>	PersonalReservesActivationHint	  <condition>
             <active>	PersonalReservesGroupOnScene	</active>
+            <inactive>	ReservesIntroViewOnScene	</inactive>
           </condition>
         </show-hint>
       </runtime-effects>
@@ -35,6 +40,13 @@
           </on-scene-effects>
           <not-on-scene-effects>
             <inactivate>	PersonalReservesGroupOnScene	</inactivate>
+          </not-on-scene-effects>
+        </gui-item>
+        <gui-item>	ReservesIntroView	  <on-scene-effects>
+            <activate>	ReservesIntroViewOnScene	</activate>
+          </on-scene-effects>
+          <not-on-scene-effects>
+            <inactivate>	ReservesIntroViewOnScene	</inactivate>
           </not-on-scene-effects>
         </gui-item>
       </gui-items>
@@ -101,6 +113,22 @@
       </actions>
     </hint>
   </has-id>
-  <triggers></triggers>
+  <triggers>
+    <trigger>	MissionsTabValidationTrigger	  <type>	missions-tab-changed	</type>
+      <alias>	BattleMattersMissionView	</alias>
+      <on-effects>
+        <refuse-training></refuse-training>
+      </on-effects>
+    </trigger>
+    <trigger>	UnexpectedViewLoadedTrigger	  <type>	view-loaded	</type>
+      <excluded-views>
+        <wulf>	R.views.lobby.personal_reserves.ReservesIntroView	</wulf>
+        <wulf>	R.views.lobby.personal_reserves.ReservesActivationView	</wulf>
+      </excluded-views>
+      <on-effects>
+        <refuse-training></refuse-training>
+      </on-effects>
+    </trigger>
+  </triggers>
   <vars></vars>
 </tankAcademyPersonalReserves.xml>

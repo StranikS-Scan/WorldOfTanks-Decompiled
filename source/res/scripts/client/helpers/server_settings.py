@@ -17,8 +17,10 @@ from collections_common import CollectionsConfig
 from collector_vehicle import CollectorVehicleConsts
 from comp7_ranks_common import Comp7Division
 from constants import BATTLE_NOTIFIER_CONFIG, ClansConfig, Configs, DAILY_QUESTS_CONFIG, DOG_TAGS_CONFIG, MAGNETIC_AUTO_AIM_CONFIG, MISC_GUI_SETTINGS, PremiumConfigs, RENEWABLE_SUBSCRIPTION_CONFIG, PLAYER_SUBSCRIPTIONS_CONFIG, TOURNAMENT_CONFIG, ARENA_BONUS_TYPE, ACTIVE_TEST_CONFIRMATION_CONFIG, OFFERS_ENABLED_KEY, SwitchState
+from customization_resource_common import CUSTOMIZATION_RESOURCE_CURRENCY_CODE
 from debug_utils import LOG_DEBUG, LOG_NOTE
 from gifts.gifts_common import ClientReqStrategy, GiftEventID, GiftEventState
+from lootboxes_common import OPEN_BY_DEFAULT_ID
 from supply_shared import Supply
 from gui import GUI_SETTINGS, SystemMessages
 from gui.Scaleform.locale.SYSTEM_MESSAGES import SYSTEM_MESSAGES
@@ -973,7 +975,7 @@ class GiftEventConfig(namedtuple('_GiftEventConfig', ('eventID',
         return self.giftEventState == GiftEventState.DISABLED
 
 
-class GiftSystemConfig(namedtuple('_GiftSystemConfig', ('events',))):
+class GiftSystemConfig(namedtuple('_GiftSystemConfig', ('events', 'itemToEventID'))):
     __slots__ = ()
 
     def __new__(cls, **kwargs):
@@ -994,7 +996,16 @@ class GiftSystemConfig(namedtuple('_GiftSystemConfig', ('events',))):
 
     @classmethod
     def __packEventConfigs(cls, data):
-        data['events'] = {eID:makeTupleByDict(GiftEventConfig, eData) for eID, eData in data['events'].iteritems()}
+        events = {eID:makeTupleByDict(GiftEventConfig, eData) for eID, eData in data['events'].iteritems()}
+        data['events'], data['itemToEventID'] = events, cls.__getItemToEventMap(events)
+
+    @classmethod
+    def __getItemToEventMap(cls, events):
+        result = {}
+        for eventID, eventConfig in events.iteritems():
+            result.update({itemID:eventID for itemID in eventConfig.giftItemIDs})
+
+        return result
 
 
 class _WellRewardConfig(namedtuple('_WellRewardConfig', ('bonus',
@@ -1390,7 +1401,7 @@ class PreModerationConfig(namedtuple('_PreModerationConfig', ('prebattleDescript
 GUI_LOOT_BOXES_CONFIG = 'gui_loot_boxes_config'
 
 class _GuiLootBoxesConfig(object):
-    __slots__ = ('__isEnabled', '__lootBoxBuyDayLimit', '__isBuyAvailable', '__shopCategoryUrl', '__isShowStatistic')
+    __slots__ = ('__isEnabled', '__lootBoxBuyDayLimit', '__isBuyAvailable', '__shopCategoryUrl', '__isShowStatistic', '__openByDefaultId')
 
     def __init__(self, **kwargs):
         super(_GuiLootBoxesConfig, self).__init__()
@@ -1399,6 +1410,7 @@ class _GuiLootBoxesConfig(object):
         self.__isBuyAvailable = kwargs.get('isBuyAvailable', False)
         self.__isShowStatistic = kwargs.get('isShowStatistic', False)
         self.__shopCategoryUrl = kwargs.get('shopCategoryUrl', '')
+        self.__openByDefaultId = kwargs.get(OPEN_BY_DEFAULT_ID, 0)
 
     @property
     def isEnabled(self):
@@ -1407,6 +1419,10 @@ class _GuiLootBoxesConfig(object):
     @property
     def lootBoxBuyDayLimit(self):
         return self.__lootBoxBuyDayLimit
+
+    @property
+    def openByDefaultId(self):
+        return self.__openByDefaultId
 
     @property
     def isBuyAvailable(self):
@@ -1937,11 +1953,12 @@ class _SettingsLoggingConfig(namedtuple('_SettingsLoggingConfig', ('isEnabled', 
 class _ControlPointOverrideConfig(namedtuple('_ControlPointOverrideConfig', ('isEnabled',
  'flagPath',
  'flagstaffPath',
- 'wweventName'))):
+ 'wweventName',
+ 'effectPrefab'))):
     __slots__ = ()
 
     def __new__(cls, **kwargs):
-        defaults = dict(isEnabled=False, flagPath='', flagstaffPath='', wweventName='')
+        defaults = dict(isEnabled=False, flagPath='', flagstaffPath='', wweventName='', effectPrefab='')
         defaults.update(kwargs)
         return super(_ControlPointOverrideConfig, cls).__new__(cls, **defaults)
 
@@ -2042,6 +2059,53 @@ class _SessionProgressRewardsConfig(namedtuple('_SessionProgressRewardsConfig', 
         return cls()
 
 
+class VehicleDifficultyConfig(namedtuple('_VehicleDifficulty', ('isEnabled', 'overrides'))):
+    __slots__ = ()
+
+    def __new__(cls, **kwargs):
+        defaults = dict(isEnabled=False, overrides={})
+        defaults.update(kwargs)
+        return super(VehicleDifficultyConfig, cls).__new__(cls, **defaults)
+
+    @classmethod
+    def defaults(cls):
+        return cls()
+
+    def replace(self, data):
+        allowedFields = self._fields
+        dataToUpdate = dict(((k, v) for k, v in data.iteritems() if k in allowedFields))
+        return self._replace(**dataToUpdate)
+
+
+class CustomizationResourceConfig(namedtuple('CustomizationResourceConfig', ('isEnabled',
+ 'customizationExchange',
+ 'customizationExchangeLimit',
+ 'batchLimit',
+ 'startDate',
+ 'endDate',
+ 'currencyCode',
+ 'priceGroups',
+ 'blacklist'))):
+    __slots__ = ()
+
+    def __new__(cls, **kwargs):
+        defaults = dict(isEnabled=False, customizationExchange=False, customizationExchangeLimit=0, batchLimit=0, startDate=0, endDate=0, currencyCode=CUSTOMIZATION_RESOURCE_CURRENCY_CODE, priceGroups=(), blacklist=())
+        defaults.update(kwargs)
+        return super(CustomizationResourceConfig, cls).__new__(cls, **defaults)
+
+    def asDict(self):
+        return self._asdict()
+
+    def replace(self, data):
+        allowedFields = self._fields
+        dataToUpdate = dict(((k, v) for k, v in data.iteritems() if k in allowedFields))
+        return self._replace(**dataToUpdate)
+
+    @classmethod
+    def defaults(cls):
+        return cls()
+
+
 class ServerSettings(object):
 
     def __init__(self, serverSettings):
@@ -2088,6 +2152,7 @@ class ServerSettings(object):
         self.__comp7RewardsConfig = Comp7RewardsConfig()
         self.__comp7SkillsConfig = Comp7SkillsConfig()
         self.__personalReservesConfig = PersonalReservesConfig()
+        self.__vehicleDifficultyConfig = VehicleDifficultyConfig()
         self.__playLimitsConfig = PlayLimitsConfig()
         self.__preModerationConfig = PreModerationConfig()
         self.__guiLootBoxesConfig = _GuiLootBoxesConfig()
@@ -2113,6 +2178,7 @@ class ServerSettings(object):
         self.__stallConfig = _StallConfig()
         self.__newbieChatLockConfig = _NewbieChatLockConfig()
         self.__sessionProgressRewardsConfig = _SessionProgressRewardsConfig()
+        self.__customizationResourceConfig = CustomizationResourceConfig()
         self.__schemaManager = getSchemaManager()
         self.set(serverSettings)
 
@@ -2259,6 +2325,10 @@ class ServerSettings(object):
             self.__personalReservesConfig = makeTupleByDict(PersonalReservesConfig, self.__serverSettings[Configs.PERSONAL_RESERVES_CONFIG.value])
         else:
             self.__personalReservesConfig = PersonalReservesConfig.defaults()
+        if Configs.VEHICLE_DIFFICULTY_CONFIG.value in self.__serverSettings:
+            self.__vehicleDifficultyConfig = makeTupleByDict(VehicleDifficultyConfig, self.__serverSettings[Configs.VEHICLE_DIFFICULTY_CONFIG.value])
+        else:
+            self.__vehicleDifficultyConfig = VehicleDifficultyConfig.defaults()
         if Configs.PLAY_LIMITS_CONFIG.value in self.__serverSettings:
             self.__playLimitsConfig = makeTupleByDict(PlayLimitsConfig, self.__serverSettings[Configs.PLAY_LIMITS_CONFIG.value])
         if Configs.PRE_MODERATION_CONFIG.value in self.__serverSettings:
@@ -2326,6 +2396,10 @@ class ServerSettings(object):
             self.__newbieChatLockConfig = makeTupleByDict(_NewbieChatLockConfig, self.__serverSettings[Configs.NEWBIE_CHAT_LOCK_CONFIG.value])
         if Configs.SESSION_PROGRESS_REWARDS_CONFIG.value in self.__serverSettings:
             self.__sessionProgressRewardsConfig = makeTupleByDict(_SessionProgressRewardsConfig, self.__serverSettings[Configs.SESSION_PROGRESS_REWARDS_CONFIG.value])
+        if Configs.CUSTOMIZATION_RESOURCE_CONFIG.value in self.__serverSettings:
+            self.__customizationResourceConfig = makeTupleByDict(CustomizationResourceConfig, self.__serverSettings[Configs.CUSTOMIZATION_RESOURCE_CONFIG.value])
+        else:
+            self.__customizationResourceConfig = CustomizationResourceConfig.defaults()
         self.onServerSettingsChange(serverSettings)
 
     def update(self, serverSettingsDiff):
@@ -2447,6 +2521,8 @@ class ServerSettings(object):
         if Configs.VERSUS_AI_CONFIG.value in serverSettingsDiff:
             self.__updateVersusAI(serverSettingsDiff)
         self.__updatePersonalReserves(serverSettingsDiff)
+        if Configs.VEHICLE_DIFFICULTY_CONFIG.value in serverSettingsDiff:
+            self.__updateVehicleDifficultyConfig(serverSettingsDiff)
         self.__updateGuiLootBoxesConfig(serverSettingsDiff)
         if Configs.COLLECTIONS_CONFIG.value in serverSettingsDiff:
             self.__updateCollectionsConfig(serverSettingsDiff)
@@ -2482,6 +2558,8 @@ class ServerSettings(object):
             self.__updateNewbieChatLockConfig(serverSettingsDiff)
         if Configs.SESSION_PROGRESS_REWARDS_CONFIG.value in serverSettingsDiff:
             self.__updateSessionProgressRewardsConfig(serverSettingsDiff)
+        if Configs.CUSTOMIZATION_RESOURCE_CONFIG.value in serverSettingsDiff:
+            self.__updateCustomizationResourceConfig(serverSettingsDiff)
         self.__schemaManager.update(serverSettingsDiff)
         self.onServerSettingsChange(serverSettingsDiff)
 
@@ -2731,6 +2809,10 @@ class ServerSettings(object):
         return self.__newbieStartPageConfig
 
     @property
+    def customizationResourceConfig(self):
+        return self.__customizationResourceConfig
+
+    @property
     def stallConfig(self):
         return self.__stallConfig
 
@@ -2741,6 +2823,10 @@ class ServerSettings(object):
     @property
     def sessionProgressRewardsConfig(self):
         return self.__sessionProgressRewardsConfig
+
+    @property
+    def vehicleDifficultyConfig(self):
+        return self.__vehicleDifficultyConfig
 
     def isEpicBattleEnabled(self):
         return self.epicBattles.isEnabled
@@ -2787,6 +2873,9 @@ class ServerSettings(object):
 
     def isLootBoxesEnabled(self):
         return self.__getGlobalSetting('isLootBoxesEnabled')
+
+    def isLootBoxEnabled(self, boxId):
+        return self.__getGlobalSetting('lootBoxes_config', {}).get(boxId, {}).get('enabled', False)
 
     def isAnonymizerEnabled(self):
         return self.__getGlobalSetting('isAnonymizerEnabled', False)
@@ -3125,6 +3214,9 @@ class ServerSettings(object):
     def getMuseumOfGloryConfig(self):
         return self.__getGlobalSetting('museum_of_glory_config', {})
 
+    def getNYConfig(self):
+        return self.__getGlobalSetting('ny_config', {})
+
     def __getGlobalSetting(self, settingsName, default=None):
         return self.__serverSettings.get(settingsName, default)
 
@@ -3260,6 +3352,9 @@ class ServerSettings(object):
     def __updatePeripheryRoutingConfig(self, diff):
         self.__peripheryRoutingConfig = self.__peripheryRoutingConfig.replace(diff[Configs.PERIPHERY_ROUTING_CONFIG.value])
 
+    def __updateVehicleDifficultyConfig(self, serverSettingsDiff):
+        self.__vehicleDifficultyConfig = self.__vehicleDifficultyConfig.replace(serverSettingsDiff[Configs.VEHICLE_DIFFICULTY_CONFIG.value])
+
     def __updatePersonalReserves(self, serverSettingsDiff):
         if Configs.PERSONAL_RESERVES_CONFIG.value in serverSettingsDiff:
             self.__personalReservesConfig = self.__personalReservesConfig.replace(serverSettingsDiff[Configs.PERSONAL_RESERVES_CONFIG.value])
@@ -3339,6 +3434,9 @@ class ServerSettings(object):
 
     def __updateSessionProgressRewardsConfig(self, diff):
         self.__sessionProgressRewardsConfig = self.__sessionProgressRewardsConfig.replace(diff[Configs.SESSION_PROGRESS_REWARDS_CONFIG.value])
+
+    def __updateCustomizationResourceConfig(self, diff):
+        self.__customizationResourceConfig = self.__customizationResourceConfig.replace(diff[Configs.CUSTOMIZATION_RESOURCE_CONFIG.value])
 
 
 def serverSettingsChangeListener(*configKeys):

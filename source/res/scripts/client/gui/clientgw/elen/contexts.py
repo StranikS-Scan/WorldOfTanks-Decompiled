@@ -89,12 +89,13 @@ class EventBoardsGetMyEventTopCtx(EventBoardsRequestCtx):
 
 
 class EventBoardsGetMyLeaderboardPositionCtx(EventBoardsRequestCtx):
-    __slots__ = ('__eventID', '__leaderboardID')
+    __slots__ = ('__eventID', '__leaderboardID', '__spaID')
 
-    def __init__(self, eventID, leaderboardID, needShowErrorNotification=True):
+    def __init__(self, eventID, leaderboardID, spaID, needShowErrorNotification=True):
         super(EventBoardsGetMyLeaderboardPositionCtx, self).__init__()
         self.__eventID = eventID
         self.__leaderboardID = leaderboardID
+        self.__spaID = spaID
         self._needShowErrorNotification = needShowErrorNotification
 
     def getRequestType(self):
@@ -108,6 +109,9 @@ class EventBoardsGetMyLeaderboardPositionCtx(EventBoardsRequestCtx):
 
     def getLeaderboardID(self):
         return self.__leaderboardID
+
+    def getSpaID(self):
+        return self.__spaID
 
 
 class EventBoardsGetLeaderboardCtx(EventBoardsRequestCtx):

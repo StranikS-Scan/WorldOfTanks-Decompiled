@@ -1,5 +1,6 @@
 # Python bytecode 2.7 (decompiled from Python 2.7)
 # Embedded file name: scripts/client/gui/game_control/control_point_override_controller.py
+import sys
 import BigWorld
 import ResMgr
 from constants import Configs
@@ -10,6 +11,7 @@ from skeletons.gui.game_control import IControlPointOverrideController
 from skeletons.gui.lobby_context import ILobbyContext
 from SectorBase import resetSectorSettings
 from PlayerEvents import g_playerEvents
+from soft_exception import SoftException
 
 class ControlPointOverrideController(IControlPointOverrideController, EventsHandler):
     _lobbyContext = dependency.descriptor(ILobbyContext)
@@ -51,11 +53,38 @@ class ControlPointOverrideController(IControlPointOverrideController, EventsHand
     def _applySettings(self):
         config = self._lobbyContext.getServerSettings().controlPointConfig
         flagPath = ''
-        flagStaffPath = ''
+        flagstaffPath = ''
         flagSound = ''
-        if config.isEnabled:
+        effectPrefab = ''
+        isEnabled = config.isEnabled
+        if isEnabled:
             flagPath = config.flagPath if ResMgr.isFile(config.flagPath) else ''
-            flagStaffPath = config.flagstaffPath if ResMgr.isFile(config.flagstaffPath) else ''
-            flagSound = config.wweventName if flagPath and flagStaffPath else ''
+            flagstaffPath = config.flagstaffPath if ResMgr.isFile(config.flagstaffPath) else ''
+            flagSound = config.wweventName if flagPath and flagstaffPath else ''
+            effectPrefab = config.effectPrefab if ResMgr.isFile(config.effectPrefab) else ''
         resetSectorSettings()
-        BigWorld.setFlagOverrides(flagPath, flagStaffPath, flagSound)
+        BigWorld.setFlagOverrides(flagPath, flagstaffPath, flagSound, effectPrefab)
+        if isEnabled:
+            self.__validateFiles(config)
+
+    def __validateFiles(self, config):
+        invalidFiles = []
+
+        def checkIsValidFilePath(filePath):
+            return filePath == '' or filePath and ResMgr.isFile(filePath)
+
+        flagPath = config.flagPath
+        flagstaffPath = config.flagstaffPath
+        effectPrefab = config.effectPrefab
+        if not checkIsValidFilePath(flagPath):
+            invalidFiles.append(flagPath)
+        if not checkIsValidFilePath(flagstaffPath):
+            invalidFiles.append(flagstaffPath)
+        if not checkIsValidFilePath(effectPrefab):
+            invalidFiles.append(effectPrefab)
+        if invalidFiles:
+            errorMsg = '"Invalid file paths %s"' % ', '.join(invalidFiles)
+            try:
+                raise SoftException(errorMsg)
+            except SoftException:
+                BigWorld.catReportException(sys.exc_info())

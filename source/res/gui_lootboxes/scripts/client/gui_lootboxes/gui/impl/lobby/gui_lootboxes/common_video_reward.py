@@ -24,6 +24,12 @@ class FakeGUILootbox(object):
     def getType(self):
         pass
 
+    def getIconName(self):
+        pass
+
+    def hasUniqueBack(self):
+        return False
+
 
 def getUniqueCommonRewardsData(rewards, lootbox):
     rewardsData = {REWARDS_DATA_CATEGORY: []}

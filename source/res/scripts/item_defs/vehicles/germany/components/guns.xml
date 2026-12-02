@@ -2658,6 +2658,65 @@
         </_120mm_SDRN1>
       </shots>
     </_120mm_RhD>
+    <_120mm_Rh_2A_G203>
+      <id>	31018	</id>
+      <userString>	#germany_vehicles:_120mm_Rh_2A_G203	</userString>
+      <tags></tags>
+      <level>	11	</level>
+      <price>	500000	</price>
+      <notInShop>	true	</notInShop>
+      <impulse>	0.68	</impulse>
+      <recoil>
+        <lodDist>	MEDIUM	</lodDist>
+        <amplitude>	0.19	</amplitude>
+        <recoilEffect>	large	</recoilEffect>
+      </recoil>
+      <effects>	shot_large_mb	</effects>
+      <reloadEffect>	reload115_152	</reloadEffect>
+      <pitchLimits>
+        <minPitch>	0.0 -15.0 1.0 -15.0	</minPitch>
+        <maxPitch>	0.0 11.0 1.0 11.0	</maxPitch>
+      </pitchLimits>
+      <turretYawLimits>	-180 180	</turretYawLimits>
+      <rotationSpeed>	26.25	</rotationSpeed>
+      <reloadTime>	10.97142857142860	</reloadTime>
+      <maxAmmo>	22	</maxAmmo>
+      <aimingTime>	2.62857142857143	</aimingTime>
+      <weight>	1300	</weight>
+      <maxHealth>	210	</maxHealth>
+      <maxRegenHealth>	105	</maxRegenHealth>
+      <repairCost>	8	</repairCost>
+      <invisibilityFactorAtShot>	0.1	</invisibilityFactorAtShot>
+      <shotDispersionRadius>	0.4	</shotDispersionRadius>
+      <shotDispersionFactors>
+        <turretRotation>	0.08	</turretRotation>
+        <afterShot>	4.0	</afterShot>
+        <whileGunDamaged>	2.0	</whileGunDamaged>
+      </shotDispersionFactors>
+      <shots>
+        <_120mm_APDS_DT13_G203>
+          <defaultPortion>	0.9	</defaultPortion>
+          <speed>	1463	</speed>
+          <gravity>	9.81	</gravity>
+          <maxDistance>	720	</maxDistance>
+          <piercingPower>	296 274	</piercingPower>
+        </_120mm_APDS_DT13_G203>
+        <_120mm_HEAT_DT12_G203>
+          <defaultPortion>	0.0	</defaultPortion>
+          <speed>	1140	</speed>
+          <gravity>	9.81	</gravity>
+          <maxDistance>	720	</maxDistance>
+          <piercingPower>	350 350	</piercingPower>
+        </_120mm_HEAT_DT12_G203>
+        <_120mm_HE_DT11_G203>
+          <defaultPortion>	0.1	</defaultPortion>
+          <speed>	760	</speed>
+          <gravity>	9.81	</gravity>
+          <maxDistance>	720	</maxDistance>
+          <piercingPower>	64 64	</piercingPower>
+        </_120mm_HE_DT11_G203>
+      </shots>
+    </_120mm_Rh_2A_G203>
     <_120mm_Rh_E1>
       <id>	31013	</id>
       <userString>	#germany_vehicles:_120mm_Rh_E1	</userString>
@@ -2717,6 +2776,65 @@
         </_120mm_Sprgr57>
       </shots>
     </_120mm_Rh_E1>
+    <_120mm_Rh_E1_G195>
+      <id>	31019	</id>
+      <userString>	#germany_vehicles:_120mm_Rh_E1_G195	</userString>
+      <tags></tags>
+      <level>	11	</level>
+      <price>	500000	</price>
+      <notInShop>	true	</notInShop>
+      <impulse>	0.68	</impulse>
+      <recoil>
+        <lodDist>	MEDIUM	</lodDist>
+        <amplitude>	0.19	</amplitude>
+        <recoilEffect>	large	</recoilEffect>
+      </recoil>
+      <effects>	shot_large_mb	</effects>
+      <reloadEffect>	reload115_152	</reloadEffect>
+      <pitchLimits>
+        <minPitch>	0.0 -15.0 1.0 -15.0	</minPitch>
+        <maxPitch>	0.0 11.0 1.0 11.0	</maxPitch>
+      </pitchLimits>
+      <turretYawLimits>	-180 180	</turretYawLimits>
+      <rotationSpeed>	26.25	</rotationSpeed>
+      <reloadTime>	10.97142857142860	</reloadTime>
+      <maxAmmo>	22	</maxAmmo>
+      <aimingTime>	2.62857142857143	</aimingTime>
+      <weight>	1300	</weight>
+      <maxHealth>	210	</maxHealth>
+      <maxRegenHealth>	105	</maxRegenHealth>
+      <repairCost>	8	</repairCost>
+      <invisibilityFactorAtShot>	0.1	</invisibilityFactorAtShot>
+      <shotDispersionRadius>	0.4	</shotDispersionRadius>
+      <shotDispersionFactors>
+        <turretRotation>	0.08	</turretRotation>
+        <afterShot>	4.0	</afterShot>
+        <whileGunDamaged>	2.0	</whileGunDamaged>
+      </shotDispersionFactors>
+      <shots>
+        <_120mm_APDS_DT13_G195>
+          <defaultPortion>	0.9	</defaultPortion>
+          <speed>	1463	</speed>
+          <gravity>	9.81	</gravity>
+          <maxDistance>	720	</maxDistance>
+          <piercingPower>	274 256	</piercingPower>
+        </_120mm_APDS_DT13_G195>
+        <_120mm_HEAT_DT12_G195>
+          <defaultPortion>	0.0	</defaultPortion>
+          <speed>	1140	</speed>
+          <gravity>	9.81	</gravity>
+          <maxDistance>	720	</maxDistance>
+          <piercingPower>	340 340	</piercingPower>
+        </_120mm_HEAT_DT12_G195>
+        <_120mm_HE_DT11_G195>
+          <defaultPortion>	0.1	</defaultPortion>
+          <speed>	760	</speed>
+          <gravity>	9.81	</gravity>
+          <maxDistance>	720	</maxDistance>
+          <piercingPower>	110 110	</piercingPower>
+        </_120mm_HE_DT11_G195>
+      </shots>
+    </_120mm_Rh_E1_G195>
     <_120mm_Rh_Kanone_G180>
       <id>	31020	</id>
       <userString>	#germany_vehicles:_120mm_Rh_Kanone_G180	</userString>
@@ -3127,51 +3245,6 @@
         </_128mm_SprG18>
       </shots>
     </_128mm_KwK44_L55>
-    <_128mm_KwK44_L55_G00>
-      <id>	40011	</id>
-      <userString>	#germany_vehicles:_128mm_KwK44_L55_G00	</userString>
-      <tags></tags>
-      <level>	10	</level>
-      <price>	310000	</price>
-      <notInShop>	true	</notInShop>
-      <impulse>	0.56	</impulse>
-      <recoil>
-        <lodDist>	MEDIUM	</lodDist>
-        <amplitude>	0.46	</amplitude>
-        <recoilEffect>	large	</recoilEffect>
-      </recoil>
-      <effects>	shot_largeext	</effects>
-      <reloadEffect>	reload115_152	</reloadEffect>
-      <pitchLimits>
-        <minPitch>	0.0 -24.0 1.0 -24.0	</minPitch>
-        <maxPitch>	0.0 8.0 1.0 8.0	</maxPitch>
-      </pitchLimits>
-      <turretYawLimits>	-180 180	</turretYawLimits>
-      <rotationSpeed>	26.25	</rotationSpeed>
-      <reloadTime>	10	</reloadTime>
-      <maxAmmo>	62	</maxAmmo>
-      <aimingTime>	2.85714285714286	</aimingTime>
-      <weight>	3480	</weight>
-      <maxHealth>	220	</maxHealth>
-      <maxRegenHealth>	110	</maxRegenHealth>
-      <repairCost>	10	</repairCost>
-      <invisibilityFactorAtShot>	0.1	</invisibilityFactorAtShot>
-      <shotDispersionRadius>	0.377142857142857	</shotDispersionRadius>
-      <shotDispersionFactors>
-        <turretRotation>	0.08	</turretRotation>
-        <afterShot>	3.0	</afterShot>
-        <whileGunDamaged>	2.0	</whileGunDamaged>
-      </shotDispersionFactors>
-      <shots>
-        <_128mm_PzGr39_G00>
-          <defaultPortion>	1.0	</defaultPortion>
-          <speed>	920	</speed>
-          <gravity>	9.81	</gravity>
-          <maxDistance>	720	</maxDistance>
-          <piercingPower>	246 241	</piercingPower>
-        </_128mm_PzGr39_G00>
-      </shots>
-    </_128mm_KwK44_L55_G00>
     <_128mm_KwK44_L55_IGR>
       <id>	60008	</id>
       <userString>	#igr_vehicles:_128mm_KwK44_L55_IGR	</userString>
@@ -3459,51 +3532,6 @@
         </_128mm_SprG18D>
       </shots>
     </_128mm_KwK44_L55_x2>
-    <_128mm_KwK44_L55_x2_V01>
-      <id>	41012	</id>
-      <userString>	#germany_vehicles:_128mm_KwK44_L55_x2_V01	</userString>
-      <tags></tags>
-      <level>	11	</level>
-      <price>	500000	</price>
-      <notInShop>	true	</notInShop>
-      <impulse>	0.26	</impulse>
-      <recoil>
-        <lodDist>	MEDIUM	</lodDist>
-        <amplitude>	0.46	</amplitude>
-        <recoilEffect>	large	</recoilEffect>
-      </recoil>
-      <effects>	shot_largeext	</effects>
-      <reloadEffect>	dualgun_autoloader_reload115_152	</reloadEffect>
-      <pitchLimits>
-        <minPitch>	0.0 -24.0 1.0 -24.0	</minPitch>
-        <maxPitch>	0.0 8.0 1.0 8.0	</maxPitch>
-      </pitchLimits>
-      <turretYawLimits>	-180 180	</turretYawLimits>
-      <rotationSpeed>	26.25	</rotationSpeed>
-      <reloadTime>	14.77714285714290	</reloadTime>
-      <maxAmmo>	62	</maxAmmo>
-      <aimingTime>	2.85714285714286	</aimingTime>
-      <weight>	4500	</weight>
-      <maxHealth>	220	</maxHealth>
-      <maxRegenHealth>	110	</maxRegenHealth>
-      <repairCost>	10	</repairCost>
-      <invisibilityFactorAtShot>	0.1	</invisibilityFactorAtShot>
-      <shotDispersionRadius>	0.377142857142857	</shotDispersionRadius>
-      <shotDispersionFactors>
-        <turretRotation>	0.08	</turretRotation>
-        <afterShot>	3.0	</afterShot>
-        <whileGunDamaged>	2.0	</whileGunDamaged>
-      </shotDispersionFactors>
-      <shots>
-        <_128mm_PzGr39D_V01>
-          <defaultPortion>	0.85	</defaultPortion>
-          <speed>	1050	</speed>
-          <gravity>	9.81	</gravity>
-          <maxDistance>	720	</maxDistance>
-          <piercingPower>	258 252	</piercingPower>
-        </_128mm_PzGr39D_V01>
-      </shots>
-    </_128mm_KwK44_L55_x2_V01>
     <_128mm_KwK46_L61>
       <id>	121	</id>
       <userString>	#germany_vehicles:_128mm_KwK46_L61	</userString>
@@ -6052,51 +6080,6 @@
         </_210mm_Gr.18Be>
       </shots>
     </_210mm_Morser_21>
-    <_283mm_SKC_34>
-      <id>	41010	</id>
-      <userString>	#germany_vehicles:_283mm_SKC_34	</userString>
-      <tags></tags>
-      <level>	10	</level>
-      <price>	350000	</price>
-      <notInShop>	true	</notInShop>
-      <impulse>	0.88	</impulse>
-      <recoil>
-        <lodDist>	MEDIUM	</lodDist>
-        <amplitude>	0	</amplitude>
-        <recoilEffect>	huge	</recoilEffect>
-      </recoil>
-      <effects>	shot_superhuge	</effects>
-      <reloadEffect>	dualgun_reload115_152	</reloadEffect>
-      <pitchLimits>
-        <minPitch>	0.0 -45.0 1.0 -45.0	</minPitch>
-        <maxPitch>	0.0 0.0 1.0 0.0	</maxPitch>
-      </pitchLimits>
-      <turretYawLimits>	-180 180	</turretYawLimits>
-      <rotationSpeed>	17.5	</rotationSpeed>
-      <reloadTime>	46.8	</reloadTime>
-      <maxAmmo>	20	</maxAmmo>
-      <aimingTime>	7.42857142857143	</aimingTime>
-      <weight>	106500	</weight>
-      <maxHealth>	30000	</maxHealth>
-      <maxRegenHealth>	100	</maxRegenHealth>
-      <repairCost>	0	</repairCost>
-      <invisibilityFactorAtShot>	0.1	</invisibilityFactorAtShot>
-      <shotDispersionRadius>	0.617142857142857	</shotDispersionRadius>
-      <shotDispersionFactors>
-        <turretRotation>	0.61	</turretRotation>
-        <afterShot>	6.0	</afterShot>
-        <whileGunDamaged>	2.0	</whileGunDamaged>
-      </shotDispersionFactors>
-      <shots>
-        <_283mm_PzGr_L44>
-          <defaultPortion>	1.0	</defaultPortion>
-          <speed>	890	</speed>
-          <gravity>	9.81	</gravity>
-          <maxDistance>	720	</maxDistance>
-          <piercingPower>	500 450	</piercingPower>
-        </_283mm_PzGr_L44>
-      </shots>
-    </_283mm_SKC_34>
     <_30mm_MK103>
       <id>	76	</id>
       <userString>	#germany_vehicles:_30mm_MK103	</userString>
@@ -7590,14 +7573,14 @@
           <speed>	1000	</speed>
           <gravity>	9.81	</gravity>
           <maxDistance>	720	</maxDistance>
-          <piercingPower>	168 160	</piercingPower>
+          <piercingPower>	198 160	</piercingPower>
         </_55mm_PzGr39_G201>
         <_55mm_PzGr40_G201>
           <defaultPortion>	0.0	</defaultPortion>
-          <speed>	1437	</speed>
+          <speed>	1137	</speed>
           <gravity>	9.81	</gravity>
           <maxDistance>	720	</maxDistance>
-          <piercingPower>	220 209	</piercingPower>
+          <piercingPower>	240 209	</piercingPower>
         </_55mm_PzGr40_G201>
       </shots>
     </_55mm_Geraet_58_G201>
@@ -10325,51 +10308,6 @@
         </_88mm_Sprg.43_d>
       </shots>
     </_88mm_KwK_43_L71_Dual>
-    <_88mm_KwK_43_L71_G00>
-      <id>	40012	</id>
-      <userString>	#germany_vehicles:_88mm_KwK_43_L71_G00	</userString>
-      <tags></tags>
-      <level>	8	</level>
-      <price>	112180	</price>
-      <notInShop>	true	</notInShop>
-      <impulse>	0.38	</impulse>
-      <recoil>
-        <lodDist>	MEDIUM	</lodDist>
-        <amplitude>	0.48	</amplitude>
-        <recoilEffect>	main	</recoilEffect>
-      </recoil>
-      <effects>	shot_main_mb	</effects>
-      <reloadEffect>	reload85_107	</reloadEffect>
-      <pitchLimits>
-        <minPitch>	0.0 -17.0 1.0 -17.0	</minPitch>
-        <maxPitch>	0.0 6.0 1.0 6.0	</maxPitch>
-      </pitchLimits>
-      <turretYawLimits>	-180 180	</turretYawLimits>
-      <rotationSpeed>	30.625	</rotationSpeed>
-      <reloadTime>	5	</reloadTime>
-      <maxAmmo>	60	</maxAmmo>
-      <aimingTime>	2.5	</aimingTime>
-      <weight>	2562	</weight>
-      <maxHealth>	170	</maxHealth>
-      <maxRegenHealth>	85	</maxRegenHealth>
-      <repairCost>	7	</repairCost>
-      <invisibilityFactorAtShot>	0.1	</invisibilityFactorAtShot>
-      <shotDispersionRadius>	0.342857142857143	</shotDispersionRadius>
-      <shotDispersionFactors>
-        <turretRotation>	0.16	</turretRotation>
-        <afterShot>	4.0	</afterShot>
-        <whileGunDamaged>	2.0	</whileGunDamaged>
-      </shotDispersionFactors>
-      <shots>
-        <_88mm_Pzgr39_43_G00>
-          <defaultPortion>	1.0	</defaultPortion>
-          <speed>	1000	</speed>
-          <gravity>	9.81	</gravity>
-          <maxDistance>	720	</maxDistance>
-          <piercingPower>	203 185	</piercingPower>
-        </_88mm_Pzgr39_43_G00>
-      </shots>
-    </_88mm_KwK_43_L71_G00>
     <_88mm_KwK_43_L71_IGR>
       <id>	60002	</id>
       <userString>	#igr_vehicles:_88mm_KwK_43_L71_IGR	</userString>

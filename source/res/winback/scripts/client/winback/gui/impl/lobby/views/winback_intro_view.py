@@ -38,4 +38,4 @@ class WinbackIntroViewWindow(WindowImpl):
     __slots__ = ()
 
     def __init__(self, parent=None):
-        super(WinbackIntroViewWindow, self).__init__(wndFlags=WindowFlags.WINDOW | WindowFlags.WINDOW_FULLSCREEN, content=WinbackIntroView(), parent=parent, layer=WindowLayer.OVERLAY)
+        super(WinbackIntroViewWindow, self).__init__(wndFlags=WindowFlags.WINDOW | WindowFlags.WINDOW_FULLSCREEN, content=WinbackIntroView(), parent=parent, layer=WindowLayer.FULLSCREEN_WINDOW)

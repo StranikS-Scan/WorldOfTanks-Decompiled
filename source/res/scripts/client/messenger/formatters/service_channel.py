@@ -71,7 +71,7 @@ from gui.shared.gui_items.crew_skin import localizedFullName
 from gui.shared.gui_items.dossier.achievements.abstract.class_progress import ClassProgressAchievement
 from gui.shared.gui_items.dossier.factories import getAchievementFactory
 from gui.shared.gui_items.fitting_item import RentalInfoProvider
-from gui.shared.gui_items.loot_box import REFERRAL_PROGRAM_CATEGORY
+from gui.shared.gui_items.loot_box import REFERRAL_PROGRAM_CATEGORY, NewYearLootBoxes
 from gui.shared.money import Currency, MONEY_UNDEFINED, Money, ZERO_MONEY
 from gui.shared.notifications import NotificationGuiSettings, NotificationPriorityLevel
 from gui.shared.system_factory import collectTokenQuestsSubFormatters, collectConvertersSubFormatter, collectServiceChannelSubformatter
@@ -112,6 +112,7 @@ if typing.TYPE_CHECKING:
     from account_helpers.offers.events_data import OfferEventData, OfferGift
     from gui.platform.catalog_service.controller import _PurchaseDescriptor
 _logger = logging.getLogger(__name__)
+EOL = u'\n'
 _TEMPLATE = u'template'
 _RENT_TYPE_NAMES = {RentDurationKeys.DAYS: u'rentDays',
  RentDurationKeys.BATTLES: u'rentBattles',
@@ -689,13 +690,14 @@ class BattleResultsFormatter(WaitItemsSyncFormatter):
         ctx = {}
         vehicleNames = {intCD:self._itemsCache.items.getItemByCD(intCD) for intCD in battleResults.get(u'playerVehicles', {}).keys()}
         ctx[u'vehicleNames'] = u', '.join(map(operator.attrgetter(u'userName'), sorted(vehicleNames.values())))
+        nyBonus = battleResults.get(u'detailedRewards', {}).get(u'nyBattleBonus', {})
         xp = battleResults.get(u'xp')
         if xp:
-            ctx[u'xp'] = backport.getIntegralFormat(xp)
+            ctx[u'xp'] = backport.getIntegralFormat(xp + nyBonus.get(u'xp', 0))
         battleResKey = battleResults.get(u'isWinner', 0)
         ctx[u'xpEx'] = self.__makeXpExString(xp, battleResKey, battleResults.get(u'xpPenalty', 0), battleResults)
         ctx[Currency.GOLD] = self.__makeGoldString(battleResults.get(Currency.GOLD, 0))
-        accCredits = battleResults.get(Currency.CREDITS) + battleResults.get(u'teamSubsBonusCredits', 0) - battleResults.get(u'creditsToDraw', 0)
+        accCredits = battleResults.get(Currency.CREDITS) + nyBonus.get(u'credits', 0) + battleResults.get(u'teamSubsBonusCredits', 0) - battleResults.get(u'creditsToDraw', 0)
         if accCredits:
             ctx[Currency.CREDITS] = self.__makeCurrencyString(Currency.CREDITS, accCredits)
         ctx[u'piggyBank'] = self.__makePiggyBankString(battleResults.get(u'piggyBank'))
@@ -1440,6 +1442,21 @@ class InvoiceReceivedFormatter(WaitItemsSyncFormatter):
         return u'<br/>'.join(result) if any(result) else u''
 
     @classmethod
+    def getGoldVehiclesCompensationTotal(cls, vehicles):
+        total = 0
+        for vehicleDict in vehicles:
+            for vehCompDescr, vehData in vehicleDict.iteritems():
+                vehicleName = cls.__getVehicleName(vehCompDescr)
+                if vehicleName is None:
+                    continue
+                if u'customCompensation' in vehData:
+                    val = Money.makeFromMoneyTuple(vehData[u'customCompensation'])
+                    if val.gold:
+                        total += val.gold
+
+        return total
+
+    @classmethod
     def getCustomizationCompensationString(cls, customizationItem, htmlTplPostfix=u'InvoiceReceived'):
         result = u''
         if u'customCompensation' not in customizationItem:
@@ -1685,6 +1702,9 @@ class InvoiceReceivedFormatter(WaitItemsSyncFormatter):
 
     def _formatPurchase(self, emitterID, assetType, data):
         if u'customFormatting' in data.get(u'tags', ()):
+            for formatter in self.dataSubformatters:
+                formatter.customFormatPurchase(data)
+
             return None
         else:
             operations = self._composeOperations(data)
@@ -2043,7 +2063,10 @@ class InvoiceReceivedFormatter(WaitItemsSyncFormatter):
             if constants.LOOTBOX_TOKEN_PREFIX in tokenName:
                 lootBox = self._itemsCache.items.tokens.getLootBoxByTokenID(tokenName)
                 if lootBox is not None and (lootBox.getCategory() not in (REFERRAL_PROGRAM_CATEGORY,) or assetType != INVOICE_ASSET.PURCHASE):
-                    boxesList.append(backport.text(R.strings.lootboxes.notification.lootBoxesAutoOpen.counter(), boxName=lootBox.getUserName(), count=tokenData.get(u'count', 0)))
+                    if lootBox.getType() == NewYearLootBoxes.SURPRISE_COIN:
+                        boxesList.append(backport.text(R.strings.lootboxes.notification.surprise_coin(), count=tokenData.get(u'count', 0)))
+                    else:
+                        boxesList.append(backport.text(R.strings.lootboxes.notification.lootBoxesAutoOpen.counter(), boxName=lootBox.getUserName(), count=tokenData.get(u'count', 0)))
 
         return g_settings.htmlTemplates.format(u'eventLootBoxesInvoiceReceived', {u'boxes': u', '.join(boxesList)}) if boxesList else u''
 
@@ -2072,6 +2095,21 @@ class InvoiceReceivedFormatter(WaitItemsSyncFormatter):
         if data:
             slotNames = []
             for slotID, days in data.iteritems():
+                if slotID == SlotTypeId.REWARDS and days < 0:
+                    ctx = {}
+                    days = abs(days)
+                    nameString = R.strings.messenger.serviceChannelMessages.days
+                    if 11 <= days % 100 <= 14:
+                        name = nameString.many()
+                    elif days % 10 == 1:
+                        name = nameString.one()
+                    elif 2 <= days % 10 <= 4:
+                        name = nameString.few()
+                    else:
+                        name = nameString.many()
+                    ctx[u'amount'] = backport.getIntegralFormat(days)
+                    ctx[u'name'] = backport.text(name)
+                    return g_settings.htmlTemplates.format(u'preferredMapSlotsDebitedInvoiceReceived', ctx=ctx)
                 slotName = getSlotTypeName(slotID).value
                 bonusName = R.strings.quests.bonusName.dyn(slotName)
                 name = backport.text(bonusName()) if bonusName.exists() else slotName
@@ -2205,6 +2243,9 @@ class InvoiceReceivedFormatter(WaitItemsSyncFormatter):
 class IInvoiceDataSubFormatter(object):
 
     def format(self, data, operations):
+        raise NotImplementedError
+
+    def customFormatPurchase(self, data):
         raise NotImplementedError
 
 
@@ -2873,6 +2914,13 @@ class QuestAchievesFormatter(object):
                 if questBattlePassPoints:
                     formatter = getBWFormatter(Currency.BATTLE_PASS_POINTS)
                     result.append(cls.__makeQuestsAchieve(u'battleQuestsBattlePassPoints', battleQuestsBattlePassPoints=formatter(questBattlePassPoints)))
+            nyMandarins = data.get(u'tokens', {}).get(u'ny27_mandarin', {}).get(u'count', 0)
+            if nyMandarins:
+                fomatter = getBWFormatter(u'nyMandarins')
+                result.append(cls.__makeQuestsAchieve(u'battleQuestsNYMandarins', nyMandarins=fomatter(nyMandarins)))
+            nyLootboxFragment = data.get(u'tokens', {}).get(u'nyLootboxFragment', {}).get(u'count', 0)
+            if nyLootboxFragment:
+                result.append(cls.__makeQuestsAchieve(u'battleQuestsNYLootboxFragment', count=backport.getIntegralFormat(nyLootboxFragment)))
             platformCurrencies = data.get(u'currencies', {})
             for currency, countDict in platformCurrencies.iteritems():
                 result.append(cls.__makeQuestsAchieve(u'platformCurrency', msg=backport.text(R.strings.messenger.platformCurrencyMsg.received.dyn(currency)()), count=backport.getIntegralFormat(countDict.get(u'count', 0))))
@@ -2951,7 +2999,9 @@ class QuestAchievesFormatter(object):
                     itemsNames.append(backport.text(R.strings.messenger.serviceChannelMessages.battleResults.quests.items.name(), name=backport.text(R.strings.comp7.system_messages.weeklyReward.tokens()), count=count))
                 if tokenID.startswith(constants.LOOTBOX_TOKEN_PREFIX) and intCount > 0:
                     lootBox = cls.__itemsCache.items.tokens.getLootBoxByTokenID(tokenID)
-                    if lootBox:
+                    if lootBox and lootBox.getType() == NewYearLootBoxes.SURPRISE_COIN:
+                        itemsNames.append(makeHtmlString(u'html_templates:lobby/quests/bonuses', u'lootBoxMachineNotif', {u'count': intCount}))
+                    elif lootBox:
                         itemsNames.append(makeHtmlString(u'html_templates:lobby/quests/bonuses', u'rawLootBox', {u'name': lootBox.getUserName(),
                          u'count': intCount}))
                 if tokenID.startswith(EARLY_ACCESS_PREFIX):
@@ -3421,12 +3471,13 @@ class SeniorityAwardsAchievesFormatter(QuestAchievesFormatter):
 class BattlePassQuestAchievesFormatter(QuestAchievesFormatter):
     __offersProvider = dependency.descriptor(IOffersDataProvider)
     _BULLET = u'\u2022 '
-    _SEPARATOR = u'<br/>' + _BULLET
+    _SEPARATOR = u'<br/>'
 
     @classmethod
-    def formatQuestAchieves(cls, data, asBattleFormatter, processCustomizations=True, processTokens=True):
+    def formatQuestAchieves(cls, data, asBattleFormatter, processCustomizations=True, processTokens=True, isBulletsNeed=True):
+        cls._SEPARATOR = cls._SEPARATOR if not isBulletsNeed else cls._SEPARATOR + cls._BULLET
         result = super(BattlePassQuestAchievesFormatter, cls).formatQuestAchieves(data, asBattleFormatter, processCustomizations, processTokens)
-        return cls._BULLET + result if result else result
+        return cls._BULLET + result if result and isBulletsNeed else result
 
     @classmethod
     def _processTokens(cls, data):
@@ -3582,34 +3633,38 @@ class _GoodyFormatter(WaitItemsSyncFormatter):
     @adisp_async
     @adisp_process
     def format(self, message, callback):
-        yield lambda callback: callback(True)
-        isSynced = yield self._waitForSyncItems()
-        if message.data and isSynced:
-            gid = message.data.get(u'gid')
-            additionalParams = {}
-            goodieDescr = self.__goodiesCache.getGoodieByID(gid)
-            if goodieDescr.variety == GOODIE_VARIETY.DISCOUNT:
-                goodie = self.__goodiesCache.getDiscount(gid)
-            elif goodieDescr.variety == GOODIE_VARIETY.BOOSTER:
-                goodie = self.__goodiesCache.getBooster(gid)
-                additionalParams = self.getBoosterAdditionalParams(message)
-            elif goodieDescr.variety == GOODIE_VARIETY.RECERTIFICATION_FORM:
-                goodie = self.__goodiesCache.getRecertificationForm(gid)
-            else:
-                goodie = self.__goodiesCache.getDemountKit(gid)
-            if goodie:
-                templateName = self._getTemplateName(goodieDescr.variety)
-                if templateName:
-                    ctx = {u'boosterName': goodie.userName}
-                    if additionalParams:
-                        ctx.update(additionalParams)
-                    formatted = g_settings.msgTemplates.format(templateName, ctx=ctx)
-                    callback([MessageData(formatted, self._getGuiSettings(message, templateName))])
-                    return
+        if message.data and message.data.get(u'isRaidConsumption', False):
             callback([MessageData(None, None)])
+            return
         else:
-            callback([MessageData(None, None)])
-        return
+            yield lambda callback: callback(True)
+            isSynced = yield self._waitForSyncItems()
+            if message.data and isSynced:
+                gid = message.data.get(u'gid')
+                additionalParams = {}
+                goodieDescr = self.__goodiesCache.getGoodieByID(gid)
+                if goodieDescr.variety == GOODIE_VARIETY.DISCOUNT:
+                    goodie = self.__goodiesCache.getDiscount(gid)
+                elif goodieDescr.variety == GOODIE_VARIETY.BOOSTER:
+                    goodie = self.__goodiesCache.getBooster(gid)
+                    additionalParams = self.getBoosterAdditionalParams(message)
+                elif goodieDescr.variety == GOODIE_VARIETY.RECERTIFICATION_FORM:
+                    goodie = self.__goodiesCache.getRecertificationForm(gid)
+                else:
+                    goodie = self.__goodiesCache.getDemountKit(gid)
+                if goodie:
+                    templateName = self._getTemplateName(goodieDescr.variety)
+                    if templateName:
+                        ctx = {u'boosterName': goodie.userName}
+                        if additionalParams:
+                            ctx.update(additionalParams)
+                        formatted = g_settings.msgTemplates.format(templateName, ctx=ctx)
+                        callback([MessageData(formatted, self._getGuiSettings(message, templateName))])
+                        return
+                callback([MessageData(None, None)])
+            else:
+                callback([MessageData(None, None)])
+            return
 
     def canBeEmpty(self):
         return True
@@ -6215,13 +6270,6 @@ class LimitedUIPlatoonLockedFormatter(ClientSysMessageFormatter):
             coloredName = formatGold(name)
             return backport.text(R.strings.messenger.serviceChannelMessages.limitedUIPlatoonLocked.text(), name=coloredName, battleType=prbTypeText)
         return backport.text(R.strings.messenger.serviceChannelMessages.limitedUIPlatoonLocked.textNoName(), battleType=prbTypeText)
-
-
-class TradingCaravanMessageFormatter(ServiceChannelFormatter):
-
-    def format(self, message, *args):
-        formatted = g_settings.msgTemplates.format(u'TradingCaravanCoinAdded', ctx={u'count': message.data.get(u'count')})
-        return [MessageData(formatted, self._getGuiSettings(message, u'TradingCaravanCoinAdded'))]
 
 
 class StallPurchaseReceiptMessageFormatter(ServiceChannelFormatter):
